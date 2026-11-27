@@ -78,6 +78,7 @@ def main() -> None:
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--no-resume", action="store_true")
     args = ap.parse_args()
+    _bootstrap.single_gpu("train_reranker.py")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     import torch

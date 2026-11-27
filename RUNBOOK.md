@@ -118,7 +118,7 @@ suggested queries are in `demo/sample_queries.txt`).
 **Outputs.** `.venv/`; temporary smoke results (removed by `clean`).
 
 > **Acceptance gate 1.** `doctor` ends with *All required checks passed*; `check` reports
-> `176 passed, 8 skipped`; `smoke` ends with *Smoke passed*; the demo answers in both languages with citations.
+> `183 passed, 8 skipped`; `smoke` ends with *Smoke passed*; the demo answers in both languages with citations.
 
 ---
 

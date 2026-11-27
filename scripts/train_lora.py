@@ -47,6 +47,7 @@ def main() -> None:
     ap.add_argument("--merge", action="store_true", help="also save merged BF16 weights")
     ap.add_argument("--no-resume", action="store_true")
     args = ap.parse_args()
+    _bootstrap.single_gpu("train_lora.py")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     import torch

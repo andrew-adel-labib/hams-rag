@@ -186,3 +186,68 @@ def test_error_analysis_detects_hand_written_root_causes():
     generated = "\n".join(error_analysis.PLACEHOLDERS)
     assert not error_analysis.hand_edited(generated)
     assert error_analysis.hand_edited(generated.replace("_to fill after reading_", "reranker gate too strict"))
+
+
+# ------------------------------------------------------------------------------------ MIRACL download
+download_public = _load("download_public_data", "scripts/download_public_data.py")
+
+
+class _FakeDS(list):
+    column_names = ["query_id", "query", "positive_passages", "negative_passages", "emb"]
+
+    def remove_columns(self, col):
+        out = _FakeDS(self)
+        out.column_names = [c for c in self.column_names if c != col]
+        return out
+
+
+def test_miracl_reads_parquet_mirror_without_scripts():
+    calls = []
+
+    def fake_load(*args, split, **kw):
+        calls.append((args, kw))
+        return _FakeDS([{"query": "q", "positive_passages": [], "negative_passages": []}])
+
+    ds = download_public.load_split("ar", "train", load_dataset=fake_load)
+    assert calls == [(("Cohere/miracl-ar-queries-22-12",), {})]          # no trust_remote_code
+    assert "emb" not in ds.column_names
+    assert download_public.USED["ar/train"].startswith("cohere-parquet-mirror")
+
+
+def test_miracl_falls_back_then_reports_every_error():
+    def fake_load(*args, split, **kw):
+        if args[0].startswith("Cohere/"):
+            raise FileNotFoundError("gone")
+        return _FakeDS([])
+
+    download_public.load_split("en", "train", load_dataset=fake_load)
+    assert download_public.USED["en/train"].startswith("official-parquet-branch")
+
+    def always_fail(*args, split, **kw):
+        raise ValueError("nope")
+
+    with pytest.raises(RuntimeError, match="Cohere/miracl-en-queries-22-12"):
+        download_public.load_split("en", "train", load_dataset=always_fail)
+
+
+# --------------------------------------------------------------------------- single-GPU training guard
+@pytest.mark.parametrize("before,after", [(None, "0"), ("0,1", "0"), ("1", "1"), ("", "")])
+def test_single_gpu_keeps_one_device(monkeypatch, before, after):
+    import _bootstrap
+
+    monkeypatch.delenv("LOCAL_RANK", raising=False)
+    if before is None:
+        monkeypatch.delenv("CUDA_VISIBLE_DEVICES", raising=False)
+    else:
+        monkeypatch.setenv("CUDA_VISIBLE_DEVICES", before)
+    _bootstrap.single_gpu("test")
+    assert __import__("os").environ["CUDA_VISIBLE_DEVICES"] == after
+
+
+def test_single_gpu_leaves_torchrun_alone(monkeypatch):
+    import _bootstrap
+
+    monkeypatch.setenv("LOCAL_RANK", "0")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0,1")
+    _bootstrap.single_gpu("test")
+    assert __import__("os").environ["CUDA_VISIBLE_DEVICES"] == "0,1"
