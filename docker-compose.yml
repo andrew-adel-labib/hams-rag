@@ -1,0 +1,160 @@
+# Self-hosted stack on ONE NVIDIA L4 (24 GB).
+#   CPU only (Quick Search + ingestion):   docker compose --profile cpu up -d
+#   Full stack, fine-tuned models:          docker compose --env-file .env.finetuned --profile full up -d
+#   Full stack, base models (BEFORE):       docker compose --env-file .env.base --profile full up -d
+#   Evaluation judge (stack must be down):  docker compose --profile judge up -d
+# Normally driven by the task runner:     uv run tasks.py serve / serve-base / serve-cpu / judge / down
+# GPU budget (Phase 0): vllm-gen 0.50 + vllm-rewrite 0.12 of 24 GB, TEI x2 ~3.5 GB  => ~20 GB peak.
+# vLLM reserves its fraction at start-up, so the two vLLM services start one after the other.
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+
+x-hf: &hf
+  HF_TOKEN: ${HF_TOKEN:-}
+  HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+
+services:
+  api:
+    build: .
+    image: hams-rag-api:${API_TAG:-local}
+    profiles: ["cpu", "full"]
+    ports: ["8000:8000"]
+    environment:
+      HAMS_PROFILE: ${HAMS_PROFILE:-finetuned}
+      HAMS__AI_MODES_ENABLED: ${AI_MODES_ENABLED:-true}
+      HAMS__VECTOR_STORE__URL: http://qdrant:6333
+      HAMS__SESSIONS__URL: redis://valkey:6379/0
+      HAMS__EMBEDDER__URL: http://tei-embed:80
+      HAMS__RERANKER__URL: http://tei-rerank:80
+      HAMS__LLM__URL: http://vllm-gen:8000/v1
+      HAMS__REWRITER__URL: http://vllm-rewrite:8000/v1
+    volumes:
+      - ./data:/app/data
+      - ./configs:/app/configs:ro
+      - ./results:/app/results
+    depends_on:
+      qdrant: {condition: service_healthy}
+      valkey: {condition: service_healthy}
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:${QDRANT_TAG:-v1.13.4}
+    profiles: ["cpu", "full"]
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  valkey:
+    image: valkey/valkey:${VALKEY_TAG:-8.0-alpine}
+    profiles: ["cpu", "full"]
+    ports: ["6379:6379"]
+    command: ["valkey-server", "--save", "60", "1", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes: ["valkey_data:/data"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  tei-embed:
+    <<: *gpu
+    image: ghcr.io/huggingface/text-embeddings-inference:${TEI_TAG:-89-1.7}   # 89- = Ada (L4)
+    profiles: ["full"]
+    ports: ["8081:80"]
+    environment: *hf
+    command: ["--model-id", "${EMBED_MODEL}", "--dtype", "float16", "--max-batch-tokens", "16384",
+              "--max-client-batch-size", "64", "--pooling", "cls"]
+    volumes: ["./models:/models:ro", "hf_cache:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/80' || exit 1"]
+      interval: 10s
+      retries: 60
+    restart: unless-stopped
+
+  tei-rerank:
+    <<: *gpu
+    image: ghcr.io/huggingface/text-embeddings-inference:${TEI_TAG:-89-1.7}
+    profiles: ["full"]
+    ports: ["8082:80"]
+    environment: *hf
+    command: ["--model-id", "${RERANK_MODEL}", "--dtype", "float16", "--max-batch-tokens", "16384"]
+    volumes: ["./models:/models:ro", "hf_cache:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/80' || exit 1"]
+      interval: 10s
+      retries: 60
+    restart: unless-stopped
+
+  vllm-gen:
+    <<: *gpu
+    image: vllm/vllm-openai:${VLLM_TAG:-v0.9.2}
+    profiles: ["full"]
+    ports: ["8001:8000"]
+    environment: *hf
+    ipc: host
+    command: >
+      --model ${GEN_MODEL} ${GEN_QUANT_FLAGS}
+      --max-model-len 6144 --gpu-memory-utilization 0.50 --max-num-seqs 16
+      --enable-prefix-caching --enable-chunked-prefill
+      ${GEN_EXTRA_FLAGS}
+    volumes: ["./models:/models:ro", "hf_cache:/root/.cache/huggingface"]
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      retries: 80
+    restart: unless-stopped
+
+  vllm-rewrite:
+    <<: *gpu
+    image: vllm/vllm-openai:${VLLM_TAG:-v0.9.2}
+    profiles: ["full"]
+    ports: ["8002:8000"]
+    environment: *hf
+    ipc: host
+    command: >
+      --model ${REWRITE_MODEL} --max-model-len 2048 --gpu-memory-utilization 0.12 --max-num-seqs 16
+      --enable-prefix-caching ${REWRITE_EXTRA_FLAGS}
+    volumes: ["./models:/models:ro", "hf_cache:/root/.cache/huggingface"]
+    depends_on:
+      vllm-gen: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      retries: 80
+    restart: unless-stopped
+
+  # Evaluation judge (pass 2 of two-pass judging). Needs most of the L4, so it NEVER runs together with
+  # the "full" profile:  uv run tasks.py judge   (stops the stack, starts this, judges, stops it).
+  # Default weights: INT4 (w4a16) build of Mistral-Small-3.1-24B-Instruct-2503 by Red Hat / Neural Magic,
+  # Apache-2.0, ~14 GB. A different family from the Qwen3 generator, to limit self-preference bias.
+  judge:
+    <<: *gpu
+    image: vllm/vllm-openai:${VLLM_TAG:-v0.9.2}
+    profiles: ["judge"]
+    ports: ["8003:8000"]
+    environment: *hf
+    ipc: host
+    command: >
+      --model ${JUDGE_MODEL:-RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-quantized.w4a16}
+      --served-model-name hams-judge --tokenizer-mode mistral
+      --max-model-len 8192 --gpu-memory-utilization 0.90 --max-num-seqs 32 --enable-prefix-caching
+      ${JUDGE_EXTRA_FLAGS:-}
+    volumes: ["hf_cache:/root/.cache/huggingface"]
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 15s
+      retries: 80
+    restart: "no"
+
+volumes:
+  qdrant_data: {}
+  valkey_data: {}
+  hf_cache: {}

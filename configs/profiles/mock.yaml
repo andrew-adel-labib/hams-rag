@@ -1,0 +1,23 @@
+# CPU-only smoke profile: no GPU, no network. Deterministic stand-ins with the SAME
+# interfaces (hash embedder, lexical reranker, extractive LLM, heuristic rewriter,
+# embedded Qdrant, in-memory sessions). Used by tests, CI and laptops.
+embedder:
+  backend: hash
+  model: hash-256
+  dim: 256
+reranker:
+  backend: lexical
+  model: lexical-overlap
+  abstain_threshold: 0.2
+vector_store:
+  backend: qdrant_local
+  collection: kb_chunks_mock
+  int8_quantization: false
+llm:
+  backend: mock
+  model: extractive-mock
+rewriter:
+  backend: heuristic
+  model: heuristic
+sessions:
+  backend: memory

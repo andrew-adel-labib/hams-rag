@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+models/
+data/index/*
+data/prep_index/
+data/uploads/*
+data/public/
+data/sft/
+human_eval/sheets/
+!data/**/.gitkeep
+*.egg-info/

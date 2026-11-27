@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hams-rag"
+version = "0.1.0"
+description = "Self-hosted bilingual Arabic/English RAG over an enterprise knowledge bank"
+requires-python = ">=3.11,<3.13"
+readme = "README.md"
+# CPU runtime: API, ingestion, all three modes (GPU models are reached over HTTP), evaluation.
+dependencies = [
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.54.0",
+    "pydantic==2.14.4",
+    "PyYAML==6.0.3",
+    "python-multipart==0.0.34",
+    "httpx==0.28.1",
+    "psutil==7.2.2",
+    "numpy>=1.26",
+    "tantivy==0.27.0",
+    "PyStemmer==3.1.0",
+    "pypdf==6.17.0",
+    "python-docx==1.2.0",
+    "beautifulsoup4==4.15.0",
+    "qdrant-client==1.20.0",
+    "redis==8.2.0",
+    "sacrebleu==2.6.0",
+]
+
+[project.optional-dependencies]
+# GPU / training stack:  uv sync --extra ml
+# Upper bounds = the API generations the training scripts were written against. Raise a bound
+# only after `--preset smoke` passes for every training script on the new version.
+ml = [
+    "torch>=2.4",
+    "transformers>=4.51,<5",
+    "sentence-transformers>=4.1,<6",
+    "datasets>=3.0",
+    "accelerate>=1.0",
+    "peft>=0.13,<1",
+    "trl>=0.20,<1",
+    "bitsandbytes>=0.45; sys_platform == 'linux'",
+    "nvidia-ml-py>=12.0",
+    "huggingface_hub>=0.25",
+]
+# AWQ quantization of merged weights (scripts/quantize_awq.py):  uv sync --extra ml --extra quant
+quant = ["llmcompressor"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["hams_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, isort, bugbear, pyupgrade, comprehensions
+select = ["E", "F", "W", "I", "B", "UP", "C4"]
+ignore = ["E501", "B008", "B905", "C408", "E731", "E741", "UP007", "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E402"]       # sys.path set before importing the package
+"human_eval/*.py" = ["E402"]

@@ -1,0 +1,13 @@
+# One query per line. Mix of AR / EN / mixed / long / numeric queries for latency runs.
+ما هي سياسة الاسترجاع للطلبات المتأخرة؟
+What is the SLA for premium support tickets?
+أبغى أعرف الـ pricing حق الباقة المؤسسية
+كم مدة الضمان على غرف النوم؟
+وكم رسوم التركيب للأدوار العالية بدون مصعد؟
+Is delivery free in Jeddah for orders of 1500 SAR?
+HMS-MT-500 mattress warranty
+رسوم ١٥٠ ريال للاسترجاع خارج الرياض
+If my order arrives more than ten business days late and it was a custom-made product, can I still cancel it and get a full refund, and how long does the refund take to reach my card?
+Enterprise plan annual price 4500 VAT
+ما هي طرق الدفع المتاحة وهل يوجد تقسيط تابي؟
+Premium P1 tickets weekend response time

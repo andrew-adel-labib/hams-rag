@@ -1,0 +1,381 @@
+# World bible: the single source of truth for the synthetic knowledge bank.
+# Every document, query, reference answer and conversation is derived from these facts,
+# so every label is traceable to a fact_id. `group` marks confuser siblings: sections in the
+# same group differ in one attribute (tier, city, category) and become designed hard negatives.
+# `match`: strings that must appear in a chunk for it to contain the fact (numerals in any script).
+# `followup`: an elliptical way to ask THIS fact right after a related turn (used to build
+#             multi-turn traces whose gold rewrite is this fact's standalone question).
+company: {en: Hams Home, ar: همس هوم}
+
+topics:
+  - id: returns
+    doc_type: policy
+    language: ar
+    eastern_digits: true
+    source: kb/policies/returns_ar.pdf
+    title: {ar: سياسة الاسترجاع والاستبدال, en: Returns and Exchange Policy}
+    sections:
+      - id: window
+        group: returns.rule
+        heading: {ar: مدة الاسترجاع, en: Return window}
+        facts:
+          - id: returns.window
+            match: ["14", "30"]
+            statement: {ar: "يحق للعميل استرجاع المنتج خلال 14 يومًا من تاريخ الاستلام بشرط أن يكون في حالته الأصلية، أما الاستبدال فمتاح خلال 30 يومًا."}
+            questions:
+              ar: ["كم يومًا لدي لاسترجاع المنتج؟", "ما هي مدة الاسترجاع والاستبدال؟"]
+              en: ["How many days do I have to return a product?", "What is the return window for purchases?"]
+              dialect: ["كم يوم عندي عشان أرجع المنتج؟"]
+            answer: {ar: "الاسترجاع خلال 14 يومًا من الاستلام والاستبدال خلال 30 يومًا.", en: "Returns are accepted within 14 days of delivery and exchanges within 30 days."}
+      - id: delayed
+        group: returns.rule
+        heading: {ar: الطلبات المتأخرة, en: Delayed orders}
+        facts:
+          - id: returns.delayed
+            match: ["10", "5"]
+            statement: {ar: "إذا تأخر توصيل الطلب أكثر من 10 أيام عمل عن الموعد المؤكد يحق للعميل إلغاء الطلب واسترجاع كامل المبلغ حتى لو كان المنتج مفصلًا حسب الطلب، ويعاد المبلغ خلال 5 أيام عمل."}
+            questions:
+              ar: ["ما هي سياسة الاسترجاع للطلبات المتأخرة؟", "هل يمكن إلغاء طلب مفصل إذا تأخر التوصيل؟"]
+              en: ["What is the refund policy for delayed orders?", "If my custom-made order arrives late, can I cancel and get a full refund?"]
+              dialect: ["طلبي تأخر، أقدر ألغيه وأسترجع فلوسي؟"]
+            followup: {ar: "وكم يوم يستغرق إرجاع المبلغ؟", en: "And how long does the refund take?"}
+            answer: {ar: "إذا تأخر التوصيل أكثر من 10 أيام عمل يمكن إلغاء الطلب واسترجاع كامل المبلغ خلال 5 أيام عمل.", en: "If delivery is more than 10 business days late you can cancel for a full refund, returned within 5 business days."}
+      - id: fees
+        group: returns.rule
+        heading: {ar: رسوم الاسترجاع, en: Return fees}
+        facts:
+          - id: returns.fees
+            match: ["150"]
+            statement: {ar: "الاسترجاع مجاني داخل الرياض وجدة والدمام، وفي باقي المدن تخصم رسوم نقل قدرها 150 ريالًا ما لم يكن السبب عيبًا مصنعيًا."}
+            questions:
+              ar: ["هل الاسترجاع مجاني خارج الرياض؟", "كم رسوم الاسترجاع في المدن الأخرى؟"]
+              en: ["Are returns free outside Riyadh?", "How much is the return fee in other cities?"]
+            answer: {ar: "الاسترجاع مجاني في الرياض وجدة والدمام، وفي المدن الأخرى تخصم 150 ريالًا.", en: "Returns are free in Riyadh, Jeddah and Dammam; other cities pay a 150 SAR transport fee."}
+
+  - id: support_sla
+    doc_type: policy
+    language: en
+    source: kb/support/sla_policy_en.pdf
+    title: {en: Customer Support Service Level Agreement, ar: اتفاقية مستوى خدمة الدعم الفني}
+    sections:
+      - id: standard
+        group: sla.tier
+        heading: {en: Standard support tier, ar: الدعم القياسي}
+        facts:
+          - id: sla.standard
+            match: ["4 business hours", "2 business days"]
+            statement: {en: "Standard tier tickets have a first-response SLA of 4 business hours and a resolution SLA of 2 business days, by email and portal only."}
+            questions:
+              en: ["What is the response time for standard support tickets?", "How fast are standard tier tickets resolved?"]
+              ar: ["ما هو وقت الاستجابة لتذاكر الدعم القياسي؟"]
+            answer: {en: "Standard tickets get a first response within 4 business hours and resolution within 2 business days.", ar: "التذاكر القياسية: استجابة أولى خلال 4 ساعات عمل وحل خلال يومي عمل."}
+      - id: premium
+        group: sla.tier
+        heading: {en: Premium support tier, ar: الدعم المميز}
+        facts:
+          - id: sla.premium
+            match: ["1 hour", "8 business hours"]
+            statement: {en: "Premium tier tickets have a first-response SLA of 1 hour and a resolution SLA of 8 business hours, with a named account manager and phone support."}
+            questions:
+              en: ["What is the SLA for premium support tickets?", "How quickly does premium support respond?"]
+              ar: ["ما هي مدة الاستجابة الأولى لتذاكر الدعم المميز؟", "كم مدة حل تذاكر الدعم المميز؟"]
+              mixed: ["كم الـ SLA حق الـ premium support؟"]
+            answer: {en: "Premium tickets get a first response within 1 hour and resolution within 8 business hours.", ar: "تذاكر الدعم المميز: استجابة أولى خلال ساعة واحدة وحل خلال 8 ساعات عمل."}
+          - id: sla.premium.p1
+            match: ["30-minute", "24/7"]
+            statement: {en: "Critical (P1) premium tickets are handled 24/7, including weekends, with a 30-minute first response."}
+            followup: {en: "And what about critical P1 tickets?", ar: "وماذا عن التذاكر الحرجة P1؟"}
+            questions:
+              en: ["Are critical P1 tickets handled on weekends?"]
+              ar: ["هل تعالج التذاكر الحرجة في عطلة نهاية الأسبوع؟"]
+            answer: {en: "Yes, P1 premium tickets are handled 24/7 with a 30-minute first response.", ar: "نعم، التذاكر الحرجة P1 تعالج على مدار الساعة باستجابة خلال 30 دقيقة."}
+      - id: credits
+        group: sla.other
+        heading: {en: Service credits, ar: التعويضات}
+        facts:
+          - id: sla.credits
+            match: ["5%", "25%"]
+            statement: {en: "If a resolution SLA is missed, the customer receives a service credit of 5% of the monthly support fee per missed ticket, capped at 25% of the monthly fee."}
+            questions:
+              en: ["What compensation do I get if the SLA is missed?"]
+              ar: ["ما التعويض إذا لم يتم الالتزام بمستوى الخدمة؟"]
+              dialect: ["وش التعويض لو ما التزموا بالـ SLA؟"]
+            answer: {en: "A 5% service credit of the monthly support fee per missed ticket, capped at 25%.", ar: "تعويض بنسبة 5% من رسوم الدعم الشهرية لكل تذكرة بحد أقصى 25%."}
+
+  - id: pricing
+    doc_type: pricing
+    language: mixed
+    source: kb/sales/pricing_2026.pdf
+    title: {ar: "باقات الشركات والأسعار (Business & Enterprise Pricing)", en: Business and Enterprise Pricing}
+    sections:
+      - id: business
+        group: plans.tier
+        heading: {ar: "Business Plan - باقة الأعمال", en: Business Plan}
+        facts:
+          - id: plans.business
+            match: ["1,200", "8%"]
+            statement:
+              ar: "باقة الأعمال مناسبة للمكاتب حتى 20 موظفًا، وسعرها 1,200 ريال شهريًا مع خصم 8% على الأثاث المكتبي."
+              mixed: "باقة الأعمال (Business Plan) مناسبة للمكاتب حتى 20 موظفًا، والـ pricing هو 1,200 ريال شهريًا مع خصم 8% على الأثاث المكتبي و Standard SLA."
+            questions:
+              ar: ["كم سعر باقة الأعمال؟"]
+              en: ["How much does the Business Plan cost per month?"]
+              mixed: ["كم الـ price حق الـ Business Plan؟"]
+            answer: {ar: "باقة الأعمال بسعر 1,200 ريال شهريًا.", en: "The Business Plan costs 1,200 SAR per month."}
+      - id: enterprise
+        group: plans.tier
+        heading: {ar: "Enterprise Plan - الباقة المؤسسية", en: Enterprise Plan}
+        facts:
+          - id: plans.enterprise
+            match: ["4,500", "5,200"]
+            statement:
+              ar: "سعر الباقة المؤسسية يبدأ من 4,500 ريال شهريًا عند الاشتراك السنوي، أو 5,200 ريال شهريًا عند الاشتراك الشهري، ولا يشمل ضريبة القيمة المضافة 15%."
+              mixed: "الباقة المؤسسية (Enterprise Plan) الـ pricing فيها يبدأ من 4,500 ريال شهريًا عند الاشتراك السنوي، أو 5,200 ريال شهريًا عند الاشتراك الشهري، ولا يشمل VAT 15%."
+            questions:
+              ar: ["كم سعر الباقة المؤسسية؟", "هل سعر الباقة المؤسسية يشمل الضريبة؟"]
+              en: ["What is the price of the Enterprise Plan?", "Does the enterprise price include VAT?"]
+              mixed: ["أبغى أعرف الـ pricing حق الباقة المؤسسية"]
+              dialect: ["بكم الباقة المؤسسية بالشهر؟"]
+            answer: {ar: "الباقة المؤسسية من 4,500 ريال شهريًا بالاشتراك السنوي أو 5,200 ريال بالاشتراك الشهري، غير شاملة ضريبة 15%.", en: "From 4,500 SAR per month on an annual plan or 5,200 SAR monthly, excluding 15% VAT."}
+          - id: plans.enterprise.benefits
+            match: ["15%"]
+            statement:
+              ar: "تشمل الباقة المؤسسية خصمًا بنسبة 15% على جميع المنتجات ومدير حساب مخصص وتركيبًا مجانيًا للأثاث المكتبي."
+              mixed: "تشمل الباقة المؤسسية خصمًا 15% على جميع المنتجات، Premium SLA، مدير حساب مخصص (dedicated account manager)، وتركيبًا مجانيًا للأثاث المكتبي."
+            followup: {ar: "وهل تشمل التركيب المجاني؟", en: "Does it include free installation?"}
+            questions:
+              ar: ["ما مزايا الباقة المؤسسية؟"]
+              en: ["What benefits come with the Enterprise Plan?"]
+            answer: {ar: "خصم 15% ومدير حساب مخصص وتركيب مجاني للأثاث المكتبي.", en: "A 15% discount, a dedicated account manager and free office-furniture installation."}
+      - id: addons
+        group: plans.other
+        heading: {ar: "Add-ons - الإضافات", en: Add-ons}
+        facts:
+          - id: plans.addon.design
+            match: ["ENT-DSN-01", "900"]
+            statement:
+              ar: "خدمة التصميم الداخلي برمز ENT-DSN-01 بسعر 900 ريال لكل مشروع."
+              mixed: "خدمة التصميم الداخلي (Interior Design Add-on) برمز ENT-DSN-01 بسعر 900 ريال لكل مشروع."
+            questions:
+              ar: ["كم سعر خدمة التصميم الداخلي؟"]
+              en: ["How much is the interior design add-on?"]
+              mixed: ["كم سعر الـ Interior Design Add-on؟"]
+            answer: {ar: "900 ريال لكل مشروع.", en: "900 SAR per project."}
+
+  - id: installation
+    doc_type: services
+    language: ar
+    source: kb/services/installation_ar.pdf
+    title: {ar: رسوم التركيب والتجميع, en: Installation and Assembly Fees}
+    sections:
+      - id: basic
+        group: install.fee
+        heading: {ar: القطع الأساسية, en: Basic pieces}
+        facts:
+          - id: install.basic
+            match: ["مجانية"]
+            statement: {ar: "خدمة التركيب مجانية للقطع الأساسية مثل الأسرة والخزائن الصغيرة والطاولات داخل الرياض وجدة والدمام والخبر."}
+            questions:
+              ar: ["هل التركيب مجاني للقطع الأساسية؟"]
+              en: ["Is installation free for basic pieces?"]
+            answer: {ar: "نعم، التركيب مجاني للقطع الأساسية داخل المدن الرئيسية.", en: "Yes, installation of basic pieces is free in the main cities."}
+      - id: by_product
+        group: install.fee
+        heading: {ar: رسوم حسب نوع المنتج, en: Fees by product type}
+        facts:
+          - id: install.by_product
+            match: ["250", "600", "400"]
+            statement: {ar: "رسوم التركيب حسب نوع المنتج: غرف النوم الكاملة 250 ريالًا، المطابخ الجاهزة 600 ريال، خزائن الملابس المدمجة 400 ريال."}
+            questions:
+              ar: ["كم رسوم تركيب غرفة النوم؟", "كم رسوم التركيب حسب نوع المنتج؟"]
+              en: ["How much does it cost to install a full bedroom set?"]
+              dialect: ["كم ياخذون على تركيب المطبخ؟"]
+            followup: {ar: "وكم رسوم التركيب؟", en: "And how much is the installation fee?"}
+            answer: {ar: "غرف النوم 250 ريالًا، المطابخ 600 ريال، الخزائن المدمجة 400 ريال.", en: "Bedroom sets 250 SAR, kitchens 600 SAR, built-in wardrobes 400 SAR."}
+      - id: by_location
+        group: install.fee
+        heading: {ar: رسوم حسب الموقع, en: Fees by location}
+        facts:
+          - id: install.by_location
+            match: ["75", "200"]
+            statement: {ar: "تضاف رسوم قدرها 75 ريالًا للأدوار العالية في المباني التي لا يوجد بها مصعد، و200 ريال للمواقع التي تبعد أكثر من 50 كم عن أقرب فرع."}
+            questions:
+              ar: ["هل توجد رسوم إضافية للأدوار العالية بدون مصعد؟"]
+              en: ["Is there an extra fee for upper floors without an elevator?"]
+              dialect: ["طيب لو الدور الرابع وما فيه مصعد؟"]
+            answer: {ar: "نعم، 75 ريالًا للأدوار العالية بدون مصعد.", en: "Yes, 75 SAR for upper floors without an elevator."}
+
+  - id: warranty
+    doc_type: policy
+    language: ar
+    eastern_digits: true
+    source: kb/policies/warranty_ar.pdf
+    title: {ar: سياسة الضمان, en: Warranty Policy}
+    sections:
+      - id: bedrooms
+        group: warranty.category
+        heading: {ar: ضمان غرف النوم, en: Bedroom warranty}
+        facts:
+          - id: warranty.bedrooms
+            match: ["5", "2"]
+            statement: {ar: "مدة الضمان على غرف النوم 5 سنوات على الهيكل الخشبي وسنتان على المفصلات والأجزاء المتحركة."}
+            questions:
+              ar: ["كم مدة الضمان على غرف النوم؟"]
+              en: ["How long is the warranty on bedroom sets?"]
+              dialect: ["كم سنة ضمان غرف النوم؟"]
+            answer: {ar: "5 سنوات على الهيكل وسنتان على المفصلات.", en: "5 years on the wooden frame and 2 years on hinges and moving parts."}
+      - id: sofas
+        group: warranty.category
+        heading: {ar: ضمان الكنب والجلسات, en: Sofa warranty}
+        facts:
+          - id: warranty.sofas
+            match: ["3", "1"]
+            statement: {ar: "مدة الضمان على الكنب والجلسات 3 سنوات على الهيكل وسنة واحدة على الأقمشة والإسفنج."}
+            questions:
+              ar: ["كم مدة ضمان الكنب؟"]
+              en: ["What is the warranty on sofas?"]
+            answer: {ar: "3 سنوات على الهيكل وسنة على الأقمشة.", en: "3 years on the frame and 1 year on fabric and foam."}
+      - id: mattresses
+        group: warranty.category
+        heading: {ar: ضمان المراتب, en: Mattress warranty}
+        facts:
+          - id: warranty.mattress
+            match: ["HMS-MT-500", "10"]
+            statement: {ar: "المراتب الطبية من فئة HMS-MT-500 عليها ضمان 10 سنوات ضد الهبوط الذي يزيد عن 3 سم."}
+            questions:
+              ar: ["كم ضمان مرتبة HMS-MT-500؟"]
+              en: ["What is the warranty on the HMS-MT-500 mattress?"]
+            answer: {ar: "10 سنوات ضد الهبوط الزائد عن 3 سم.", en: "10 years against sagging deeper than 3 cm."}
+
+  - id: delivery
+    doc_type: policy
+    language: en
+    source: kb/policies/delivery_en.pdf
+    title: {en: Delivery Policy and Fees, ar: سياسة التوصيل والرسوم}
+    sections:
+      - id: riyadh
+        group: delivery.zone
+        heading: {en: Riyadh, ar: الرياض}
+        facts:
+          - id: delivery.riyadh
+            match: ["1,000", "99"]
+            statement: {en: "Delivery is free within Riyadh for orders above SAR 1,000; orders below SAR 1,000 pay a flat fee of SAR 99. Delivery takes 3 to 5 business days."}
+            questions:
+              en: ["Is delivery free in Riyadh?", "How much is delivery in Riyadh for small orders?"]
+              ar: ["هل التوصيل مجاني داخل الرياض؟"]
+              dialect: ["التوصيل للرياض ببلاش؟"]
+            answer: {en: "Free above SAR 1,000; otherwise SAR 99.", ar: "مجاني للطلبات فوق 1,000 ريال، وإلا 99 ريالًا."}
+      - id: jeddah_dammam
+        group: delivery.zone
+        heading: {en: Jeddah and Dammam, ar: جدة والدمام}
+        facts:
+          - id: delivery.jeddah
+            match: ["149", "2,000"]
+            statement: {en: "Delivery to Jeddah and Dammam costs SAR 149 for orders below SAR 2,000 and is free above SAR 2,000, taking 5 to 7 business days."}
+            questions:
+              en: ["How much does delivery to Jeddah cost for a 1,500 SAR order?"]
+              ar: ["كم رسوم التوصيل إلى جدة؟"]
+            answer: {en: "SAR 149, because the order is below SAR 2,000.", ar: "149 ريالًا للطلبات أقل من 2,000 ريال."}
+      - id: other
+        group: delivery.zone
+        heading: {en: Other cities, ar: المدن الأخرى}
+        facts:
+          - id: delivery.other
+            match: ["299"]
+            statement: {en: "Delivery to other cities inside Saudi Arabia costs SAR 299 regardless of order value; delivery outside Saudi Arabia is not available."}
+            questions:
+              en: ["Do you deliver outside Saudi Arabia?", "What is the delivery fee for other cities?"]
+              ar: ["كم رسوم التوصيل للمدن الأخرى؟"]
+            answer: {en: "SAR 299 to other Saudi cities; no delivery outside Saudi Arabia.", ar: "299 ريالًا للمدن الأخرى، ولا يوجد توصيل خارج المملكة."}
+
+  - id: payments
+    doc_type: faq
+    language: en
+    source: kb/faq/payments_en.html
+    title: {en: Payments FAQ, ar: الأسئلة الشائعة عن الدفع}
+    sections:
+      - id: methods
+        group: payments
+        heading: {en: Payment methods, ar: طرق الدفع}
+        facts:
+          - id: payments.methods
+            match: ["mada", "Apple Pay"]
+            statement: {en: "We accept mada, Visa, Mastercard, Apple Pay and STC Pay."}
+            questions:
+              en: ["Which payment methods do you accept?"]
+              ar: ["ما هي طرق الدفع المتاحة؟"]
+            answer: {en: "mada, Visa, Mastercard, Apple Pay and STC Pay.", ar: "مدى وفيزا وماستركارد وApple Pay وSTC Pay."}
+      - id: instalments
+        group: payments
+        heading: {en: Instalments, ar: التقسيط}
+        facts:
+          - id: payments.instalments
+            match: ["Tabby", "10,000"]
+            statement: {en: "Tabby and Tamara instalments are available for orders between SAR 500 and SAR 10,000."}
+            questions:
+              en: ["Can I pay in instalments?"]
+              ar: ["هل يوجد تقسيط عبر تابي؟"]
+              mixed: ["هل فيه installments مع Tabby؟"]
+            answer: {en: "Yes, Tabby and Tamara for orders from SAR 500 to SAR 10,000.", ar: "نعم، تابي وتمارا للطلبات من 500 إلى 10,000 ريال."}
+
+  - id: loyalty
+    doc_type: faq
+    language: en
+    source: kb/marketing/loyalty_en.pdf
+    title: {en: Hams Rewards Loyalty Program, ar: برنامج ولاء همس}
+    sections:
+      - id: earning
+        group: loyalty
+        heading: {en: Earning points, ar: كسب النقاط}
+        facts:
+          - id: loyalty.earn
+            match: ["3 points", "SAR 10"]
+            statement: {en: "Members earn 3 points for every SAR 10 spent; 100 points can be redeemed for SAR 10 off the next order."}
+            questions:
+              en: ["How many loyalty points do I earn per purchase?"]
+              ar: ["كم نقطة أحصل عليها مقابل كل 10 ريالات؟"]
+            answer: {en: "3 points per SAR 10 spent; 100 points equal SAR 10 off.", ar: "3 نقاط لكل 10 ريالات، و100 نقطة تساوي خصم 10 ريالات."}
+      - id: expiry
+        group: loyalty
+        heading: {en: Points expiry, ar: انتهاء النقاط}
+        facts:
+          - id: loyalty.expiry
+            match: ["18 months"]
+            statement: {en: "Loyalty points expire 18 months after they are earned and cannot be exchanged for cash."}
+            questions:
+              en: ["When do loyalty points expire?"]
+              ar: ["متى تنتهي صلاحية نقاط الولاء؟"]
+            answer: {en: "18 months after they are earned.", ar: "بعد 18 شهرًا من كسبها."}
+
+  - id: showrooms
+    doc_type: faq
+    language: ar
+    source: kb/stores/showrooms_ar.docx
+    title: {ar: المعارض وأوقات العمل, en: Showrooms and Opening Hours}
+    sections:
+      - id: riyadh
+        group: showroom.city
+        heading: {ar: معرض الرياض, en: Riyadh showroom}
+        facts:
+          - id: showroom.riyadh
+            match: ["العليا"]
+            statement: {ar: "يقع معرض الرياض في شارع العليا بحي العليا، ويعمل من 10 صباحًا حتى 11 مساءً، ومديرة المعرض هي سارة العتيبي."}
+            questions:
+              ar: ["أين يقع معرض الرياض؟", "من هي مديرة معرض الرياض؟"]
+              en: ["Where is the Riyadh showroom?"]
+            answer: {ar: "في شارع العليا بحي العليا، من 10 صباحًا حتى 11 مساءً.", en: "On Olaya Street in Al Olaya, open 10 AM to 11 PM."}
+      - id: jeddah
+        group: showroom.city
+        heading: {ar: معرض جدة, en: Jeddah showroom}
+        facts:
+          - id: showroom.jeddah
+            match: ["التحلية"]
+            statement: {ar: "يقع معرض جدة في شارع التحلية بحي الأندلس، ويعمل من 4 عصرًا حتى 12 منتصف الليل، ومدير المعرض هو فهد الغامدي."}
+            questions:
+              ar: ["ما هي أوقات عمل معرض جدة؟"]
+              en: ["What are the opening hours of the Jeddah showroom?"]
+            answer: {ar: "من 4 عصرًا حتى 12 منتصف الليل.", en: "From 4 PM to midnight."}
+
+unanswerable:
+  ar: ["كم مدة الضمان على الستائر؟", "هل يوجد توصيل إلى أبها في نفس اليوم؟", "ما هي مزايا باقة الدعم الذهبية؟", "كم سعر صيانة المكيفات؟", "ما حالة الطقس في الرياض اليوم؟"]
+  en: ["What is the warranty on curtains?", "What are the benefits of the Gold support tier?", "Do you offer same-day delivery to Abha?", "How much is air-conditioner maintenance?", "Who won the football match yesterday?"]

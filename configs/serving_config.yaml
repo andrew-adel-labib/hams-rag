@@ -1,0 +1,86 @@
+# Runtime configuration (layering: this file -> profiles/<profile>.yaml -> calibration_<profile>.yaml
+# -> env HAMS__SECTION__KEY). Relative paths resolve against the project root.
+profile: finetuned                 # base | finetuned | mock   (or env HAMS_PROFILE)
+default_language: en               # only used when a query contains no letters
+ai_modes_enabled: true             # false = Quick-Search-only deployment (CPU)
+
+paths:
+  corpus_dir: data/corpus
+  index_dir: data/index
+  uploads_dir: data/uploads
+  results_dir: results
+
+chunking:                          # changing this requires re-running prepare_data.py
+  target_words: 160
+  max_words: 240
+  overlap_words: 30
+
+quick_search:
+  default_top_k: 10
+  max_top_k: 50
+  boosts: {body_stem: 1.0, title_stem: 1.6, body_exact: 0.5, title_exact: 0.6, phrase: 1.5}
+  phrase_slop: 2
+  snippet_chars: 260
+
+ingestion:
+  allowed_extensions: [".pdf", ".docx", ".txt", ".md", ".html", ".htm"]
+  max_upload_mb: 25
+  doc_mixed_threshold: 0.05
+  embed_batch_size: 32
+
+embedder:                          # Text-Embeddings-Inference
+  backend: tei
+  url: http://localhost:8081
+  dim: 1024                        # Matryoshka: set 512/256 if Phase-14 experiment O6 says so
+  timeout_s: 10
+
+reranker:
+  backend: tei
+  url: http://localhost:8082
+  abstain_threshold: 0.15          # replaced by calibration_<profile>.yaml after calibration
+  timeout_s: 10
+
+vector_store:
+  backend: qdrant
+  url: http://localhost:6333
+  hnsw_m: 16
+  hnsw_ef_construct: 128
+  hnsw_ef: 128
+  int8_quantization: true
+  oversampling: 2.0
+
+retrieval:
+  bm25_top_k: 50
+  dense_top_k: 50
+  rrf_k: 60
+  rerank_top_k: 20
+  final_top_k: 5
+  keep_min_relevance: 0.05
+  context_token_budget: 2500
+  per_chunk_token_budget: 700
+
+llm:                               # vLLM (OpenAI-compatible)
+  backend: openai
+  url: http://localhost:8001/v1
+  max_tokens: 160
+  temperature: 0.0
+  timeout_s: 30
+
+rewriter:
+  backend: openai
+  url: http://localhost:8002/v1
+  max_tokens: 48
+  timeout_s: 5
+  history_turns: 3
+  gate_enabled: true
+
+sessions:
+  backend: valkey
+  url: redis://localhost:6379/0
+  ttl_s: 1800
+  max_turns: 20
+
+cache:
+  enabled: true
+  max_items: 2048
+  ttl_s: 600

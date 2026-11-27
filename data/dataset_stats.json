@@ -1,0 +1,73 @@
+{
+  "documents": 9,
+  "chunks": 24,
+  "facts": 26,
+  "facts_unlocated": [],
+  "filter": {
+    "in": 80,
+    "kept": 80
+  },
+  "splits": {
+    "train": {
+      "queries": 76,
+      "buckets": {
+        "ar": 19,
+        "xl_en2ar": 15,
+        "dialect": 11,
+        "xl_ar2en": 10,
+        "en": 17,
+        "mixed": 4
+      },
+      "tags": {
+        "numeric": 74,
+        "confuser": 70,
+        "negation": 2
+      }
+    },
+    "validation": {
+      "queries": 9,
+      "buckets": {
+        "xl_ar2en": 2,
+        "en": 2,
+        "ar": 3,
+        "xl_en2ar": 2
+      },
+      "tags": {
+        "numeric": 9,
+        "confuser": 9
+      }
+    },
+    "test": {
+      "queries": 12,
+      "buckets": {
+        "ar": 2,
+        "xl_en2ar": 3,
+        "dialect": 1,
+        "mixed": 2,
+        "xl_ar2en": 2,
+        "en": 2
+      },
+      "tags": {
+        "numeric": 10,
+        "confuser": 12
+      }
+    }
+  },
+  "augmented_train_rows": 17,
+  "aug_types": {
+    "orthographic": 5,
+    "typo": 11,
+    "numerals": 1
+  },
+  "qa": {
+    "validation": 10,
+    "test": 14,
+    "unanswerable_test": 2
+  },
+  "conversations": {
+    "train": 10,
+    "test": 4,
+    "validation": 4
+  },
+  "teacher_failures": 0
+}

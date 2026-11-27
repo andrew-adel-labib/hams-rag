@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "llm": "none",
+  "teacher_model": null,
+  "document_split": {
+    "payments_en": "test",
+    "loyalty_en": "validation",
+    "support_sla_en": "train",
+    "delivery_en": "train",
+    "warranty_ar": "test",
+    "showrooms_ar": "validation",
+    "installation_ar": "train",
+    "returns_ar": "train",
+    "pricing_mixed": "train"
+  },
+  "files": {
+    "chunk_questions.jsonl": "85db527300875cb89899e721d5b64523aee3dc451cd0a9e1bbb8791d9f7cfad5",
+    "conversations_test.jsonl": "398eead0118369f056780a085326ecc2c16efb8459f87c0a168765efe9cf6e48",
+    "conversations_train.jsonl": "412262bad8f5f1f869179a453bbd3aa0d1f8627666b4c0f26a95c5dccbf8fd14",
+    "conversations_validation.jsonl": "e88941b9c9424c6af929a52923e8eb7637b9878d0e229e7c341f859faba53f80",
+    "corpus\\delivery_en.md": "0add77a8fed0a00ce1f56e1429ed5168820e096feeef7c1f7bfa98d7165e34fc",
+    "corpus\\installation_ar.md": "d10f0917490ab12534446fd54d9b5bda9185b2ba951b3dcc4a86e340c4e35137",
+    "corpus\\loyalty_en.md": "bbd7a0c39532279517cfa0f957d2fe7e1b81f4617a3587aaaf684b6ef4bcd3d1",
+    "corpus\\payments_en.html": "d0b8a0fe3a12d31f4d99fde3ff310beb5968166f9f7eeaf2894efea5dcac5175",
+    "corpus\\pricing_mixed.md": "3896f510e2c57266c9e44fdc1bfba40bd88530e0e02b1e681dbb6025cb452717",
+    "corpus\\returns_ar.md": "ca07b04c71db7a0232165f22969fbb597b66a300211277c8559f594fa436a534",
+    "corpus\\showrooms_ar.docx": "a7caf343fd860ef117699935f637d38859a945b9281686044107f2a9a645c89d",
+    "corpus\\support_sla_en.md": "1876aa10f432a5c1356236d873a635c96ec5c84f7e4858db77bcfe79fda268cf",
+    "corpus\\warranty_ar.md": "4856bf5df6ae1aa3706f048f989a8c51d954d92eb0066dfae2606ffdc214412c",
+    "qa_test.jsonl": "47a93ec86624639d769073474387f986993e6acf000e07ac5361c115dafa1026",
+    "qa_validation.jsonl": "1944b115ae7ff951dda556a00e640a8c94a06e7555d87a337e70c269bbfb95a6",
+    "test.jsonl": "4ac32dba8cf11e214fb081665c367f5fe57a26eddfd7ac238b91db03e5043618",
+    "train.jsonl": "56ca79b416635182819d763af5f8fb0646d8e531ef443d2f0bf5e7c2102db1ac",
+    "validation.jsonl": "1fe7ac3f89158a3f880e910f9b246109a9fe0ddae0403af55afe701e272ae3ae"
+  }
+}

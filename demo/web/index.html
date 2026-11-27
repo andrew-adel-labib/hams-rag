@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hams knowledge desk</title>
+<style>
+  /* Offline by design: no CDN, no web fonts fetched. One family for Arabic + Latin if installed. */
+  :root {
+    --ink: #14202b; --ink-2: #4a5866; --paper: #fafbf9; --panel: #ffffff; --line: #e3ded3;
+    --palm: #0f5c4d; --palm-soft: #e4efeb; --saffron: #b7830f; --saffron-soft: #fbf1d9; --danger: #a33a2b;
+    --s1: #0f5c4d; --s2: #3e8a77; --s3: #7bb3a3; --s4: #b7830f; --s5: #d9b765; --s6: #8a97a3;
+    --font: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8ece9; --ink-2: #a7b3ad; --paper: #101614; --panel: #17201d; --line: #2a3632;
+      --palm: #5fbfa6; --palm-soft: #1d3530; --saffron: #e3b546; --saffron-soft: #3a3020; --danger: #e07a6a;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--font); }
+  :focus-visible { outline: 2px solid var(--palm); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 1.35rem; font-weight: 600; margin: 0; }
+  .health { font-size: .85rem; color: var(--ink-2); }
+  .health b { color: var(--palm); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; margin-top: 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .modes { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; padding: 3px; background: var(--panel); }
+  .modes button { border: 0; background: none; color: var(--ink-2); font: inherit; font-size: .92rem;
+                  padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+  .modes button[aria-pressed="true"] { background: var(--palm); color: #fff; }
+  .mode-help { color: var(--ink-2); font-size: .88rem; margin: 8px 0 14px; min-height: 1.4em; }
+
+  form.ask { display: flex; gap: 10px; }
+  textarea { flex: 1; resize: vertical; min-height: 52px; max-height: 220px; padding: 12px 14px; font: inherit;
+             color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .btn { border: 0; background: var(--palm); color: #fff; font: inherit; font-weight: 600; padding: 0 20px;
+         border-radius: 10px; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.quiet { background: none; color: var(--palm); border: 1px solid var(--line); font-weight: 500; padding: 6px 12px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px;
+          padding: 4px 11px; font: inherit; font-size: .84rem; cursor: pointer; }
+  .chip:hover { border-color: var(--palm); }
+
+  .thread { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; }
+  .turn { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .q { font-weight: 600; }
+  .rewritten { font-size: .84rem; color: var(--ink-2); margin-top: 2px; }
+  .answer { margin-top: 10px; white-space: pre-wrap; }
+  .answer.notfound { color: var(--ink-2); font-style: italic; }
+  .cite { display: inline-block; min-width: 1.5em; padding: 0 .3em; margin: 0 1px; text-align: center;
+          background: var(--saffron-soft); color: var(--saffron); border-radius: 5px; font-size: .8em; font-weight: 700;
+          cursor: pointer; border: 0; font-family: inherit; }
+  .sources { margin-top: 12px; display: grid; gap: 8px; }
+  .src { border-inline-start: 3px solid var(--saffron); padding: 6px 10px; background: var(--paper); border-radius: 0 8px 8px 0; }
+  .src.flash { background: var(--saffron-soft); }
+  .src .meta { font-size: .8rem; color: var(--ink-2); }
+  .src .snip { font-size: .9rem; margin-top: 2px; }
+  .results .hit { padding: 10px 0; border-top: 1px solid var(--line); }
+  .results .hit:first-child { border-top: 0; }
+  .score { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: .8rem; }
+  .followups { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .flag { font-size: .8rem; color: var(--danger); margin-top: 6px; }
+
+  aside .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  aside h2 { font-size: .95rem; margin: 0 0 10px; font-weight: 600; }
+  /* The memorable element: per-request latency timeline */
+  .timeline { position: relative; height: 34px; border-radius: 6px; background: var(--paper); overflow: hidden; border: 1px solid var(--line); }
+  .seg { position: absolute; top: 0; bottom: 0; }
+  .marker { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+  .legend { display: grid; grid-template-columns: 12px 1fr auto; gap: 4px 8px; margin-top: 12px; font-size: .84rem; align-items: center; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .legend span:last-child { font-variant-numeric: tabular-nums; }
+  .total { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .total small { font-size: .85rem; font-weight: 400; color: var(--ink-2); }
+  .muted { color: var(--ink-2); font-size: .85rem; }
+  .session { font-size: .85rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .upload input { font: inherit; font-size: .85rem; max-width: 100%; }
+  .err { color: var(--danger); font-size: .88rem; }
+  @media (prefers-reduced-motion: no-preference) { .seg { transition: width .25s ease-out; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hams knowledge desk</h1>
+    <div class="health" id="health">Checking service…</div>
+  </header>
+
+  <div class="grid">
+    <main>
+      <div class="modes" role="group" aria-label="Search mode">
+        <button type="button" data-mode="quick_search" aria-pressed="false">Quick search</button>
+        <button type="button" data-mode="smart_ai_search" aria-pressed="true">Smart answer</button>
+        <button type="button" data-mode="interactive" aria-pressed="false">Conversation</button>
+      </div>
+      <p class="mode-help" id="modeHelp"></p>
+
+      <form class="ask" id="ask">
+        <textarea id="query" dir="auto" rows="2" placeholder="Ask in Arabic or English — اسأل بالعربية أو الإنجليزية" aria-label="Question"></textarea>
+        <button class="btn" id="send" type="submit">Ask</button>
+      </form>
+      <div class="examples" id="examples"></div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+    </main>
+
+    <aside>
+      <div class="card">
+        <h2>Latency of the last request</h2>
+        <div class="total" id="total">— <small>ms</small></div>
+        <div class="timeline" id="timeline" aria-hidden="true"></div>
+        <div class="legend" id="legend"><span></span><span class="muted">Run a query to see each stage.</span><span></span></div>
+      </div>
+      <div class="card" id="sessionCard" hidden>
+        <h2>Conversation</h2>
+        <div class="session"><span id="sessionInfo">No session yet</span>
+          <button class="btn quiet" id="newSession" type="button">New conversation</button></div>
+      </div>
+      <div class="card upload">
+        <h2>Add a document</h2>
+        <p class="muted">PDF, DOCX, TXT, Markdown or HTML. It is searchable as soon as it is indexed.</p>
+        <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.html,.htm">
+        <div class="muted" id="uploadStatus"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const HELP = {
+  quick_search: "Keyword search. Ranked passages with page and score, no AI, results in milliseconds.",
+  smart_ai_search: "A grounded answer written from the knowledge bank, with numbered sources. Says so when the answer is not there.",
+  interactive: "A conversation that remembers earlier questions, so follow-ups like “and the installation fee?” work.",
+};
+const EXAMPLES = [
+  "ما هي سياسة الاسترجاع للطلبات المتأخرة؟", "What is the SLA for premium support tickets?",
+  "أبغى أعرف الـ pricing حق الباقة المؤسسية", "كم مدة الضمان على غرف النوم؟",
+  "How much does delivery to Jeddah cost for a 1,500 SAR order?", "كم سعر الـ Interior Design Add-on؟",
+];
+const STAGES = [
+  ["preprocessing", "Preprocessing", "--s6"], ["query_rewrite", "Query rewrite", "--s5"],
+  ["retrieval", "Retrieval", "--s1"], ["rerank", "Rerank", "--s2"], ["prompt_build", "Prompt", "--s3"],
+  ["generation_total", "Generation", "--s4"], ["search", "Search", "--s1"], ["postprocessing", "Postprocessing", "--s6"],
+];
+let mode = "smart_ai_search", sessionId = null, busy = false;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const isArabic = (s) => /[\u0600-\u06FF]/.test(s || "");
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll(".modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
+  $("modeHelp").textContent = HELP[m];
+  $("sessionCard").hidden = m !== "interactive";
+}
+document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+EXAMPLES.forEach((q) => {
+  const c = document.createElement("button");
+  c.className = "chip"; c.type = "button"; c.dir = "auto"; c.textContent = q;
+  c.onclick = () => { $("query").value = q; $("query").focus(); };
+  $("examples").appendChild(c);
+});
+$("newSession").onclick = () => { sessionId = null; $("sessionInfo").textContent = "No session yet"; $("thread").innerHTML = ""; };
+$("query").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("ask").requestSubmit(); } });
+
+function renderAnswer(text) {
+  return esc(text).replace(/\[(\d+)\]/g, (_, n) => `<button type="button" class="cite" data-n="${n}" aria-label="Source ${n}">${n}</button>`);
+}
+function renderLatency(lat) {
+  const tl = $("timeline"), lg = $("legend");
+  tl.innerHTML = ""; lg.innerHTML = "";
+  const total = lat.total || 0;
+  $("total").innerHTML = `${total.toFixed(total < 10 ? 1 : 0)} <small>ms total</small>`;
+  let x = 0;
+  STAGES.forEach(([key, label, color]) => {
+    const v = lat[key]; if (v == null) return;
+    const seg = document.createElement("div");
+    seg.className = "seg"; seg.style.left = `${(x / total) * 100}%`; seg.style.width = `${Math.max(0.4, (v / total) * 100)}%`;
+    seg.style.background = `var(${color})`; seg.title = `${label}: ${v.toFixed(1)} ms`;
+    tl.appendChild(seg); x += v;
+    lg.insertAdjacentHTML("beforeend", `<i style="background:var(${color})"></i><span>${label}</span><span>${v.toFixed(1)} ms</span>`);
+  });
+  if (lat.time_to_first_token != null && total) {
+    const m = document.createElement("div"); m.className = "marker";
+    m.style.left = `${Math.min(99.5, (lat.time_to_first_token / total) * 100)}%`; m.title = "First token";
+    tl.appendChild(m);
+    lg.insertAdjacentHTML("beforeend", `<i style="background:var(--ink);width:2px"></i><span>First token</span><span>${lat.time_to_first_token.toFixed(0)} ms</span>`);
+  }
+}
+function sourcesHtml(citations) {
+  return `<div class="sources">${citations.map((c) => `
+    <div class="src" data-src="${c.id}"><div class="meta">[${c.id}] ${esc(c.title || c.doc_id)}${c.section ? " · " + esc(c.section.split(" > ").pop()) : ""}${c.page ? " · page " + c.page : ""}
+    · relevance ${(c.relevance ?? 0).toFixed(2)}</div><div class="snip" dir="auto">${esc(c.snippet)}</div></div>`).join("")}</div>`;
+}
+function wireCitations(el) {
+  el.querySelectorAll(".cite").forEach((b) => b.onclick = () => {
+    const s = el.querySelector(`.src[data-src="${b.dataset.n}"]`);
+    if (s) { s.scrollIntoView({ block: "nearest" }); s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 900); }
+  });
+}
+
+async function runQuick(q, el) {
+  const r = await fetch("/v1/search", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mode: "quick_search", query: q, top_k: 8 }) });
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  const p = await r.json();
+  el.querySelector(".answer").outerHTML = p.results.length ? `<div class="results">${p.results.map((h) => `
+    <div class="hit"><div class="meta muted">${esc(h.title)}${h.section ? " · " + esc(h.section.split(" > ").pop()) : ""}${h.page ? " · page " + h.page : ""}
+    <span class="score"> · score ${h.score}</span></div><div dir="auto">${esc(h.snippet)}</div></div>`).join("")}</div>`
+    : `<div class="answer notfound">No passages matched. Try other keywords or Smart answer.</div>`;
+  renderLatency(p.latency_ms);
+}
+
+async function runStream(q, el) {
+  const body = { mode, query: q, stream: true, session_id: mode === "interactive" ? sessionId : null };
+  const r = await fetch("/v1/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { if (r.status === 404) { sessionId = null; } throw new Error((await r.json()).detail || r.statusText); }
+  const reader = r.body.getReader(), dec = new TextDecoder();
+  const ans = el.querySelector(".answer");
+  let buf = "", text = "", event = null;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const block = buf.slice(0, i); buf = buf.slice(i + 2);
+      for (const line of block.split("\n")) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) {
+          const data = JSON.parse(line.slice(5));
+          if (event === "token") { text += data; ans.textContent = text; ans.dir = "auto"; }
+          if (event === "final") finish(data, el);
+        }
+      }
+    }
+  }
+}
+function finish(p, el) {
+  const ans = el.querySelector(".answer");
+  ans.innerHTML = renderAnswer(p.answer); ans.dir = isArabic(p.answer) ? "rtl" : "ltr";
+  ans.classList.toggle("notfound", !!p.not_found);
+  if (p.query_rewritten && p.query_rewritten !== p.query) {
+    el.querySelector(".rewritten").textContent = `Searched as: ${p.query_rewritten}`;
+  }
+  let extra = p.citations?.length ? sourcesHtml(p.citations) : "";
+  const g = p.grounding || {};
+  if (g.unsupported_numbers?.length) extra += `<div class="flag">Check: ${esc(g.unsupported_numbers.join(", "))} not found in the cited sources.</div>`;
+  if (g.language_drift) extra += `<div class="flag">The answer language differs from the question.</div>`;
+  if (p.degraded) extra += `<div class="flag">Answer generation is unavailable; showing the closest passages.</div>`;
+  if (p.suggested_followups?.length) extra += `<div class="followups">${p.suggested_followups.map((f) =>
+      `<button type="button" class="chip" dir="auto">${esc(f)}</button>`).join("")}</div>`;
+  el.insertAdjacentHTML("beforeend", extra);
+  el.querySelectorAll(".followups .chip").forEach((c) => c.onclick = () => { $("query").value = c.textContent; $("ask").requestSubmit(); });
+  wireCitations(el);
+  if (p.session_id) { sessionId = p.session_id; $("sessionInfo").textContent = `${p.session_id} · turn ${p.turn}`; }
+  renderLatency(p.latency_ms || {});
+}
+
+$("ask").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = $("query").value.trim();
+  if (!q || busy) return;
+  busy = true; $("send").disabled = true;
+  if (mode !== "interactive") $("thread").innerHTML = "";
+  const el = document.createElement("div");
+  el.className = "turn";
+  el.innerHTML = `<div class="q" dir="auto">${esc(q)}</div><div class="rewritten" dir="auto"></div><div class="answer muted">Searching…</div>`;
+  $("thread").appendChild(el); el.scrollIntoView({ block: "nearest" });
+  $("query").value = "";
+  try { mode === "quick_search" ? await runQuick(q, el) : await runStream(q, el); }
+  catch (err) { el.querySelector(".answer").outerHTML = `<div class="err">The request failed: ${esc(err.message)}. Check that the service is running and try again.</div>`; }
+  finally { busy = false; $("send").disabled = false; $("query").focus(); }
+});
+
+$("file").addEventListener("change", async () => {
+  const files = $("file").files; if (!files.length) return;
+  const fd = new FormData(); [...files].forEach((f) => fd.append("files", f));
+  $("uploadStatus").textContent = "Indexing…";
+  try {
+    const r = await fetch("/v1/ingest", { method: "POST", body: fd }); const p = await r.json();
+    $("uploadStatus").textContent = p.files.map((f) => `${f.path}: ${f.status}${f.chunks ? ` (${f.chunks} passages)` : ""}${f.error ? " — " + f.error : ""}`).join(" · ");
+  } catch (err) { $("uploadStatus").textContent = `Upload failed: ${err.message}`; }
+  $("file").value = "";
+});
+
+(async () => {
+  try {
+    const h = await (await fetch("/health")).json();
+    const comps = Object.entries(h.components || {}).filter(([, ok]) => !ok).map(([k]) => k);
+    $("health").innerHTML = `<b>${h.status === "ok" ? "Ready" : "Partly available"}</b> · ${h.documents} documents, ${h.chunks} passages · models: ${esc(h.profile)}`
+      + (comps.length ? ` · unavailable: ${esc(comps.join(", "))}` : "");
+    if (!h.modes.smart_ai_search) { document.querySelector('[data-mode="smart_ai_search"]').disabled = true;
+      document.querySelector('[data-mode="interactive"]').disabled = true; setMode("quick_search"); }
+  } catch { $("health").textContent = "Service unreachable"; }
+})();
+setMode("smart_ai_search");
+</script>
+</body>
+</html>

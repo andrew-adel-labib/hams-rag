@@ -1,0 +1,114 @@
+# Fine-tuning configuration. Every value here is reported in the README / model cards.
+# Hardware presets (presets.<name>) override per-model values: --preset t4 for free
+# Kaggle/Colab T4 GPUs (16 GB, FP16, no BF16), --preset l4 for the target L4 (24 GB, BF16).
+
+seed: 42
+hf_namespace: AndrOidBB7                  # your Hugging Face user/org (for --push)
+
+embedder:
+  base_model: BAAI/bge-m3                # MIT
+  output_dir: models/hams-bge-m3-ft
+  hub_model_id: hams-bge-m3-ft
+  max_seq_length: 512
+  query_max_length: 64
+  freeze_word_embeddings: true           # 250k x 1024 matrix (~45% of params) stays frozen
+  method: full                           # full | lora  (lora = ablation E8)
+  lora: {r: 32, alpha: 64, dropout: 0.05}
+  loss: cached_mnrl                      # cached_mnrl | mnrl | gist (false-negative-aware, uses base as guide)
+  scale: 20.0                            # = 1 / temperature 0.05
+  mini_batch_size: 32                    # GradCache chunk; lower if OOM
+  matryoshka_dims: [1024, 512, 256]
+  num_hard_negatives: 3
+  mine_hard_negatives: true              # base-model mining on the TRAIN split only
+  mining: {range_min: 5, range_max: 50, relative_margin: 0.05, num_negatives: 3, use_reranker_filter: false}
+  fact_aware_sampler: true
+  public_data: [data/public/miracl_ar_train.jsonl, data/public/miracl_en_train.jsonl]
+  public_max_rows: {miracl_ar_train: 3500, miracl_en_train: 1500}
+  epochs: 2
+  batch_size: 128
+  learning_rate: 1.0e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  lr_scheduler: linear
+  eval_steps: 200
+  save_steps: 200
+  save_total_limit: 2
+  early_stopping_patience: 3
+  gradient_checkpointing: true
+
+reranker:
+  base_model: BAAI/bge-reranker-v2-m3    # Apache-2.0
+  embedder_for_mining: models/hams-bge-m3-ft   # mine with the FINE-TUNED embedder (inference distribution)
+  output_dir: models/hams-reranker-ft
+  hub_model_id: hams-reranker-ft
+  max_length: 512
+  loss: bce                              # bce | lambda | mnrl
+  num_negatives: 7
+  candidate_pool: 30                     # hybrid candidates per query used for mining / evaluation
+  epochs: 2
+  batch_size: 16                         # queries per step (x (1+num_negatives) pairs for bce)
+  learning_rate: 1.0e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  eval_steps: 200
+  save_steps: 200
+  save_total_limit: 2
+  gradient_checkpointing: true
+
+generator_lora:
+  base_model: Qwen/Qwen3-4B              # Apache-2.0. Must match GEN_MODEL in .env.* (Qwen3-8B possible on an L4: change all three)
+  output_dir: models/hams-qwen3-rag-lora
+  hub_model_id: hams-qwen3-rag-lora
+  train_file: data/sft/generator_train.jsonl
+  eval_file: data/sft/generator_validation.jsonl
+  quantization: 4bit                     # QLoRA (NF4); "none" for BF16 LoRA on big GPUs
+  lora: {r: 16, alpha: 32, dropout: 0.05,
+         target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+  max_length: 4096
+  epochs: 2
+  batch_size: 2
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 2
+  optim: paged_adamw_8bit
+
+rewriter_lora:
+  base_model: Qwen/Qwen3-1.7B            # Apache-2.0
+  output_dir: models/hams-rewriter-lora
+  hub_model_id: hams-rewriter-lora
+  train_file: data/sft/rewriter_train.jsonl
+  eval_file: data/sft/rewriter_validation.jsonl
+  quantization: none
+  lora: {r: 16, alpha: 32, dropout: 0.05,
+         target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+  max_length: 1024
+  epochs: 3
+  batch_size: 8
+  grad_accum: 2
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  eval_steps: 100
+  save_steps: 100
+  save_total_limit: 2
+  optim: adamw_torch
+
+presets:
+  t4:            # free Kaggle / Colab: 16 GB, FP16, slower -> smaller batches, shorter sequences
+    embedder: {batch_size: 64, mini_batch_size: 16, max_seq_length: 384}
+    reranker: {batch_size: 8, max_length: 384}
+    generator_lora: {base_model: Qwen/Qwen3-4B, max_length: 3072, batch_size: 1, grad_accum: 16}
+    rewriter_lora: {batch_size: 4, grad_accum: 4}
+  l4:            # target hardware: 24 GB, BF16
+    embedder: {batch_size: 128, mini_batch_size: 32}
+    reranker: {batch_size: 16}
+  smoke:         # 2-minute pipeline check on any GPU (or CPU, slowly)
+    embedder: {epochs: 1, batch_size: 8, mini_batch_size: 4, max_seq_length: 128, eval_steps: 5, save_steps: 5,
+               matryoshka_dims: [1024, 256], mine_hard_negatives: false, public_data: []}
+    reranker: {epochs: 1, batch_size: 2, max_length: 128, eval_steps: 5, save_steps: 5, candidate_pool: 8, num_negatives: 3}
+    generator_lora: {base_model: Qwen/Qwen3-0.6B, max_length: 1024, epochs: 1, batch_size: 1, grad_accum: 1, eval_steps: 5, save_steps: 5}
+    rewriter_lora: {base_model: Qwen/Qwen3-0.6B, epochs: 1, batch_size: 2, grad_accum: 1, eval_steps: 5, save_steps: 5}

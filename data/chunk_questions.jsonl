@@ -1,0 +1,80 @@
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "كم يومًا لدي لاسترجاع المنتج؟"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "ما هي مدة الاسترجاع والاستبدال؟"}
+{"chunk_id": "returns_ar#0", "language": "en", "question": "How many days do I have to return a product?"}
+{"chunk_id": "returns_ar#0", "language": "en", "question": "What is the return window for purchases?"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "كم يوم عندي عشان أرجع المنتج؟"}
+{"chunk_id": "returns_ar#1", "language": "ar", "question": "ما هي سياسة الاسترجاع للطلبات المتأخرة؟"}
+{"chunk_id": "returns_ar#1", "language": "ar", "question": "هل يمكن إلغاء طلب مفصل إذا تأخر التوصيل؟"}
+{"chunk_id": "returns_ar#1", "language": "en", "question": "What is the refund policy for delayed orders?"}
+{"chunk_id": "returns_ar#1", "language": "en", "question": "If my custom-made order arrives late, can I cancel and get a full refund?"}
+{"chunk_id": "returns_ar#1", "language": "ar", "question": "طلبي تأخر، أقدر ألغيه وأسترجع فلوسي؟"}
+{"chunk_id": "returns_ar#2", "language": "ar", "question": "هل الاسترجاع مجاني خارج الرياض؟"}
+{"chunk_id": "returns_ar#2", "language": "ar", "question": "كم رسوم الاسترجاع في المدن الأخرى؟"}
+{"chunk_id": "returns_ar#2", "language": "en", "question": "Are returns free outside Riyadh?"}
+{"chunk_id": "returns_ar#2", "language": "en", "question": "How much is the return fee in other cities?"}
+{"chunk_id": "support_sla_en#0", "language": "ar", "question": "ما هو وقت الاستجابة لتذاكر الدعم القياسي؟"}
+{"chunk_id": "support_sla_en#0", "language": "en", "question": "What is the response time for standard support tickets?"}
+{"chunk_id": "support_sla_en#0", "language": "en", "question": "How fast are standard tier tickets resolved?"}
+{"chunk_id": "support_sla_en#1", "language": "ar", "question": "ما هي مدة الاستجابة الأولى لتذاكر الدعم المميز؟"}
+{"chunk_id": "support_sla_en#1", "language": "ar", "question": "كم مدة حل تذاكر الدعم المميز؟"}
+{"chunk_id": "support_sla_en#1", "language": "en", "question": "What is the SLA for premium support tickets?"}
+{"chunk_id": "support_sla_en#1", "language": "en", "question": "How quickly does premium support respond?"}
+{"chunk_id": "support_sla_en#1", "language": "ar", "question": "كم الـ SLA حق الـ premium support؟"}
+{"chunk_id": "support_sla_en#1", "language": "ar", "question": "هل تعالج التذاكر الحرجة في عطلة نهاية الأسبوع؟"}
+{"chunk_id": "support_sla_en#1", "language": "en", "question": "Are critical P1 tickets handled on weekends?"}
+{"chunk_id": "support_sla_en#2", "language": "ar", "question": "ما التعويض إذا لم يتم الالتزام بمستوى الخدمة؟"}
+{"chunk_id": "support_sla_en#2", "language": "en", "question": "What compensation do I get if the SLA is missed?"}
+{"chunk_id": "support_sla_en#2", "language": "ar", "question": "وش التعويض لو ما التزموا بالـ SLA؟"}
+{"chunk_id": "pricing_mixed#0", "language": "ar", "question": "كم سعر باقة الأعمال؟"}
+{"chunk_id": "pricing_mixed#0", "language": "en", "question": "How much does the Business Plan cost per month?"}
+{"chunk_id": "pricing_mixed#0", "language": "ar", "question": "كم الـ price حق الـ Business Plan؟"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "كم سعر الباقة المؤسسية؟"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "هل سعر الباقة المؤسسية يشمل الضريبة؟"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "What is the price of the Enterprise Plan?"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "Does the enterprise price include VAT?"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "أبغى أعرف الـ pricing حق الباقة المؤسسية"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "بكم الباقة المؤسسية بالشهر؟"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "ما مزايا الباقة المؤسسية؟"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "What benefits come with the Enterprise Plan?"}
+{"chunk_id": "pricing_mixed#2", "language": "ar", "question": "كم سعر خدمة التصميم الداخلي؟"}
+{"chunk_id": "pricing_mixed#2", "language": "en", "question": "How much is the interior design add-on?"}
+{"chunk_id": "pricing_mixed#2", "language": "ar", "question": "كم سعر الـ Interior Design Add-on؟"}
+{"chunk_id": "installation_ar#0", "language": "ar", "question": "هل التركيب مجاني للقطع الأساسية؟"}
+{"chunk_id": "installation_ar#0", "language": "en", "question": "Is installation free for basic pieces?"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "كم رسوم تركيب غرفة النوم؟"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "كم رسوم التركيب حسب نوع المنتج؟"}
+{"chunk_id": "installation_ar#1", "language": "en", "question": "How much does it cost to install a full bedroom set?"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "كم ياخذون على تركيب المطبخ؟"}
+{"chunk_id": "installation_ar#2", "language": "ar", "question": "هل توجد رسوم إضافية للأدوار العالية بدون مصعد؟"}
+{"chunk_id": "installation_ar#2", "language": "en", "question": "Is there an extra fee for upper floors without an elevator?"}
+{"chunk_id": "installation_ar#2", "language": "ar", "question": "طيب لو الدور الرابع وما فيه مصعد؟"}
+{"chunk_id": "warranty_ar#0", "language": "ar", "question": "كم مدة الضمان على غرف النوم؟"}
+{"chunk_id": "warranty_ar#0", "language": "en", "question": "How long is the warranty on bedroom sets?"}
+{"chunk_id": "warranty_ar#0", "language": "ar", "question": "كم سنة ضمان غرف النوم؟"}
+{"chunk_id": "warranty_ar#1", "language": "ar", "question": "كم مدة ضمان الكنب؟"}
+{"chunk_id": "warranty_ar#1", "language": "en", "question": "What is the warranty on sofas?"}
+{"chunk_id": "warranty_ar#2", "language": "ar", "question": "كم ضمان مرتبة HMS-MT-500؟"}
+{"chunk_id": "warranty_ar#2", "language": "en", "question": "What is the warranty on the HMS-MT-500 mattress?"}
+{"chunk_id": "delivery_en#0", "language": "ar", "question": "هل التوصيل مجاني داخل الرياض؟"}
+{"chunk_id": "delivery_en#0", "language": "en", "question": "Is delivery free in Riyadh?"}
+{"chunk_id": "delivery_en#0", "language": "en", "question": "How much is delivery in Riyadh for small orders?"}
+{"chunk_id": "delivery_en#0", "language": "ar", "question": "التوصيل للرياض ببلاش؟"}
+{"chunk_id": "delivery_en#1", "language": "ar", "question": "كم رسوم التوصيل إلى جدة؟"}
+{"chunk_id": "delivery_en#1", "language": "en", "question": "How much does delivery to Jeddah cost for a 1,500 SAR order?"}
+{"chunk_id": "delivery_en#2", "language": "ar", "question": "كم رسوم التوصيل للمدن الأخرى؟"}
+{"chunk_id": "delivery_en#2", "language": "en", "question": "Do you deliver outside Saudi Arabia?"}
+{"chunk_id": "delivery_en#2", "language": "en", "question": "What is the delivery fee for other cities?"}
+{"chunk_id": "payments_en#0", "language": "ar", "question": "ما هي طرق الدفع المتاحة؟"}
+{"chunk_id": "payments_en#0", "language": "en", "question": "Which payment methods do you accept?"}
+{"chunk_id": "payments_en#1", "language": "ar", "question": "هل يوجد تقسيط عبر تابي؟"}
+{"chunk_id": "payments_en#1", "language": "en", "question": "Can I pay in instalments?"}
+{"chunk_id": "payments_en#1", "language": "ar", "question": "هل فيه installments مع Tabby؟"}
+{"chunk_id": "loyalty_en#0", "language": "ar", "question": "كم نقطة أحصل عليها مقابل كل 10 ريالات؟"}
+{"chunk_id": "loyalty_en#0", "language": "en", "question": "How many loyalty points do I earn per purchase?"}
+{"chunk_id": "loyalty_en#1", "language": "ar", "question": "متى تنتهي صلاحية نقاط الولاء؟"}
+{"chunk_id": "loyalty_en#1", "language": "en", "question": "When do loyalty points expire?"}
+{"chunk_id": "showrooms_ar#0", "language": "ar", "question": "أين يقع معرض الرياض؟"}
+{"chunk_id": "showrooms_ar#0", "language": "ar", "question": "من هي مديرة معرض الرياض؟"}
+{"chunk_id": "showrooms_ar#0", "language": "en", "question": "Where is the Riyadh showroom?"}
+{"chunk_id": "showrooms_ar#1", "language": "ar", "question": "ما هي أوقات عمل معرض جدة؟"}
+{"chunk_id": "showrooms_ar#1", "language": "en", "question": "What are the opening hours of the Jeddah showroom?"}

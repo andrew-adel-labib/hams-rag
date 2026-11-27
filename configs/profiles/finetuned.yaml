@@ -1,0 +1,14 @@
+# AFTER fine-tuning. Replace AndrOidBB7 with your Hugging Face namespace.
+embedder:
+  model: AndrOidBB7/hams-bge-m3-ft
+  url: http://localhost:8081
+reranker:
+  model: AndrOidBB7/hams-reranker-ft
+  url: http://localhost:8082
+  # calib_a / calib_b / abstain_threshold are written by scripts/calibrate_reranker.py
+llm:
+  model: hams-rag                   # LoRA adapter name registered in vLLM (--lora-modules)
+rewriter:
+  model: hams-rewriter              # LoRA adapter name on the rewriter vLLM
+vector_store:
+  collection: kb_chunks_ft
