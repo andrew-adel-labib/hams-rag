@@ -19,7 +19,7 @@ Replace ≈ sizes with values measured on your machine (`du -sh models/*`, `nvid
 | Dataset | Use | License |
 |---|---|---|
 | Hams KB-RAG (synthetic, this project) | train / eval | project license (below) |
-| MIRACL ar/en (miracl/miracl; read from the parquet mirror Cohere/miracl-{ar,en}-queries-22-12, same queries and judgements, embeddings dropped) | regularizer, OOD eval, latency distractors | Apache-2.0 |
+| MIRACL v1.0 Arabic (miracl/miracl topics + qrels, miracl/miracl-corpus passages; raw files, no loading script) | regularizer, OOD eval, latency distractors | Apache-2.0 |
 | Not used: mMARCO (MS MARCO terms are non-commercial), NLLB for translation (CC-BY-NC) | — | — |
 
 ## Software and containers

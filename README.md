@@ -110,7 +110,8 @@ Riyadh vs Jeddah delivery, bedroom vs sofa warranty…). Full documentation is i
 - **Splits:** by **document**, 70/10/20, stratified by language, frozen with SHA-256 hashes in `data/splits/manifest.json`.
 - **Generation modes:** `--llm none` (deterministic template data, used by CI) or `--llm openai` (open teacher
   model expands the bible, writes prose, generates and judges queries, back-translates).
-- **Public data:** MIRACL Arabic/English (Apache-2.0) as a training regularizer and an out-of-domain check.
+- **Public data:** MIRACL Arabic (Apache-2.0) as a training regularizer and an out-of-domain check, read from the
+  official raw files (`scripts/download_public_data.py`; `--langs ar en` adds English, whose corpus is ~33M passages).
 - **License:** synthetic data and code under the project license (see `LICENSES.md`); MIRACL under Apache-2.0.
 
 The `data/` folder shipped in the repository is the **template-mode** dataset (seconds to regenerate, used by
@@ -131,7 +132,7 @@ and `smoke`. Training logs are written to `results/train_logs/`.
 | Loss | `CachedMultipleNegativesRankingLoss` (InfoNCE, scale 20 = τ 0.05) inside `MatryoshkaLoss` (1024/512/256) |
 | Hard negatives | designed confusers + BM25 negatives + base-model mining (ranks 5–50, 5% relative margin), never a chunk sharing a fact with a positive |
 | Batching | fact-aware sampler: no two queries about the same fact in one batch (no false in-batch negatives) |
-| Data | KB train split + augmentations (≤30%) + MIRACL ar/en |
+| Data | KB train split + augmentations (≤30%) + MIRACL ar (en optional) |
 | Hyperparameters | 2 epochs, batch 128 (64 on T4), LR 1e-5, warmup 0.1, weight decay 0.01, linear decay, BF16 (FP16 on T4) |
 | Selection | macro-average validation nDCG@10 over language buckets, early stopping patience 3 |
 

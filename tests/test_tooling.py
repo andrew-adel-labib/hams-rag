@@ -192,42 +192,54 @@ def test_error_analysis_detects_hand_written_root_causes():
 download_public = _load("download_public_data", "scripts/download_public_data.py")
 
 
-class _FakeDS(list):
-    column_names = ["query_id", "query", "positive_passages", "negative_passages", "emb"]
+def _fake_miracl(tmp_path):
+    import gzip
 
-    def remove_columns(self, col):
-        out = _FakeDS(self)
-        out.column_names = [c for c in self.column_names if c != col]
-        return out
+    files = {
+        ("miracl/miracl", "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-train.tsv"): "1\tما عاصمة مصر؟\n2\tسؤال بلا إجابة\n",
+        ("miracl/miracl", "miracl-v1.0-ar/qrels/qrels.miracl-v1.0-ar-train.tsv"): "1 Q0 10#0 1\n1 Q0 11#0 0\n2 Q0 12#0 0\n",
+        ("miracl/miracl", "miracl-v1.0-ar/topics/topics.miracl-v1.0-ar-dev.tsv"): "3\tمن كتب الرواية؟\n",
+        ("miracl/miracl", "miracl-v1.0-ar/qrels/qrels.miracl-v1.0-ar-dev.tsv"): "3 Q0 13#0 1\n",
+        ("miracl/miracl", "miracl.py"): "",
+    }
+    docs = [{"docid": d, "title": f"t{d}", "text": f"text {d}"} for d in ("10#0", "11#0", "12#0", "13#0", "99#0")]
+    shard = tmp_path / "docs-0.jsonl.gz"
+    with gzip.open(shard, "wt", encoding="utf-8") as fh:
+        fh.write("".join(json.dumps(d) + "\n" for d in docs))
+
+    class Api:
+        def list_repo_files(self, repo, repo_type):
+            names = [n for r, n in files if r == repo]
+            return names + (["miracl-corpus-v1.0-ar/docs-0.jsonl.gz"] if repo == "miracl/miracl-corpus" else [])
+
+    def download(repo, name):
+        if repo == "miracl/miracl-corpus":
+            return str(shard)
+        path = tmp_path / name.replace("/", "_")
+        path.write_text(files[(repo, name)], encoding="utf-8")
+        return str(path)
+
+    return download_public.Miracl(api=Api(), download=download)
 
 
-def test_miracl_reads_parquet_mirror_without_scripts():
-    calls = []
+def test_miracl_reads_raw_files_without_scripts(tmp_path):
+    import random
 
-    def fake_load(*args, split, **kw):
-        calls.append((args, kw))
-        return _FakeDS([{"query": "q", "positive_passages": [], "negative_passages": []}])
+    m = _fake_miracl(tmp_path)
+    data = m.load("ar", {"train": None, "dev": None}, random.Random(0))
+    assert [r["query"] for r in data["train"]] == ["ما عاصمة مصر؟"]          # query without a positive dropped
+    row = data["train"][0]
+    assert [p["docid"] for p in row["positive_passages"]] == ["10#0"]
+    assert [p["docid"] for p in row["negative_passages"]] == ["11#0"]      # judged non-relevant, not random
+    assert [p["docid"] for p in data["dev"][0]["positive_passages"]] == ["13#0"]
+    assert not any("miracl.py" in u for u in m.used)                     # the loading script is never read
 
-    ds = download_public.load_split("ar", "train", load_dataset=fake_load)
-    assert calls == [(("Cohere/miracl-ar-queries-22-12",), {})]          # no trust_remote_code
-    assert "emb" not in ds.column_names
-    assert download_public.USED["ar/train"].startswith("cohere-parquet-mirror")
 
+def test_miracl_reports_missing_language(tmp_path):
+    import random
 
-def test_miracl_falls_back_then_reports_every_error():
-    def fake_load(*args, split, **kw):
-        if args[0].startswith("Cohere/"):
-            raise FileNotFoundError("gone")
-        return _FakeDS([])
-
-    download_public.load_split("en", "train", load_dataset=fake_load)
-    assert download_public.USED["en/train"].startswith("official-parquet-branch")
-
-    def always_fail(*args, split, **kw):
-        raise ValueError("nope")
-
-    with pytest.raises(RuntimeError, match="Cohere/miracl-en-queries-22-12"):
-        download_public.load_split("en", "train", load_dataset=always_fail)
+    with pytest.raises(RuntimeError, match="miracl-v1.0-xx"):
+        _fake_miracl(tmp_path).load("xx", {"train": None}, random.Random(0))
 
 
 # --------------------------------------------------------------------------- single-GPU training guard
