@@ -45,7 +45,7 @@ services:
     restart: unless-stopped
 
   qdrant:
-    image: qdrant/qdrant:${QDRANT_TAG:-v1.13.4}
+    image: qdrant/qdrant:${QDRANT_TAG:-v1.19.0}   # qdrant-client 1.20 supports servers within one minor version
     profiles: ["cpu", "full"]
     ports: ["6333:6333"]
     volumes: ["qdrant_data:/qdrant/storage"]

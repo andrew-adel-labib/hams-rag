@@ -8,6 +8,7 @@
     uv run tasks.py judge                        add LLM-judge metrics (stops the stack first)
     uv run tasks.py index calibrate --profile finetuned     several tasks run in order
     uv run tasks.py bench --profile base --dry-run          print the commands without running them
+    python tasks.py evaluate --native --profile base         no Docker (Kaggle 2x T4): scripts/native_stack.py
 
 Standard library only. Python commands run in the project environment (the .venv that uv manages,
 or the interpreter that already has the dependencies, e.g. on Kaggle/Colab), environment variables are
@@ -41,7 +42,7 @@ PROTECTED_RESULT_DIRS = {"train_logs"}
 COMPOSE_PROFILES = ("cpu", "full", "judge")
 # tasks whose behaviour depends on --profile (the banner shows it only for these)
 PROFILE_TASKS = {"serve", "index", "calibrate", "prepare", "bench", "bench-retrieval", "bench-generation",
-                 "bench-latency", "bench-concurrency", "evaluate"}
+                 "bench-latency", "bench-concurrency", "evaluate", "restart-api"}
 
 
 class TaskError(RuntimeError):
@@ -65,9 +66,18 @@ def _python() -> list[str]:
     return ["uv", "run", "--frozen", "python"]
 
 
+def _native_stack():
+    """scripts/native_stack.py as a module (standard library only, like this file)."""
+    spec = importlib.util.spec_from_file_location("native_stack", ROOT / "scripts" / "native_stack.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 class Runner:
     def __init__(self, opts: argparse.Namespace):
         self.o = opts
+        self._native_env: dict[str, str] | None = None
 
     # -- process execution ---------------------------------------------------------------------
     def run(self, cmd: list[str], env: dict[str, str] | None = None, check: bool = True) -> int:
@@ -86,7 +96,18 @@ class Runner:
         return code
 
     def py(self, *args: str, env: dict[str, str] | None = None, check: bool = True) -> int:
+        if self.o.native:   # native stack: localhost URLs, in-process FP16 models on the app GPU
+            env = {**self.native_env(), **(env or {})}
         return self.run([*_python(), *args], env=env, check=check)
+
+    def native_env(self) -> dict[str, str]:
+        if self._native_env is None:
+            self._native_env = _native_stack().native_env(self.profile)
+        return self._native_env
+
+    def stack(self, command: str, profile: str | None = None) -> int:
+        """scripts/native_stack.py <command> (the Docker-free equivalent of `docker compose ...`)."""
+        return self.run([*_python(), "scripts/native_stack.py", command, "--profile", profile or self.profile])
 
     def compose(self, *args: str, env_file: str | None = None, env: dict[str, str] | None = None) -> int:
         cmd = ["docker", "compose"]
@@ -127,7 +148,8 @@ class Runner:
         deadline = time.monotonic() + seconds
         while not self.healthy(url):
             if time.monotonic() > deadline:
-                raise TaskError(f"{what} not healthy at {url} after {seconds:.0f}s (see: docker compose logs)")
+                where = "python scripts/native_stack.py status" if self.o.native else "docker compose logs"
+                raise TaskError(f"{what} not healthy at {url} after {seconds:.0f}s (see: {where})")
             time.sleep(3)
         print(f"  {what} is healthy ({url})")
 
@@ -190,6 +212,14 @@ def doctor(r: Runner) -> None:
     line("OK" if docker else "WARN", "docker", docker or "missing (needed for the serving stack)")
     compose = version(["docker", "compose", "version", "--short"]) if docker else None
     line("OK" if compose else "WARN", "docker compose", f"v{compose}" if compose else "missing (Compose v2 plugin)")
+    if r.o.native or not docker:
+        ns = _native_stack()
+        has_vllm = (ns.VLLM_ENV / "bin" / "vllm").exists() or shutil.which("vllm") is not None
+        line("OK" if has_vllm else "INFO", "native: vLLM", f"{ns.VLLM_ENV}" if has_vllm
+             else "not installed (no-Docker serving: python tasks.py native-setup)")
+        has_qdrant = (ns.QDRANT_DIR / "qdrant").exists()
+        line("OK" if has_qdrant else "INFO", "native: Qdrant binary", str(ns.QDRANT_DIR / "qdrant") if has_qdrant
+             else "not installed (python tasks.py native-setup)")
     gpu = version(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv,noheader"])
     line("OK" if gpu else "INFO", "NVIDIA GPU", gpu or "none (fine for laptop / CI; benchmarks need the L4)")
     busy = []
@@ -307,6 +337,16 @@ def pull_data(r: Runner) -> None:
     r.py("scripts/hub.py", "pull-data", "--hf-user", r.hf_user())
 
 
+@task("Data", "download benchmark results from your private Hub results repo into results/ (--hf-user)")
+def pull_results(r: Runner) -> None:
+    r.py("scripts/hub.py", "pull-results", "--hf-user", r.hf_user())
+
+
+@task("Data", "upload results/ to your private Hub results repo, to continue in another session (--hf-user)")
+def push_results(r: Runner) -> None:
+    r.py("scripts/hub.py", "push-results", "--hf-user", r.hf_user())
+
+
 @task("Data", "upload data/ to your private Hub dataset repo (--hf-user)")
 def push_data(r: Runner) -> None:
     r.py("scripts/hub.py", "push-data", "--hf-user", r.hf_user())
@@ -351,35 +391,66 @@ def _up(r: Runner, env_file: str | None, profile: str, env: dict[str, str] | Non
               env_file=env_file, env=env)
 
 
+def _native_up(r: Runner, profile: str) -> None:
+    r.stack("up", profile)
+    r.stack("api", profile)
+
+
+@task("Setup", "no-Docker machines (Kaggle/Colab): vLLM in its own Python 3.12 env + the Qdrant binary")
+def native_setup(r: Runner) -> None:
+    r.stack("setup")
+
+
 @task("Serving", "start the full GPU stack for --profile base|finetuned and wait until healthy")
 def serve(r: Runner) -> None:
+    if r.o.native:
+        if r.profile == "mock":
+            _native_up(r, "mock")
+            return
+        _native_up(r, r.serving_profile())
+        return
     _up(r, f".env.{r.serving_profile()}", "full")
 
 
 @task("Serving", "full stack with base models (same as: serve --profile base)")
 def serve_base(r: Runner) -> None:
+    if r.o.native:
+        _native_up(r, "base")
+        return
     _up(r, ".env.base", "full")
 
 
 @task("Serving", "Quick Search only (CPU): API + Qdrant + Valkey")
 def serve_cpu(r: Runner) -> None:
+    if r.o.native:
+        _native_up(r, "mock")
+        return
     _up(r, ".env.base", "cpu", env={"AI_MODES_ENABLED": "false"})
 
 
 @task("Serving", "stop every container of the project (keeps volumes and the index)")
 def down(r: Runner) -> None:
+    if r.o.native:
+        r.stack("down")
+        return
     args = [a for p in COMPOSE_PROFILES for a in ("--profile", p)]
     r.compose(*args, "down", env_file=".env.base")
 
 
 @task("Serving", "show containers and their health")
 def status(r: Runner) -> None:
+    if r.o.native:
+        r.stack("status")
+        return
     args = [a for p in COMPOSE_PROFILES for a in ("--profile", p)]
     r.compose(*args, "ps", env_file=".env.base")
 
 
 @task("Serving", "restart the API container (reloads index + calibration) and wait for /health")
 def restart_api(r: Runner) -> None:
+    if r.o.native:
+        r.stack("api")
+        return
     r.compose("restart", "api", env_file=".env.base")
     r.wait_http(f"{r.o.api}/health", 180, "API")
 
@@ -466,6 +537,9 @@ def evaluate(r: Runner) -> None:
 
 @task("Judge", "start the judge container alone and wait until it is healthy")
 def judge_up(r: Runner) -> None:
+    if r.o.native:
+        r.stack("judge-up")
+        return
     _up(r, ".env.finetuned", "judge")
 
 
@@ -480,6 +554,9 @@ def judge_run(r: Runner) -> None:
 
 @task("Judge", "stop the judge container")
 def judge_down(r: Runner) -> None:
+    if r.o.native:
+        r.stack("judge-down")
+        return
     r.compose("--profile", "judge", "down", env_file=".env.finetuned")
 
 
@@ -577,6 +654,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--timeout", type=int, default=2400, help="seconds to wait for containers to be healthy")
     ap.add_argument("--force", action="store_true", help="data: overwrite a teacher dataset; judge-run: re-judge all")
     ap.add_argument("--keep-judge", action="store_true", help="judge: leave the judge container running")
+    ap.add_argument("--native", action="store_true", default=os.environ.get("HAMS_NATIVE") == "1",
+                    help="serve without Docker (Kaggle/Colab 2x T4): scripts/native_stack.py; or env HAMS_NATIVE=1")
     ap.add_argument("--all-results", action="store_true", help="clean: also remove generated benchmark reports")
     ap.add_argument("-n", "--dry-run", action="store_true", help="print the commands without running them")
     opts = ap.parse_args(argv)

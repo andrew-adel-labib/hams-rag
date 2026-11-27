@@ -9,8 +9,8 @@ A fully self-hosted, open-source retrieval-augmented generation system over a bi
 | **Smart AI Search** | Grounded answer with citations; "not found" instead of guessing | fine-tuned BGE-M3 + fine-tuned reranker + Qwen3 (LoRA) |
 | **Interactive AI Search** | Multi-turn chat with session memory, query rewriting, follow-ups, language switching | same + fine-tuned Qwen3-1.7B rewriter |
 
-Fine-tuned models: `AndrOidBB7/hams-bge-m3-ft`, `AndrOidBB7/hams-reranker-ft`, `AndrOidBB7/hams-qwen3-rag-lora`,
-`AndrOidBB7/hams-rewriter-lora` (links added after training). Demo video: _link_.
+Fine-tuned models: `<hf-user>/hams-bge-m3-ft`, `<hf-user>/hams-reranker-ft`, `<hf-user>/hams-qwen3-rag-lora`,
+`<hf-user>/hams-rewriter-lora` (links added after training). Demo video: _link_.
 
 ---
 
@@ -59,10 +59,11 @@ ingestion: PDF/DOCX/HTML/MD/TXT ─► loaders (structure, pages) ─► section
 | `qdrant` | vector index (HNSW, INT8 scalar quantization) | CPU |
 | `valkey` | session memory | CPU |
 | `tei-embed` / `tei-rerank` | Text-Embeddings-Inference, FP16, dynamic batching | GPU |
-| `vllm-gen` | generator, AWQ INT4, prefix caching, chunked prefill, LoRA | GPU (0.50 of 24 GB) |
-| `vllm-rewrite` | rewriter (1.7B + LoRA) | GPU (0.12 of 24 GB) |
+| `vllm-gen` | generator, AWQ INT4, prefix caching, chunked prefill, LoRA | GPU (0.45 of 24 GB; `GEN_GPU_UTIL`) |
+| `vllm-rewrite` | rewriter (1.7B + LoRA) | GPU (0.22 of 24 GB; `REWRITE_GPU_UTIL`) |
 
 Planned GPU budget on one L4: about 20 GB of 24 GB. The measured peak is in `results/concurrency_report.md`.
+Without Docker (Kaggle 2× T4) the same services run as processes; see [§7.1](#71-benchmark-hardware-kaggle-2-t4-without-docker).
 
 ## 3. Why this architecture for Arabic + English
 
@@ -90,7 +91,7 @@ by measured values in `LICENSES.md`.
 | Generator + LoRA | [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) (served as [Qwen3-4B-AWQ](https://huggingface.co/Qwen/Qwen3-4B-AWQ)) | Apache-2.0 | yes | ≈2.7 GB | ≈12 GB reserved incl. KV | GGUF/llama.cpp | yes | AWQ INT4 / FP8 | weaker in dialect than MSA |
 | Rewriter + LoRA | [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | Apache-2.0 | yes | ≈3.4 GB | ≈2.9 GB | yes | yes | BF16 | short outputs only |
 | Teacher (data only) | Qwen3-32B-AWQ / 14B-AWQ | Apache-2.0 | yes | — | — | — | yes | AWQ | not part of serving |
-| Judge (eval only) | Mistral-Small-3.x-24B | Apache-2.0 | yes | — | — | — | yes | AWQ | validated against humans |
+| Judge (eval only) | Mistral-Small-3.x-24B (3.1 W4A16 on L4; 2501 AWQ on T4) | Apache-2.0 | yes | — | — | — | yes | AWQ / W4A16 | validated against humans |
 | Qdrant, Tantivy, vLLM, TEI, Valkey, FastAPI | — | Apache-2.0 / MIT / BSD-3 | yes | — | — | — | — | — | see `LICENSES.md` |
 
 ## 5. Dataset
@@ -114,7 +115,7 @@ Riyadh vs Jeddah delivery, bedroom vs sofa warranty…). Full documentation is i
 
 The `data/` folder shipped in the repository is the **template-mode** dataset (seconds to regenerate, used by
 tests and smoke runs). The full teacher-generated dataset is published to the private HF dataset repo
-`AndrOidBB7/hams-kb-rag` with its version tag.
+`<hf-user>/hams-kb-rag` with its version tag.
 
 ## 6. Fine-tuning
 
@@ -161,7 +162,7 @@ the rewrite gate, and precomputed follow-ups. Every attempt, including failures,
 ### 6.6 Free GPUs
 `notebooks/free_gpu_finetune.ipynb` runs the whole training side on a free Kaggle/Colab T4. The `t4` preset
 uses FP16 with smaller batches; every run pushes checkpoints to the Hub and resumes automatically.
-**Benchmarks must be run on the L4.**
+`notebooks/kaggle_benchmark.ipynb` runs the before/after benchmarks on the same free hardware (§7.1).
 
 ## 7. Reproduce end to end
 
@@ -195,6 +196,56 @@ Plain `python ...` works the same after activating the environment
 then stops the stack, starts the judge container alone, scores the saved answers with
 `scripts/judge_outputs.py` (resumable) and stops it. Metric definitions are shared
 (`hams_rag/eval/generation.py`), so the result is identical to a one-pass run.
+
+### 7.1 Benchmark hardware: Kaggle 2× T4 without Docker
+
+> **Deviation from the brief, stated up front.** The brief names one NVIDIA L4 (24 GB). The published numbers in
+> `results/` were measured on a free **Kaggle notebook with 2× NVIDIA T4 (16 GB each)**, because no L4 was
+> available at no cost. Every run records its exact hardware, driver, library versions and git commit in
+> `results/environment_<run>.json`.
+
+**What this does and does not affect.**
+
+- **Before vs after is a fair comparison.** Both profiles run on identical hardware, software, settings and test
+  data; only the model paths differ (`.env.base` vs `.env.finetuned`). Quality metrics (Recall, MRR, nDCG,
+  faithfulness, citations, not-found F1, …) do not depend on the GPU.
+- **Absolute latency and throughput are T4 numbers.** The T4 (Turing) has no BF16 and no Marlin kernels, and
+  vLLM runs its V0 engine on it, so the generator uses plain AWQ kernels with FP16 activations. An L4 is a newer
+  architecture and is expected to be faster; the L4 targets in §13 are therefore checked against T4 numbers, which
+  is the conservative direction. The L4 path (`docker compose`, RUNBOOK Phases 5–8) is unchanged and
+  reproduces the same benchmarks on an L4.
+- **Serving topology.** One L4 holds everything; on 2× T4 the generator has GPU 0 and the rewriter, the API and the
+  embedder/reranker share GPU 1. The judge (§7, two-pass) uses both GPUs with tensor parallelism while the stack
+  is stopped.
+
+**How it is served without Docker.** Kaggle has no Docker, so `scripts/native_stack.py` starts the same services
+as ordinary processes on the same ports; `--native` switches any task to it:
+
+| Service | Docker (L4) | Native (`--native`, 2× T4) |
+|---|---|---|
+| vector store | `qdrant/qdrant:v1.19.0` container | Qdrant v1.19.0 static binary (same release) |
+| generator | `vllm/vllm-openai:v0.9.2`, AWQ-Marlin | vLLM 0.9.2 in its own Python 3.12 env, GPU 0, plain AWQ |
+| rewriter | vLLM container | vLLM 0.9.2, GPU 1 |
+| embedder / reranker | TEI containers, FP16 | sentence-transformers in the API process, FP16, GPU 1 |
+| sessions | Valkey | in-memory (one API process) |
+| judge | Mistral-Small-3.1-24B W4A16 | Mistral-Small-24B-Instruct-2501 AWQ, tensor parallel 2 (W4A16 needs Marlin, i.e. Ampere+) |
+
+Both profiles are judged by the same judge in a given run, so judge metrics compare base vs fine-tuned fairly, but
+judge scores from the Docker and native paths are not interchangeable. The judge is validated against human
+ratings (§11) either way.
+
+```text
+python tasks.py native-setup                                  # vLLM env + Qdrant binary (once per session)
+python tasks.py evaluate --native --profile base --duration 60
+python tasks.py evaluate --native --profile finetuned --duration 60
+python tasks.py judge human-sheet report --native
+```
+
+The notebook `notebooks/kaggle_benchmark.ipynb` wraps exactly these commands in four runs (`check`, `base`,
+`finetuned`, `judge`) that move their results between sessions through a private Hub repo
+(`tasks.py push-results` / `pull-results`). `--duration 60` halves the concurrency step to fit Kaggle's session
+limit; the setting is recorded in `results/environment_<run>.json`. The whole native flow is rehearsed on CPU with
+`python tasks.py native-setup serve index calibrate restart-api bench --native --profile mock`.
 
 ### Dependency management (uv)
 | File | Role |
@@ -259,7 +310,7 @@ reranked results side by side, which is used in the video to show base vs fine-t
 ## 12. Results
 
 All numbers are produced by the scripts above. **Never edit these tables by hand**: paste them from the
-generated files after the L4 runs.
+generated files after the benchmark runs. Hardware of every run: `results/environment_<run>.json` (§7.1).
 
 - Before vs after fine-tuning: `results/before_after.md`, with a written conclusion stating whether
   fine-tuning improved retrieval, answers, latency, or a combination.
@@ -270,6 +321,7 @@ generated files after the L4 runs.
 ## 13. Latency and concurrency
 
 Targets (p95, one L4): Quick Search < 100 ms; Smart AI TTFT < 1.5 s and total < 4 s; rewrite < 200 ms.
+The published measurements were taken on 2× T4 (§7.1); each report states the GPU it ran on.
 Reports: `results/latency_report.md` and `results/concurrency_report.md`, including the hardware fingerprint,
 batch and streaming settings, and the longest input tested.
 
@@ -278,6 +330,8 @@ Measured during development, on 1 vCPU with no GPU: Quick Search p95 was **8.1 m
 
 ## 14. Known limitations
 
+- **Benchmark hardware.** Measured on 2× T4 16 GB instead of the L4 24 GB the brief names (§7.1). Before/after
+  deltas are unaffected; absolute latency and throughput are T4 figures.
 - **Synthetic data.** The knowledge bank is fictional and generated from one bible; the teacher shares a model
   family with the generator. Mitigations: a hand-verified test subset, an overlap cap, and MIRACL as an
   out-of-domain check.
@@ -301,13 +355,13 @@ distilled generator for CPU-only deployment.
 hams_rag/        package: text, ingest, index, search, models, generation, interactive, data, training, eval, api
 scripts/         prepare_data, build_index, ingest, infer, train_*, calibrate_reranker, build_sft_data,
                  benchmark_*, judge_outputs, error_analysis, compare_before_after, download_public_data,
-                 quantize_awq, hub (pull/push models and dataset)
+                 quantize_awq, hub (pull/push models, dataset, results), native_stack (serving without Docker)
 tasks.py         cross-platform task runner (replaces the Makefile): uv run tasks.py
 configs/         serving_config.yaml, training_config.yaml, profiles/{base,finetuned,mock}.yaml
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
-demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training notebook
+demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
 human_eval/      blinded sheet builder + scorer           results/  generated reports only
-tests/           125 tests (CPU, no network, no Docker)
+tests/           176 tests (CPU, no network, no Docker)
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors
 RUNBOOK.md       step-by-step implementation guide        model_card.md  DATASHEET.md  LICENSES.md
 ```

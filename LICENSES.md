@@ -12,7 +12,8 @@ Replace ≈ sizes with values measured on your machine (`du -sh models/*`, `nvid
 | Qwen/Qwen3-4B (T4 variant) | generator (alt.) | Apache-2.0 | yes | ≈2.6 GB AWQ | — |
 | Qwen/Qwen3-1.7B (+ LoRA) | rewriter | Apache-2.0 | yes | ≈3.4 GB BF16 | ≈2.9 GB |
 | Qwen3-32B-AWQ / Qwen3-14B-AWQ | data teacher (offline) | Apache-2.0 | yes | — | — |
-| Mistral-Small-3.x-24B-Instruct | evaluation judge (offline) | Apache-2.0 | yes | — | — |
+| RedHatAI/Mistral-Small-3.1-24B-Instruct-2503-quantized.w4a16 | evaluation judge (offline, L4 / Docker) | Apache-2.0 | yes | ≈15 GB | whole GPU, stack stopped |
+| stelterlab/Mistral-Small-24B-Instruct-2501-AWQ | evaluation judge (offline, 2× T4 / native) | Apache-2.0 | yes | ≈14 GB | both T4s (tensor parallel), stack stopped |
 
 ## Datasets
 | Dataset | Use | License |
@@ -24,7 +25,7 @@ Replace ≈ sizes with values measured on your machine (`du -sh models/*`, `nvid
 ## Software and containers
 | Component | License |
 |---|---|
-| Qdrant | Apache-2.0 |
+| Qdrant (container image, and the static release binary used by `--native`) | Apache-2.0 |
 | Tantivy / tantivy-py | MIT |
 | vLLM | Apache-2.0 |
 | Text-Embeddings-Inference | Apache-2.0 |
@@ -35,6 +36,12 @@ Replace ≈ sizes with values measured on your machine (`du -sh models/*`, `nvid
 | pypdf, python-docx, BeautifulSoup | BSD / MIT / MIT |
 | sacrebleu | Apache-2.0 |
 | bitsandbytes | MIT |
+| uv (creates the separate vLLM environment for `--native`) | Apache-2.0 / MIT |
+
+## Benchmark hardware
+The brief names one NVIDIA L4 (24 GB). The published results were measured on a free Kaggle notebook with
+2× NVIDIA T4 (16 GB) without Docker (README §7.1); `results/environment_<run>.json` records each run's hardware.
+Kaggle's terms of use apply to that compute.
 
 ## This project
 Code: choose and state a license (e.g. Apache-2.0) before publishing. Synthetic data: same license.

@@ -4,11 +4,13 @@ __pycache__/
 .ruff_cache/
 .venv/
 .env
-models/
+/models/
 data/index/*
 data/prep_index/
 data/uploads/*
 data/public/
+data/qdrant_native/
+.native/
 data/sft/
 human_eval/sheets/
 !data/**/.gitkeep

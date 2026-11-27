@@ -4,6 +4,8 @@
     python scripts/hub.py pull-models --hf-user NAME     # 4 fine-tuned models -> models/<repo>/final
     python scripts/hub.py pull-data   --hf-user NAME     # private dataset repo -> data/
     python scripts/hub.py push-data   --hf-user NAME     # data/ -> private dataset repo
+    python scripts/hub.py push-results --hf-user NAME    # results/ -> private results repo (between sessions)
+    python scripts/hub.py pull-results --hf-user NAME    # private results repo -> results/
 
 Needs ``huggingface_hub`` (installed with the ``ml`` extra) and, for private repos, HF_TOKEN in the
 environment or a prior ``huggingface-cli login``. Usually run through ``uv run tasks.py pull-models``.
@@ -20,16 +22,20 @@ import _bootstrap
 ROOT = Path(_bootstrap.ROOT)
 MODEL_REPOS = ("hams-bge-m3-ft", "hams-reranker-ft", "hams-qwen3-rag-lora", "hams-rewriter-lora")
 DATASET_REPO = "hams-kb-rag"
+# benchmark outputs move between GPU sessions (e.g. Kaggle: base run, fine-tuned run, judge run) through
+# their own private dataset repo, so pull-data never mixes them into data/
+RESULTS_REPO = "hams-rag-results"
 # never uploaded: the serving index and user uploads are rebuilt locally. data/prep_index IS uploaded
 # (the training scripts mine negatives from it), so later sessions skip data preparation entirely.
-DATA_IGNORE = ["index/*", "uploads/*"]
+DATA_IGNORE = ["index/*", "uploads/*", "qdrant_native/*"]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["pull-models", "pull-data", "push-data"])
+    ap.add_argument("action", choices=["pull-models", "pull-data", "push-data", "pull-results", "push-results"])
     ap.add_argument("--hf-user", default=os.environ.get("HF_USER"), required=os.environ.get("HF_USER") is None)
     ap.add_argument("--dataset-repo", default=DATASET_REPO)
+    ap.add_argument("--results-repo", default=RESULTS_REPO)
     ap.add_argument("--revision", default=None, help="branch or tag (pull) / commit message (push)")
     args = ap.parse_args()
     try:
@@ -47,6 +53,23 @@ def main() -> None:
         repo = f"{args.hf_user}/{args.dataset_repo}"
         print(f"{repo} (dataset) -> data/")
         snapshot_download(repo, repo_type="dataset", local_dir=ROOT / "data", revision=args.revision, token=token)
+    elif args.action == "pull-results":
+        repo = f"{args.hf_user}/{args.results_repo}"
+        api = HfApi(token=token)
+        if not api.repo_exists(repo, repo_type="dataset"):
+            print(f"{repo} does not exist yet: nothing to pull (the first push-results creates it)")
+            return
+        print(f"{repo} (dataset) -> results/")
+        snapshot_download(repo, repo_type="dataset", local_dir=ROOT / "results", revision=args.revision,
+                          token=token, ignore_patterns=[".gitattributes", "README.md"])
+    elif args.action == "push-results":
+        repo = f"{args.hf_user}/{args.results_repo}"
+        api = HfApi(token=token)
+        api.create_repo(repo, repo_type="dataset", private=True, exist_ok=True)
+        api.upload_folder(folder_path=ROOT / "results", repo_id=repo, repo_type="dataset",
+                          ignore_patterns=[".gitkeep", "**/.cache/**", ".cache/**"],
+                          commit_message=args.revision or "Upload results")
+        print(f"results/ -> {repo} (private dataset)")
     else:
         repo = f"{args.hf_user}/{args.dataset_repo}"
         api = HfApi(token=token)

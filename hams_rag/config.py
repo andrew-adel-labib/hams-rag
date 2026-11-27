@@ -87,6 +87,7 @@ class EmbedderConfig(BaseModel):
     dim: int = 1024                     # Matryoshka truncation if < native dim
     max_length: int = 512
     timeout_s: float = 10.0
+    dtype: Literal["auto", "float16", "float32"] = "auto"   # local backend: auto = FP16 on CUDA (as TEI)
 
 
 class RerankerConfig(BaseModel):
@@ -95,6 +96,7 @@ class RerankerConfig(BaseModel):
     model: str = "BAAI/bge-reranker-v2-m3"
     max_length: int = 512
     timeout_s: float = 10.0
+    dtype: Literal["auto", "float16", "float32"] = "auto"   # local backend: auto = FP16 on CUDA (as TEI)
     # Platt scaling sigmoid(a*logit+b), fitted by scripts/calibrate_reranker.py
     calib_a: float = 1.0
     calib_b: float = 0.0

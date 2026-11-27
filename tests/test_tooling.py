@@ -20,6 +20,7 @@ def _load(name, rel):
 sys.path.insert(0, str(ROOT / "scripts"))
 tasks = _load("tasks", "tasks.py")
 judge_outputs = _load("judge_outputs", "scripts/judge_outputs.py")
+native_stack = _load("native_stack", "scripts/native_stack.py")
 error_analysis = _load("error_analysis", "scripts/error_analysis.py")
 
 CTX = [{"chunk_id": "c1", "text": "Delivery inside Riyadh costs 150 SAR and takes 3 working days."},
@@ -133,6 +134,51 @@ def test_every_task_dry_runs(task, tmp_path, monkeypatch):
         pytest.skip("inspects or edits files rather than launching commands")
     args = [task, "--dry-run", "--profile", "base", "--hf-user", "someone", "--sheets", "a.csv"]
     assert tasks.main(args) == 0
+
+
+@pytest.mark.parametrize("task", sorted(tasks.TASKS))
+def test_every_task_dry_runs_natively(task):
+    if task in ("doctor", "clean", "set-hf-user", "requirements"):
+        pytest.skip("inspects or edits files rather than launching commands")
+    args = [task, "--dry-run", "--native", "--profile", "base", "--hf-user", "someone", "--sheets", "a.csv"]
+    assert tasks.main(args) == 0
+
+
+# -------------------------------------------------------------------------------- native (no Docker)
+def test_native_env_uses_local_models_and_localhost():
+    env = native_stack.native_env("finetuned")
+    assert env["HAMS__EMBEDDER__BACKEND"] == env["HAMS__RERANKER__BACKEND"] == "local"
+    assert env["HAMS__EMBEDDER__MODEL"].endswith("models/hams-bge-m3-ft/final")
+    assert not env["HAMS__EMBEDDER__MODEL"].startswith("/models/")          # container path mapped
+    assert env["HAMS__LLM__URL"] == "http://localhost:8001/v1" and env["HAMS__SESSIONS__BACKEND"] == "memory"
+    assert native_stack.native_env("base")["HAMS__EMBEDDER__MODEL"] == "BAAI/bge-m3"
+    assert "CUDA_VISIBLE_DEVICES" not in native_stack.native_env("mock")
+
+
+def test_native_tasks_pass_native_env_to_scripts(capsys):
+    assert tasks.main(["bench-retrieval", "--native", "--profile", "base", "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "HAMS__VECTOR_STORE__URL=http://localhost:6333" in out and "HAMS_PROFILE=base" in out
+
+
+def test_native_judge_stops_stack_first(capsys):
+    assert tasks.main(["judge", "--native", "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    down, up = out.index("native_stack.py down"), out.index("native_stack.py judge-up")
+    assert down < up < out.index("judge_outputs.py") < out.index("native_stack.py judge-down")
+    assert "docker" not in out
+
+
+def test_native_awq_flags_fall_back_from_marlin():
+    assert native_stack.quant_flags("--quantization awq_marlin") == ["--quantization", "awq"]
+    assert native_stack.quant_flags("") == []
+
+
+def test_fp16_only_on_cuda_by_default():
+    from hams_rag.models.embedder import use_half
+
+    assert use_half("auto", "cuda:0") and not use_half("auto", "cpu")
+    assert use_half("float16", "cpu") and not use_half("float32", "cuda:0")
 
 
 # ------------------------------------------------------------------------------- error-analysis guard
