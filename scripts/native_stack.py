@@ -72,6 +72,12 @@ LAYOUT = {
     # to compile on Turing (T4: "PassManager::run failed" on the first request). Off by default here; the L4
     # (Docker) keeps both. Set HAMS_NATIVE_PREFIX_CACHE=1 on Ampere+ GPUs.
     "prefix_cache": _f("HAMS_NATIVE_PREFIX_CACHE", "0") == "1",
+    # vLLM's runtime-LoRA (punica) Triton kernels do not compile on Turing either, so by default each adapter is
+    # merged into its FP16 training base (scripts/merge_lora.py) and served under the adapter's name. The base
+    # profile then serves the same FP16 generator (no AWQ), so before/after differ only in the fine-tuning.
+    # HAMS_NATIVE_LORA=runtime keeps the Docker behaviour (AWQ base + --enable-lora) on Ampere+ GPUs.
+    "lora": _f("HAMS_NATIVE_LORA", "merge"),
+    "gen_base": _f("HAMS_NATIVE_GEN_BASE", "Qwen/Qwen3-4B"),   # the generator LoRA's training base
 }
 PORTS = {"qdrant": 6333, "gen": 8001, "rewrite": 8002, "api": 8000, "judge": 8003}
 HEALTH = {"qdrant": "/readyz", "gen": "/health", "rewrite": "/health", "api": "/health", "judge": "/health"}
@@ -101,6 +107,53 @@ def read_env_file(profile: str) -> dict[str, str]:
     return out
 
 
+def split_lora(extra: str) -> tuple[list[str], dict[str, str]]:
+    """``*_EXTRA_FLAGS`` -> (the flags without vLLM's LoRA options, {served adapter name: adapter dir})."""
+    toks, keep, adapters, i = shlex.split(extra), [], {}, 0
+    while i < len(toks):
+        t = toks[i]
+        if t == "--enable-lora" or t.startswith(("--max-lora-rank=", "--lora-modules=")):
+            i += 1
+        elif t == "--max-lora-rank":
+            i += 2
+        elif t == "--lora-modules":
+            i += 1
+            while i < len(toks) and not toks[i].startswith("--"):
+                name, path = toks[i].split("=", 1)
+                adapters[name] = path
+                i += 1
+        else:
+            keep.append(t)
+            i += 1
+    return keep, adapters
+
+
+def serving_plan(profile: str) -> dict[str, dict]:
+    """What the generator and rewriter vLLM servers load for ``profile`` (see LAYOUT["lora"])."""
+    cfg = read_env_file(profile)
+    plan = {}
+    for role, model_key, quant_key, extra_key in (("gen", "GEN_MODEL", "GEN_QUANT_FLAGS", "GEN_EXTRA_FLAGS"),
+                                                  ("rewrite", "REWRITE_MODEL", None, "REWRITE_EXTRA_FLAGS")):
+        model = cfg.get(model_key, "")
+        quant = quant_flags(cfg.get(quant_key, "")) if quant_key else []
+        extra = cfg.get(extra_key, "")
+        entry = {"model": model, "served": None, "adapter": None, "flags": [*quant, *shlex.split(extra)]}
+        if LAYOUT["lora"] == "merge":
+            if role == "gen":
+                model, quant = LAYOUT["gen_base"], []
+            flags, adapters = split_lora(extra)
+            if len(adapters) > 1:
+                raise StackError(f"{extra_key}: merge mode serves one adapter per server, got {sorted(adapters)}")
+            served = model
+            if adapters:
+                (served, adapter), = adapters.items()
+                entry["adapter"] = adapter
+                model = str(Path(adapter).parent / "merged")
+            entry.update(model=model, served=served, flags=[*quant, *flags])
+        plan[role] = entry
+    return plan
+
+
 def native_env(profile: str) -> dict[str, str]:
     """Environment for every Python process of the native stack (API, index, calibration, benchmarks)."""
     env = {"HAMS_PROFILE": profile,
@@ -118,6 +171,11 @@ def native_env(profile: str) -> dict[str, str]:
         env["HAMS__EMBEDDER__MODEL"] = cfg["EMBED_MODEL"]
     if cfg.get("RERANK_MODEL"):
         env["HAMS__RERANKER__MODEL"] = cfg["RERANK_MODEL"]
+    plan = serving_plan(profile)                 # merge mode: the API asks for the names vLLM actually serves
+    if plan["gen"]["served"]:
+        env["HAMS__LLM__MODEL"] = plan["gen"]["served"]
+    if plan["rewrite"]["served"]:
+        env["HAMS__REWRITER__MODEL"] = plan["rewrite"]["served"]
     return env
 
 
@@ -282,22 +340,36 @@ def start_qdrant() -> None:
     start("qdrant", [str(binary)], env, wait_s=120)
 
 
+def merge_adapter(adapter: str, out: str) -> None:
+    """Merged FP16 weights for a LoRA adapter (CPU, skipped while up to date): see scripts/merge_lora.py."""
+    if not Path(adapter, "adapter_config.json").exists():
+        raise StackError(f"LoRA adapter missing: {adapter}  (python tasks.py pull-models first)")
+    cmd = [sys.executable, str(ROOT / "scripts" / "merge_lora.py"), "--adapter", adapter, "--out", out]
+    if subprocess.run(cmd, cwd=ROOT, env={**os.environ, "CUDA_VISIBLE_DEVICES": ""}).returncode:
+        raise StackError(f"merging {adapter} failed (output above)")
+
+
 def cmd_up(args) -> None:
     """Qdrant + generator + rewriter for --profile (the API starts separately, after indexing)."""
     start_qdrant()
     if args.profile == "mock":
         log("profile mock: stand-in LLM and rewriter, no vLLM needed")
         return
-    cfg = read_env_file(args.profile)
+    plan = serving_plan(args.profile)
     vllm = vllm_bin()
+    for spec in plan.values():
+        if spec["adapter"]:
+            merge_adapter(spec["adapter"], spec["model"])
     common = ["--host", "127.0.0.1", "--dtype", LAYOUT["dtype"], "--max-num-seqs", "16"]
-    gen = [vllm, "serve", cfg["GEN_MODEL"], "--port", str(PORTS["gen"]), *common,
-           *quant_flags(cfg.get("GEN_QUANT_FLAGS", "")), "--max-model-len", "6144",
-           *cache_flags(chunked_prefill=True), "--gpu-memory-utilization", LAYOUT["gen_util"],
-           *shlex.split(cfg.get("GEN_EXTRA_FLAGS", ""))]
-    rew = [vllm, "serve", cfg["REWRITE_MODEL"], "--port", str(PORTS["rewrite"]), *common, "--max-model-len", "2048",
-           *cache_flags(), "--gpu-memory-utilization", LAYOUT["rew_util"],
-           *shlex.split(cfg.get("REWRITE_EXTRA_FLAGS", ""))]
+
+    def server(role: str, port: int, max_len: str, util: str, chunked: bool) -> list[str]:
+        spec = plan[role]
+        named = ["--served-model-name", spec["served"]] if spec["served"] else []
+        return [vllm, "serve", spec["model"], *named, "--port", str(port), *common, "--max-model-len", max_len,
+                *cache_flags(chunked_prefill=chunked), "--gpu-memory-utilization", util, *spec["flags"]]
+
+    gen = server("gen", PORTS["gen"], "6144", LAYOUT["gen_util"], chunked=True)
+    rew = server("rewrite", PORTS["rewrite"], "2048", LAYOUT["rew_util"], chunked=False)
     start("gen", gen, vllm_env(LAYOUT["gen_gpu"]), wait_s=1800)
     start("rewrite", rew, vllm_env(LAYOUT["rew_gpu"]), wait_s=1200)
 

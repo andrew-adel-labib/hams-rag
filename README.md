@@ -225,11 +225,20 @@ as ordinary processes on the same ports; `--native` switches any task to it:
 | Service | Docker (L4) | Native (`--native`, 2× T4) |
 |---|---|---|
 | vector store | `qdrant/qdrant:v1.19.0` container | Qdrant v1.19.0 static binary (same release) |
-| generator | `vllm/vllm-openai:v0.9.2`, AWQ-Marlin, prefix caching + chunked prefill | vLLM 0.9.2 in its own Python 3.12 env, GPU 0, plain AWQ, **no** prefix caching / chunked prefill (their Triton prefix-prefill kernel does not compile on Turing) |
-| rewriter | vLLM container | vLLM 0.9.2, GPU 1 |
+| generator | `vllm/vllm-openai:v0.9.2`, Qwen3-4B AWQ-Marlin + runtime LoRA, prefix caching + chunked prefill | vLLM 0.9.2 in its own Python 3.12 env, GPU 0, **FP16 Qwen3-4B** (the LoRA's training base) for both profiles; fine-tuned = LoRA **merged** into it; **no** prefix caching / chunked prefill |
+| rewriter | vLLM container, Qwen3-1.7B + runtime LoRA | vLLM 0.9.2, GPU 1, FP16 Qwen3-1.7B; fine-tuned = LoRA merged |
 | embedder / reranker | TEI containers, FP16 | sentence-transformers in the API process, FP16, GPU 1 |
 | sessions | Valkey | in-memory (one API process) |
 | judge | Mistral-Small-3.1-24B W4A16 | Mistral-Small-24B-Instruct-2501 AWQ, tensor parallel 2 (W4A16 needs Marlin, i.e. Ampere+) |
+
+Why the generator differs on T4: two Triton kernels that vLLM 0.9.2 uses on the L4 path do not compile on Turing
+(`PassManager::run failed`): prefix-prefill (prefix caching, chunked prefill) and runtime LoRA ("punica"); AWQ on
+Turing would also fall back from Marlin to the slower plain kernel. So `native_stack.py` merges each adapter into its FP16 training base
+(`scripts/merge_lora.py`: exact, W + (α/r)·BA in FP32 on the CPU, saved FP16, served under the adapter's name)
+and the base profile serves the same FP16 Qwen3-4B. Before and after therefore differ only in the fine-tuning,
+and the merged model reproduces the adapter's outputs to FP16 rounding. Absolute T4 latencies have no prefix
+cache and so are pessimistic for repeated system prompts. `HAMS_NATIVE_LORA=runtime` and
+`HAMS_NATIVE_PREFIX_CACHE=1` restore the L4 behaviour on Ampere+ GPUs.
 
 Both profiles are judged by the same judge in a given run, so judge metrics compare base vs fine-tuned fairly, but
 judge scores from the Docker and native paths are not interchangeable. The judge is validated against human
@@ -356,13 +365,13 @@ distilled generator for CPU-only deployment.
 hams_rag/        package: text, ingest, index, search, models, generation, interactive, data, training, eval, api
 scripts/         prepare_data, build_index, ingest, infer, train_*, calibrate_reranker, build_sft_data,
                  benchmark_*, judge_outputs, error_analysis, compare_before_after, download_public_data,
-                 quantize_awq, hub (pull/push models, dataset, results), native_stack (serving without Docker)
+                 quantize_awq, merge_lora, hub (pull/push models, dataset, results), native_stack (serving without Docker)
 tasks.py         cross-platform task runner (replaces the Makefile): uv run tasks.py
 configs/         serving_config.yaml, training_config.yaml, profiles/{base,finetuned,mock}.yaml
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
 demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
 human_eval/      blinded sheet builder + scorer           results/  generated reports only
-tests/           183 tests (CPU, no network, no Docker)
+tests/           191 tests (CPU, no network, no Docker)
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors
 RUNBOOK.md       step-by-step implementation guide        model_card.md  DATASHEET.md  LICENSES.md
 ```

@@ -385,6 +385,12 @@ def pull_models(r: Runner) -> None:
     r.py("scripts/hub.py", "pull-models", "--hf-user", r.hf_user())
 
 
+@task("Training", "merge both LoRA adapters into FP16 weights (native T4 serving; vLLM's LoRA kernels need Ampere+)")
+def merge_lora(r: Runner) -> None:
+    for name in ("hams-qwen3-rag-lora", "hams-rewriter-lora"):
+        r.py("scripts/merge_lora.py", "--adapter", f"models/{name}/final", "--out", f"models/{name}/merged")
+
+
 # ========================================================================================== serving
 def _up(r: Runner, env_file: str | None, profile: str, env: dict[str, str] | None = None) -> None:
     r.compose("--profile", profile, "up", "-d", "--build", "--wait", "--wait-timeout", str(r.o.timeout),

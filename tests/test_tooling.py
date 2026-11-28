@@ -312,3 +312,44 @@ def test_native_stack_has_no_prefix_caching_on_t4_by_default():
     # vLLM's Triton prefix-prefill kernel does not compile on Turing (T4): first request -> HTTP 500
     assert native_stack.cache_flags() == ["--no-enable-prefix-caching"]
     assert native_stack.cache_flags(chunked_prefill=True) == ["--no-enable-prefix-caching", "--no-enable-chunked-prefill"]
+
+
+def test_split_lora_strips_vllm_lora_options():
+    flags, adapters = native_stack.split_lora("--enable-lora --max-lora-rank 16 --lora-modules hams-rag=/m/a/final --seed 1")
+    assert flags == ["--seed", "1"] and adapters == {"hams-rag": "/m/a/final"}
+    assert native_stack.split_lora("") == ([], {})
+
+
+def test_native_merge_mode_serves_merged_fp16_under_the_adapter_names():
+    assert native_stack.LAYOUT["lora"] == "merge"
+    base, ft = native_stack.serving_plan("base"), native_stack.serving_plan("finetuned")
+    # same FP16 generator before and after (the LoRA's training base), no AWQ, no runtime LoRA
+    assert base["gen"]["model"] == "Qwen/Qwen3-4B" and base["gen"]["flags"] == [] and base["gen"]["adapter"] is None
+    assert ft["gen"]["model"].replace("\\", "/").endswith("models/hams-qwen3-rag-lora/merged")
+    assert ft["gen"]["served"] == "hams-rag" and ft["rewrite"]["served"] == "hams-rewriter"
+    assert not any("lora" in f for spec in ft.values() for f in spec["flags"])
+    assert native_stack.native_env("base")["HAMS__LLM__MODEL"] == "Qwen/Qwen3-4B"
+    assert native_stack.native_env("finetuned")["HAMS__REWRITER__MODEL"] == "hams-rewriter"
+
+
+def test_native_runtime_lora_mode_keeps_docker_flags(monkeypatch):
+    monkeypatch.setitem(native_stack.LAYOUT, "lora", "runtime")
+    ft = native_stack.serving_plan("finetuned")
+    assert ft["gen"]["model"] == "Qwen/Qwen3-4B-AWQ" and ft["gen"]["served"] is None
+    assert "--enable-lora" in ft["gen"]["flags"] and ft["gen"]["flags"][:2] == ["--quantization", "awq"]
+
+
+def test_merge_lora_skips_when_up_to_date(tmp_path):
+    merge_lora = _load("merge_lora", "scripts/merge_lora.py")
+    adapter, out = tmp_path / "final", tmp_path / "merged"
+    adapter.mkdir()
+    (adapter / "adapter_config.json").write_text('{"base_model_name_or_path": "Qwen/Qwen3-4B"}', encoding="utf-8")
+    (adapter / "adapter_model.safetensors").write_bytes(b"w")
+    assert merge_lora.base_of(adapter) == "Qwen/Qwen3-4B"
+    out.mkdir()
+    (out / "config.json").write_text("{}", encoding="utf-8")
+    (out / "merge_info.json").write_text(json.dumps({"adapter_digest": merge_lora.adapter_digest(adapter)}), encoding="utf-8")
+    assert merge_lora.merge(adapter, out) == out            # no torch needed: nothing to do
+    (adapter / "adapter_model.safetensors").write_bytes(b"w2")
+    assert not merge_lora.is_current(out, merge_lora.adapter_digest(adapter))
+
