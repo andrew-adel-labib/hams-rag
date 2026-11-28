@@ -156,11 +156,17 @@ def tail(path: Path, n: int = 40) -> str:
 def start(name: str, cmd: list[str], env: dict[str, str], wait_s: float) -> None:
     state = load_state()
     if name in state and alive(state[name]["pid"]) and healthy(name):
-        log(f"{name} already running (pid {state[name]['pid']}, port {PORTS[name]})")
-        return
+        if state[name].get("cmd") == cmd:
+            log(f"{name} already running (pid {state[name]['pid']}, port {PORTS[name]})")
+            return
+        log(f"{name} is running with different settings: restarting it")
+        stop(name)
+        state = load_state()
     LOGS.mkdir(parents=True, exist_ok=True)
     logfile = LOGS / f"{name}.log"
     log(f"starting {name} on :{PORTS[name]}  (log: {logfile.relative_to(ROOT)})")
+    if name != "qdrant":
+        log(f"  cmd: {shlex.join(cmd)}")
     with open(logfile, "w", encoding="utf-8") as fh:
         proc = subprocess.Popen(cmd, cwd=ROOT, env={**os.environ, **env}, stdout=fh, stderr=subprocess.STDOUT,
                                 start_new_session=True)
@@ -216,7 +222,8 @@ def vllm_env(gpus: str) -> dict[str, str]:
 def cache_flags(chunked_prefill: bool = False) -> list[str]:
     """Prefix caching (+ chunked prefill for the generator) only where the GPU supports them (see LAYOUT)."""
     if not LAYOUT["prefix_cache"]:
-        return []
+        # Explicitly off, so no vLLM default (e.g. chunked prefill for >32K contexts) can turn them back on.
+        return ["--no-enable-prefix-caching", *(["--no-enable-chunked-prefill"] if chunked_prefill else [])]
     return ["--enable-prefix-caching", *(["--enable-chunked-prefill"] if chunked_prefill else [])]
 
 

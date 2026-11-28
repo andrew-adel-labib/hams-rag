@@ -310,4 +310,5 @@ def test_fp16_amp_preparation_leaves_no_bf16_and_fp32_trainables():
 
 def test_native_stack_has_no_prefix_caching_on_t4_by_default():
     # vLLM's Triton prefix-prefill kernel does not compile on Turing (T4): first request -> HTTP 500
-    assert native_stack.cache_flags() == [] and native_stack.cache_flags(chunked_prefill=True) == []
+    assert native_stack.cache_flags() == ["--no-enable-prefix-caching"]
+    assert native_stack.cache_flags(chunked_prefill=True) == ["--no-enable-prefix-caching", "--no-enable-chunked-prefill"]
