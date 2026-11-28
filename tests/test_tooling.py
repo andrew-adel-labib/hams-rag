@@ -263,3 +263,18 @@ def test_single_gpu_leaves_torchrun_alone(monkeypatch):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0,1")
     _bootstrap.single_gpu("test")
     assert __import__("os").environ["CUDA_VISIBLE_DEVICES"] == "0,1"
+
+
+# ------------------------------------------------------------------------------- mixed precision choice
+@pytest.mark.parametrize("capability,reported,expected", [((7, 5), True, "fp16"),    # T4: emulated BF16 only
+                                                          ((8, 9), True, "bf16"),    # L4
+                                                          ((7, 0), False, "fp16")])  # V100
+def test_precision_uses_bf16_only_in_hardware(monkeypatch, capability, reported, expected):
+    torch = pytest.importorskip("torch")
+    from hams_rag.training import common
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "get_device_capability", lambda *_: capability)
+    monkeypatch.setattr(torch.cuda, "is_bf16_supported", lambda *a, **k: reported)
+    flags = common.precision_flags()
+    assert flags[expected] and not flags["bf16" if expected == "fp16" else "fp16"]

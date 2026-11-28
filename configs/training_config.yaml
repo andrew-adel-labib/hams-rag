@@ -3,7 +3,7 @@
 # Kaggle/Colab T4 GPUs (16 GB, FP16, no BF16), --preset l4 for the target L4 (24 GB, BF16).
 
 seed: 42
-hf_namespace: AndrOidBB7                  # your Hugging Face user/org (for --push)
+hf_namespace: <hf-user>                  # your Hugging Face user/org (for --push)
 
 embedder:
   base_model: BAAI/bge-m3                # MIT
@@ -32,7 +32,7 @@ embedder:
   lr_scheduler: linear
   eval_steps: 200
   save_steps: 200
-  save_total_limit: 2
+  save_total_limit: 1          # + the best one kept by load_best_model_at_end; ~7 GB each with optimizer state
   early_stopping_patience: 3
   gradient_checkpointing: true
 
@@ -52,7 +52,7 @@ reranker:
   weight_decay: 0.01
   eval_steps: 200
   save_steps: 200
-  save_total_limit: 2
+  save_total_limit: 1          # + the best one kept by load_best_model_at_end; ~7 GB each with optimizer state
   gradient_checkpointing: true
 
 generator_lora:

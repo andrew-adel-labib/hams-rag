@@ -61,9 +61,16 @@ def precision_flags() -> dict:
         return {"bf16": False, "fp16": False}
     if not torch.cuda.is_available():
         return {"bf16": False, "fp16": False}
-    if torch.cuda.is_bf16_supported():
+    if native_bf16(torch):
         return {"bf16": True, "fp16": False}
     return {"bf16": False, "fp16": True}  # T4 / V100 / P100
+
+
+def native_bf16(torch) -> bool:
+    """BF16 in hardware (Ampere, compute capability 8.0+). Recent torch reports
+    ``is_bf16_supported() == True`` on a T4 because it can EMULATE BF16, which is far slower than FP16."""
+    major, _ = torch.cuda.get_device_capability(0)
+    return major >= 8 and torch.cuda.is_bf16_supported()
 
 
 def compute_dtype():
