@@ -21,6 +21,7 @@ import _bootstrap
 
 ROOT = Path(_bootstrap.ROOT)
 MODEL_REPOS = ("hams-bge-m3-ft", "hams-reranker-ft", "hams-qwen3-rag-lora", "hams-rewriter-lora")
+MODEL_IGNORE = ["last-checkpoint/*", "checkpoint-*/*", "training_logs/*"]
 DATASET_REPO = "hams-kb-rag"
 # benchmark outputs move between GPU sessions (e.g. Kaggle: base run, fine-tuned run, judge run) through
 # their own private dataset repo, so pull-data never mixes them into data/
@@ -48,7 +49,9 @@ def main() -> None:
         for repo in MODEL_REPOS:
             dest = ROOT / "models" / repo / "final"
             print(f"{args.hf_user}/{repo} -> {dest.relative_to(ROOT)}")
-            snapshot_download(f"{args.hf_user}/{repo}", local_dir=dest, revision=args.revision, token=token)
+            # the final model only: training checkpoints and logs on the Hub are several GB and not needed here
+            snapshot_download(f"{args.hf_user}/{repo}", local_dir=dest, revision=args.revision, token=token,
+                              ignore_patterns=MODEL_IGNORE)
     elif args.action == "pull-data":
         repo = f"{args.hf_user}/{args.dataset_repo}"
         print(f"{repo} (dataset) -> data/")
