@@ -36,6 +36,7 @@ from hams_rag.training.common import (
     gpu_summary,
     last_checkpoint,
     load_training_config,
+    mark_final_on_hub,
     precision_flags,
     read_jsonl,
     seed_everything,
@@ -183,6 +184,7 @@ def main() -> None:
         **precision_flags(), gradient_checkpointing=bool(cfg.get("gradient_checkpointing")),
         eval_strategy="steps", eval_steps=cfg["eval_steps"], save_strategy="steps", save_steps=cfg["save_steps"],
         save_total_limit=cfg["save_total_limit"], load_best_model_at_end=True,
+        save_only_model=bool(cfg.get("save_only_model")),
         metric_for_best_model="eval_val_ndcg@10", greater_is_better=True, logging_steps=10, seed=cfg["seed"],
         report_to="none", push_to_hub=args.push, hub_model_id=hub_id, hub_strategy="checkpoint",
         hub_private_repo=True, dataloader_drop_last=False,
@@ -205,7 +207,8 @@ def main() -> None:
     (final_dir / "training_info.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     log.info("validation after training: %s", report["validation_after"])
     if args.push:
-        model.push_to_hub(hub_id, **filter_kwargs(model.push_to_hub, {"private": True}))
+        model.push_to_hub(hub_id, **filter_kwargs(model.push_to_hub, {"private": True, "exist_ok": True}))
+        mark_final_on_hub(hub_id, final_dir / "training_info.json")
     log.info("next: python scripts/calibrate_reranker.py --profile finetuned")
 
 

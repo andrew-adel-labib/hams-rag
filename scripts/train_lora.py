@@ -29,6 +29,7 @@ from hams_rag.training.common import (
     gpu_summary,
     last_checkpoint,
     load_training_config,
+    mark_final_on_hub,
     precision_flags,
     read_jsonl,
     seed_everything,
@@ -145,6 +146,8 @@ def main() -> None:
     if args.push:
         trainer.model.push_to_hub(hub_id, private=True)
         tok.push_to_hub(hub_id, private=True)
+        (final_dir / "training_info.json").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
+        mark_final_on_hub(hub_id, final_dir / "training_info.json")
     if args.merge:
         base = AutoModelForCausalLM.from_pretrained(cfg["base_model"], torch_dtype=torch.bfloat16)
         from peft import PeftModel

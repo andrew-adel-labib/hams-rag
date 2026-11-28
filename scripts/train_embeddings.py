@@ -34,6 +34,7 @@ from hams_rag.training.common import (
     gpu_summary,
     last_checkpoint,
     load_training_config,
+    mark_final_on_hub,
     precision_flags,
     read_jsonl,
     seed_everything,
@@ -258,6 +259,7 @@ def main() -> None:
         gradient_checkpointing=bool(cfg.get("gradient_checkpointing")) and not cached,  # GradCache already saves memory
         eval_strategy="steps", eval_steps=cfg["eval_steps"], save_strategy="steps", save_steps=cfg["save_steps"],
         save_total_limit=cfg["save_total_limit"], load_best_model_at_end=True,
+        save_only_model=bool(cfg.get("save_only_model")),
         metric_for_best_model="eval_macro_ndcg@10", greater_is_better=True, logging_steps=10,
         seed=cfg["seed"], report_to="none", batch_sampler=BatchSamplers.NO_DUPLICATES,
         multi_dataset_batch_sampler=MultiDatasetBatchSamplers.PROPORTIONAL, dataloader_drop_last=True,
@@ -305,8 +307,10 @@ def main() -> None:
     (final_dir / "training_info.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     log.info("test macro nDCG@10 per dim: %s", {d: r.get("macro_ndcg@10") for d, r in report["test"].items()})
     if args.push:
-        model.push_to_hub(hub_id, **filter_kwargs(model.push_to_hub, {"private": True,
+        # the Trainer already created the repo (push_to_hub=True): upload into it
+        model.push_to_hub(hub_id, **filter_kwargs(model.push_to_hub, {"private": True, "exist_ok": True,
                                                                        "commit_message": "final fine-tuned model"}))
+        mark_final_on_hub(hub_id, final_dir / "training_info.json")
         log.info("pushed to https://huggingface.co/%s", hub_id)
     torch.cuda.empty_cache()
 

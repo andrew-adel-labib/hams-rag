@@ -124,3 +124,17 @@ def load_training_config(path: str | Path, section: str, preset: str | None = No
     cfg["hf_namespace"] = data.get("hf_namespace")
     cfg["preset"] = preset
     return cfg
+
+
+FINAL_MARKER = "training_info.json"
+
+
+def mark_final_on_hub(hub_id: str, info_path: str | Path) -> None:
+    """Upload training_info.json next to the final model: the notebook skips a stage whose Hub repo has it.
+
+    (Checkpoint pushes also write model files to the repo root, so model files alone do not prove completion.)
+    """
+    from huggingface_hub import HfApi
+
+    HfApi().upload_file(path_or_fileobj=str(info_path), path_in_repo=FINAL_MARKER, repo_id=hub_id,
+                        commit_message="training finished: final model + training_info.json")

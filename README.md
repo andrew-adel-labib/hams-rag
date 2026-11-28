@@ -133,7 +133,7 @@ and `smoke`. Training logs are written to `results/train_logs/`.
 | Hard negatives | designed confusers + BM25 negatives + base-model mining (ranks 5–50, 5% relative margin), never a chunk sharing a fact with a positive |
 | Batching | fact-aware sampler: no two queries about the same fact in one batch (no false in-batch negatives) |
 | Data | KB train split + augmentations (≤30%) + MIRACL ar (en optional) |
-| Hyperparameters | 2 epochs, batch 128 (64 on T4), LR 1e-5, warmup 0.1, weight decay 0.01, linear decay, BF16 (FP16 on T4) |
+| Hyperparameters | L4: 2 epochs, batch 128, LR 1e-5, BF16. T4: 3 epochs, batch 64, LR 2e-5, FP16, validation every 10 steps (the whole T4 run is ~60 steps; at 1e-5 it did not move the model measurably). Both: warmup 0.1, weight decay 0.01, linear decay, early stopping on validation macro nDCG@10 (patience 3), best checkpoint kept |
 | Selection | macro-average validation nDCG@10 over language buckets, early stopping patience 3 |
 
 ### 6.2 Reranker — bge-reranker-v2-m3 (`scripts/train_reranker.py`, `scripts/calibrate_reranker.py`)

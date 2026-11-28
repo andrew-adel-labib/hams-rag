@@ -278,3 +278,18 @@ def test_precision_uses_bf16_only_in_hardware(monkeypatch, capability, reported,
     monkeypatch.setattr(torch.cuda, "is_bf16_supported", lambda *a, **k: reported)
     flags = common.precision_flags()
     assert flags[expected] and not flags["bf16" if expected == "fp16" else "fp16"]
+
+
+# ------------------------------------------------------------------------------- T4 training presets
+def test_t4_presets_validate_within_the_run_and_push_into_existing_repos():
+    from hams_rag.training.common import load_training_config
+
+    emb = load_training_config(ROOT / "configs/training_config.yaml", "embedder", "t4")
+    rer = load_training_config(ROOT / "configs/training_config.yaml", "reranker", "t4")
+    # a T4 embedder run is ~60 optimizer steps: validation/checkpoints must happen inside it
+    assert emb["eval_steps"] <= 20 and emb["save_steps"] == emb["eval_steps"] and emb["save_only_model"]
+    assert rer["eval_steps"] <= 100 and rer["save_only_model"]
+    for script in ("train_embeddings.py", "train_reranker.py"):
+        text = (ROOT / "scripts" / script).read_text(encoding="utf-8")
+        assert '"exist_ok": True' in text and "mark_final_on_hub(" in text
+    assert "mark_final_on_hub(" in (ROOT / "scripts" / "train_lora.py").read_text(encoding="utf-8")
