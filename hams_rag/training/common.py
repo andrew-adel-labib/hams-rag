@@ -138,3 +138,36 @@ def mark_final_on_hub(hub_id: str, info_path: str | Path) -> None:
 
     HfApi().upload_file(path_or_fileobj=str(info_path), path_in_repo=FINAL_MARKER, repo_id=hub_id,
                         commit_message="training finished: final model + training_info.json")
+
+
+def dtype_kwarg(dtype) -> dict:
+    """from_pretrained precision argument: ``dtype`` in transformers >= 4.56, ``torch_dtype`` before.
+
+    Newer releases may ignore the old name and load the checkpoint's own dtype (BF16 for Qwen3)."""
+    import transformers
+    from packaging.version import Version
+
+    return {"dtype": dtype} if Version(transformers.__version__) >= Version("4.56") else {"torch_dtype": dtype}
+
+
+def prepare_for_fp16_amp(model) -> int:
+    """FP16 mixed precision (T4) needs FP32 trainable weights and no BF16 anywhere.
+
+    The gradient scaler cannot unscale BF16 or FP16 gradients ("..._unscale_cuda not implemented for
+    'BFloat16'"), so trainable parameters become FP32 and frozen BF16 parameters/buffers FP16
+    (4-bit quantized weights are integer tensors and are left alone). Returns the number of tensors changed."""
+    import torch
+
+    changed = 0
+    for p in model.parameters():
+        if p.requires_grad and p.dtype in (torch.float16, torch.bfloat16):
+            p.data = p.data.float()
+            changed += 1
+        elif not p.requires_grad and p.dtype == torch.bfloat16:
+            p.data = p.data.half()
+            changed += 1
+    for b in model.buffers():
+        if b.dtype == torch.bfloat16:
+            b.data = b.data.half()
+            changed += 1
+    return changed

@@ -293,3 +293,16 @@ def test_t4_presets_validate_within_the_run_and_push_into_existing_repos():
         text = (ROOT / "scripts" / script).read_text(encoding="utf-8")
         assert '"exist_ok": True' in text and "mark_final_on_hub(" in text
     assert "mark_final_on_hub(" in (ROOT / "scripts" / "train_lora.py").read_text(encoding="utf-8")
+
+
+def test_fp16_amp_preparation_leaves_no_bf16_and_fp32_trainables():
+    torch = pytest.importorskip("torch")
+    from hams_rag.training.common import prepare_for_fp16_amp
+
+    m = torch.nn.Sequential(torch.nn.Linear(4, 4), torch.nn.LayerNorm(4), torch.nn.Linear(4, 2)).to(torch.bfloat16)
+    m[0].requires_grad_(False)
+    m[1].requires_grad_(False)
+    m.register_buffer("scale", torch.ones(2, dtype=torch.bfloat16))
+    assert prepare_for_fp16_amp(m) > 0
+    assert all(p.dtype == torch.float32 for p in m.parameters() if p.requires_grad)
+    assert all(t.dtype != torch.bfloat16 for t in [*m.parameters(), *m.buffers()])

@@ -25,12 +25,14 @@ import _bootstrap
 
 from hams_rag.training.common import (
     compute_dtype,
+    dtype_kwarg,
     filter_kwargs,
     gpu_summary,
     last_checkpoint,
     load_training_config,
     mark_final_on_hub,
     precision_flags,
+    prepare_for_fp16_amp,
     read_jsonl,
     seed_everything,
 )
@@ -90,7 +92,7 @@ def main() -> None:
     if cfg.get("quantization") == "4bit":
         quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
                                    bnb_4bit_compute_dtype=dtype)
-    model = AutoModelForCausalLM.from_pretrained(cfg["base_model"], quantization_config=quant, torch_dtype=dtype,
+    model = AutoModelForCausalLM.from_pretrained(cfg["base_model"], quantization_config=quant, **dtype_kwarg(dtype),
                                                  device_map={"": 0} if torch.cuda.is_available() else None)
     model.config.use_cache = False
     if quant is not None:
@@ -117,6 +119,8 @@ def main() -> None:
     trainer = SFTTrainer(**filter_kwargs(SFTTrainer, dict(
         model=model, args=sft_args, train_dataset=train_ds, eval_dataset=eval_ds, peft_config=peft_cfg,
         processing_class=tok), aliases={"processing_class": "tokenizer"}))
+    if precision_flags()["fp16"]:   # T4: FP32 master weights for the LoRA adapters, nothing left in BF16
+        log.info("fp16 AMP: %d tensors re-typed", prepare_for_fp16_amp(trainer.model))
     trainer.model.print_trainable_parameters()
     resume = None if args.no_resume else last_checkpoint(ROOT / cfg["output_dir"])
     t0 = time.time()
@@ -149,7 +153,7 @@ def main() -> None:
         (final_dir / "training_info.json").write_text(out.read_text(encoding="utf-8"), encoding="utf-8")
         mark_final_on_hub(hub_id, final_dir / "training_info.json")
     if args.merge:
-        base = AutoModelForCausalLM.from_pretrained(cfg["base_model"], torch_dtype=torch.bfloat16)
+        base = AutoModelForCausalLM.from_pretrained(cfg["base_model"], **dtype_kwarg(torch.bfloat16))
         from peft import PeftModel
 
         merged = PeftModel.from_pretrained(base, str(final_dir)).merge_and_unload()
