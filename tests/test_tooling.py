@@ -306,3 +306,8 @@ def test_fp16_amp_preparation_leaves_no_bf16_and_fp32_trainables():
     assert prepare_for_fp16_amp(m) > 0
     assert all(p.dtype == torch.float32 for p in m.parameters() if p.requires_grad)
     assert all(t.dtype != torch.bfloat16 for t in [*m.parameters(), *m.buffers()])
+
+
+def test_native_stack_has_no_prefix_caching_on_t4_by_default():
+    # vLLM's Triton prefix-prefill kernel does not compile on Turing (T4): first request -> HTTP 500
+    assert native_stack.cache_flags() == [] and native_stack.cache_flags(chunked_prefill=True) == []

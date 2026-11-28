@@ -225,7 +225,7 @@ as ordinary processes on the same ports; `--native` switches any task to it:
 | Service | Docker (L4) | Native (`--native`, 2× T4) |
 |---|---|---|
 | vector store | `qdrant/qdrant:v1.19.0` container | Qdrant v1.19.0 static binary (same release) |
-| generator | `vllm/vllm-openai:v0.9.2`, AWQ-Marlin | vLLM 0.9.2 in its own Python 3.12 env, GPU 0, plain AWQ |
+| generator | `vllm/vllm-openai:v0.9.2`, AWQ-Marlin, prefix caching + chunked prefill | vLLM 0.9.2 in its own Python 3.12 env, GPU 0, plain AWQ, **no** prefix caching / chunked prefill (their Triton prefix-prefill kernel does not compile on Turing) |
 | rewriter | vLLM container | vLLM 0.9.2, GPU 1 |
 | embedder / reranker | TEI containers, FP16 | sentence-transformers in the API process, FP16, GPU 1 |
 | sessions | Valkey | in-memory (one API process) |

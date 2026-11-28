@@ -68,6 +68,10 @@ LAYOUT = {
     "judge_len": _f("HAMS_NATIVE_JUDGE_MAX_LEN", "8192"),
     "judge_seqs": _f("HAMS_NATIVE_JUDGE_MAX_SEQS", "16"),
     "v1": _f("VLLM_USE_V1", "0"),                        # vLLM V1 engine needs compute capability >= 8.0
+    # Prefix caching and chunked prefill route prompts through vLLM's Triton prefix-prefill kernel, which fails
+    # to compile on Turing (T4: "PassManager::run failed" on the first request). Off by default here; the L4
+    # (Docker) keeps both. Set HAMS_NATIVE_PREFIX_CACHE=1 on Ampere+ GPUs.
+    "prefix_cache": _f("HAMS_NATIVE_PREFIX_CACHE", "0") == "1",
 }
 PORTS = {"qdrant": 6333, "gen": 8001, "rewrite": 8002, "api": 8000, "judge": 8003}
 HEALTH = {"qdrant": "/readyz", "gen": "/health", "rewrite": "/health", "api": "/health", "judge": "/health"}
@@ -209,6 +213,13 @@ def vllm_env(gpus: str) -> dict[str, str]:
     return {"CUDA_VISIBLE_DEVICES": gpus, "VLLM_USE_V1": LAYOUT["v1"]}
 
 
+def cache_flags(chunked_prefill: bool = False) -> list[str]:
+    """Prefix caching (+ chunked prefill for the generator) only where the GPU supports them (see LAYOUT)."""
+    if not LAYOUT["prefix_cache"]:
+        return []
+    return ["--enable-prefix-caching", *(["--enable-chunked-prefill"] if chunked_prefill else [])]
+
+
 def quant_flags(flags: str) -> list[str]:
     return shlex.split(flags.replace("awq_marlin", LAYOUT["awq_kernel"]))
 
@@ -272,12 +283,14 @@ def cmd_up(args) -> None:
         return
     cfg = read_env_file(args.profile)
     vllm = vllm_bin()
-    common = ["--host", "127.0.0.1", "--dtype", LAYOUT["dtype"], "--enable-prefix-caching", "--max-num-seqs", "16"]
+    common = ["--host", "127.0.0.1", "--dtype", LAYOUT["dtype"], "--max-num-seqs", "16"]
     gen = [vllm, "serve", cfg["GEN_MODEL"], "--port", str(PORTS["gen"]), *common,
            *quant_flags(cfg.get("GEN_QUANT_FLAGS", "")), "--max-model-len", "6144",
-           "--enable-chunked-prefill", "--gpu-memory-utilization", LAYOUT["gen_util"], *shlex.split(cfg.get("GEN_EXTRA_FLAGS", ""))]
+           *cache_flags(chunked_prefill=True), "--gpu-memory-utilization", LAYOUT["gen_util"],
+           *shlex.split(cfg.get("GEN_EXTRA_FLAGS", ""))]
     rew = [vllm, "serve", cfg["REWRITE_MODEL"], "--port", str(PORTS["rewrite"]), *common, "--max-model-len", "2048",
-           "--gpu-memory-utilization", LAYOUT["rew_util"], *shlex.split(cfg.get("REWRITE_EXTRA_FLAGS", ""))]
+           *cache_flags(), "--gpu-memory-utilization", LAYOUT["rew_util"],
+           *shlex.split(cfg.get("REWRITE_EXTRA_FLAGS", ""))]
     start("gen", gen, vllm_env(LAYOUT["gen_gpu"]), wait_s=1800)
     start("rewrite", rew, vllm_env(LAYOUT["rew_gpu"]), wait_s=1200)
 
@@ -304,7 +317,7 @@ def cmd_judge_up(_args) -> None:
            "--port", str(PORTS["judge"]), "--tensor-parallel-size", tp, "--dtype", LAYOUT["dtype"],
            "--quantization", LAYOUT["awq_kernel"], "--max-model-len", LAYOUT["judge_len"],
            "--gpu-memory-utilization", LAYOUT["judge_util"], "--max-num-seqs", LAYOUT["judge_seqs"],
-           "--enable-prefix-caching"]
+           *cache_flags()]
     start("judge", cmd, vllm_env(LAYOUT["judge_gpus"]), wait_s=2400)
 
 
