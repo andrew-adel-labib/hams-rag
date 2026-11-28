@@ -485,13 +485,33 @@ def demo_cpu(r: Runner) -> None:
 
 
 # ======================================================================================= benchmarks
+def _resumed(r: Runner, stage: str, *files: str, has_keys: tuple[str, ...] = ()) -> bool:
+    """--resume: skip a benchmark stage whose complete results for this profile already exist (e.g. pulled
+    from the Hub after a run that failed later), so a retry only pays for what is missing."""
+    if not r.o.resume:
+        return False
+    paths = [RESULTS / f for f in files]
+    if not all(p.exists() for p in paths):
+        return False
+    if has_keys:
+        data = json.loads(paths[0].read_text(encoding="utf-8"))
+        if not all(any(k == key or k.startswith(key) for k in data) for key in has_keys):
+            return False
+    print(f"  {stage}: --resume, complete results present ({', '.join(files)}): skipped")
+    return True
+
+
 @task("Benchmarks", "Recall/MRR/nDCG per bucket and slice for --profile")
 def bench_retrieval(r: Runner) -> None:
+    if _resumed(r, "bench-retrieval", f"retrieval_{r.profile}.json"):
+        return
     r.py("scripts/benchmark_retrieval.py", "--profile", r.profile, env={"HAMS_PROFILE": r.profile})
 
 
 @task("Benchmarks", "answer quality for --profile (--judge none|heuristic|openai; default none = two-pass)")
 def bench_generation(r: Runner) -> None:
+    if _resumed(r, "bench-generation", f"generation_{r.profile}.json", f"generation_outputs_{r.profile}.jsonl"):
+        return
     r.py("scripts/benchmark_generation.py", "--profile", r.profile, "--judge", r.o.judge,
          env={"HAMS_PROFILE": r.profile})
 
@@ -499,6 +519,8 @@ def bench_generation(r: Runner) -> None:
 @task("Benchmarks", "per-stage latency in-process (with scaling sweeps) and over HTTP when the API is up")
 def bench_latency(r: Runner) -> None:
     out = f"results/latency_{r.profile}.json"
+    if _resumed(r, "bench-latency", f"latency_{r.profile}.json", has_keys=("corpus_scaling", "interactive@http")):
+        return
     modes = ["--modes", "quick_search", "smart_ai_search", "interactive"]
     extra = ["--sweep-topk", "--corpus-sizes", "1000", "10000", "100000"]
     distractors = ROOT / "data" / "public" / "miracl_ar_train.jsonl"
@@ -516,6 +538,8 @@ def bench_latency(r: Runner) -> None:
 
 @task("Benchmarks", "1-16 concurrent users per mode against --api; copies the report to concurrency_<profile>.*")
 def bench_concurrency(r: Runner) -> None:
+    if _resumed(r, "bench-concurrency", f"concurrency_{r.profile}.json"):
+        return
     r.wait_http(f"{r.o.api}/health", 10, "API")
     r.py("scripts/benchmark_concurrency.py", "--api", r.o.api, "--duration", str(r.o.duration))
     if not r.o.dry_run:
@@ -659,6 +683,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="bench-concurrency: seconds per load level and mode (default 120; 60 halves the run)")
     ap.add_argument("--timeout", type=int, default=2400, help="seconds to wait for containers to be healthy")
     ap.add_argument("--force", action="store_true", help="data: overwrite a teacher dataset; judge-run: re-judge all")
+    ap.add_argument("--resume", action="store_true",
+                    help="bench/evaluate: skip benchmark stages whose results for --profile already exist")
     ap.add_argument("--keep-judge", action="store_true", help="judge: leave the judge container running")
     ap.add_argument("--native", action="store_true", default=os.environ.get("HAMS_NATIVE") == "1",
                     help="serve without Docker (Kaggle/Colab 2x T4): scripts/native_stack.py; or env HAMS_NATIVE=1")

@@ -91,14 +91,17 @@ async def topk_sweep(rt, queries):
     return rows
 
 
-def corpus_scaling(settings, sizes, queries, distractor_path, with_dense):
+def corpus_scaling(settings, sizes, queries, distractor_path, embedder=None, reranker=None):
+    """Quick Search (and, given the models, hybrid retrieval + rerank) latency vs corpus size.
+
+    Reuses the caller's embedder/reranker: a second copy does not fit next to the API and the rewriter
+    on a 16 GB T4 (CUDA OOM on Kaggle)."""
+    with_dense = embedder is not None
     from hams_rag.index.chunk_store import ChunkStore
     from hams_rag.index.dense import DenseIndex
     from hams_rag.index.keyword import KeywordIndex
     from hams_rag.ingest.chunker import split_sentences
     from hams_rag.knowledge_base import KnowledgeBase
-    from hams_rag.models.embedder import build_embedder
-    from hams_rag.models.reranker import build_reranker
     from hams_rag.schema import Chunk
     from hams_rag.search.hybrid import HybridRetriever
 
@@ -112,8 +115,6 @@ def corpus_scaling(settings, sizes, queries, distractor_path, with_dense):
         sents = [s for c in base for s in split_sentences(c.text)]
         texts = [" ".join(rng.choice(sents) for _ in range(4)) + f" {rng.randint(1, 99999)}" for _ in range(2000)]
         source = "synthetic_recombined (use --distractors for real passages)"
-    embedder = build_embedder(settings.embedder) if with_dense else None
-    reranker = build_reranker(settings.reranker) if with_dense else None
     out = []
     for size in sizes:
         with tempfile.TemporaryDirectory() as tmp:
@@ -276,12 +277,26 @@ def main() -> None:
     longest = max(queries, key=len) if queries else ""
     report = {"hardware": hardware_info()}
     target = "http" if args.api else "inprocess"
+    out = Path(args.out) if args.out else settings.paths.results_dir / "latency_report.json"
+
+    def save() -> None:
+        """Merge into --out after every stage, so a late failure keeps what was already measured."""
+        report["settings"] = {"profile": settings.profile, "llm_max_tokens": settings.llm.max_tokens,
+                              "retrieval": settings.retrieval.model_dump(), "streaming": "server-sent events",
+                              "chunking": settings.chunking.model_dump(), "longest_query_chars": len(longest),
+                              "longest_query": longest[:300], "process_rss_mb": process_rss_mb()}
+        out.parent.mkdir(parents=True, exist_ok=True)
+        merged = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        merged.update(report)
+        out.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+        out.with_suffix(".md").write_text(to_md(merged), encoding="utf-8")
 
     if args.api:
         for mode in args.modes:
             r = asyncio.run(http_mode(args.api, mode, queries, convs, args.iterations, args.warmup))
             report[f"{mode}@http"] = r
             print(f"{mode:<16} HTTP p95={r['client_total_ms'].get('p95')} ms  TTFT p95={r['client_ttft_ms'].get('p95')}  failures={r['failures']}")
+            save()
     else:
         from hams_rag.runtime import Runtime
 
@@ -302,29 +317,24 @@ def main() -> None:
                         payloads.append(d)
                 report[f"quick_search@{target}"] = {"n": len(payloads), "stages_ms": stage_stats(payloads)}
                 print(f"quick_search     p95={report[f'quick_search@{target}']['stages_ms']['total']['p95']} ms")
+                save()
             else:
                 r = asyncio.run(inproc_ai(rt, mode, queries, args.iterations, convs))
                 report[f"{mode}@{target}"] = r
                 st = r["answered"]["stages_ms"]
                 print(f"{mode:<16} total p95={st.get('total', {}).get('p95')} TTFT p95={st.get('time_to_first_token', {}).get('p95')}"
                       f" rewrite p95={st.get('query_rewrite', {}).get('p95')}")
+                save()
         if args.sweep_topk:
             print("top-k sweep:")
             report.setdefault(f"smart_ai_search@{target}", {})["topk_sweep"] = asyncio.run(topk_sweep(rt, queries[:50]))
+            save()
         if args.corpus_sizes:
             print("corpus scaling:")
-            report["corpus_scaling"] = {"corpus_scaling": corpus_scaling(settings, args.corpus_sizes, queries[:50],
-                                                                          args.distractors, ai)}
-    report["settings"] = {"profile": settings.profile, "llm_max_tokens": settings.llm.max_tokens,
-                          "retrieval": settings.retrieval.model_dump(), "streaming": "server-sent events",
-                          "chunking": settings.chunking.model_dump(), "longest_query_chars": len(longest),
-                          "longest_query": longest[:300], "process_rss_mb": process_rss_mb()}
-    out = Path(args.out) if args.out else settings.paths.results_dir / "latency_report.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    merged = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-    merged.update(report)
-    out.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
-    out.with_suffix(".md").write_text(to_md(merged), encoding="utf-8")
+            report["corpus_scaling"] = {"corpus_scaling": corpus_scaling(
+                settings, args.corpus_sizes, queries[:50], args.distractors,
+                rt.embedder if ai else None, rt.reranker if ai else None)}
+    save()
     print(f"written {out}")
 
 

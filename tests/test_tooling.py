@@ -353,3 +353,27 @@ def test_merge_lora_skips_when_up_to_date(tmp_path):
     (adapter / "adapter_model.safetensors").write_bytes(b"w2")
     assert not merge_lora.is_current(out, merge_lora.adapter_digest(adapter))
 
+
+
+def test_resume_skips_only_complete_stages(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(tasks, "RESULTS", tmp_path)
+    (tmp_path / "retrieval_base.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "generation_base.json").write_text("{}", encoding="utf-8")       # outputs jsonl missing
+    (tmp_path / "latency_base.json").write_text('{"quick_search@inprocess": {}}', encoding="utf-8")  # partial
+    assert tasks.main(["bench-retrieval", "bench-generation", "bench-latency", "--profile", "base",
+                       "--resume", "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "bench-retrieval: --resume" in out and "benchmark_retrieval.py" not in out
+    assert "benchmark_generation.py" in out and "benchmark_latency.py" in out
+    (tmp_path / "latency_base.json").write_text('{"corpus_scaling": {}, "interactive@http": {}}', encoding="utf-8")
+    assert tasks.main(["bench-latency", "--profile", "base", "--resume", "--dry-run"]) == 0
+    assert "benchmark_latency.py" not in capsys.readouterr().out
+    assert tasks.main(["bench-retrieval", "--profile", "base", "--dry-run"]) == 0     # no --resume: always runs
+    assert "benchmark_retrieval.py" in capsys.readouterr().out
+
+
+def test_latency_corpus_scaling_reuses_loaded_models():
+    import inspect
+
+    src = inspect.getsource(_load("benchmark_latency", "scripts/benchmark_latency.py").corpus_scaling)
+    assert "build_embedder" not in src and "build_reranker" not in src
