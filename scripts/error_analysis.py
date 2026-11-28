@@ -88,7 +88,7 @@ def main() -> None:
         if not path.exists():
             print(f"skip {prof}: {path} missing (run benchmark_generation.py --profile {prof})")
             continue
-        rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        rows = [json.loads(l) for l in path.read_text(encoding="utf-8").split("\n") if l.strip()]
         outputs[prof] = {r["id"]: r for r in rows}
         totals[prof] = len(rows)
         for cat in CATEGORIES:

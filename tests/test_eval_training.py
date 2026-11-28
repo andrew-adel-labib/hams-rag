@@ -1,6 +1,6 @@
 import numpy as np
 
-from hams_rag.calibration import choose_abstain_threshold, expected_calibration_error, fit_platt, sigmoid
+from hams_rag.calibration import choose_abstain_threshold, expected_calibration_error, fit_platt, plausible_platt, sigmoid
 from hams_rag.eval.metrics import mrr_at_k, ndcg_at_k, paired_bootstrap, query_metrics, recall_at_k
 from hams_rag.eval.text_metrics import rouge_l_f
 from hams_rag.training.samplers import conflict_free_batches
@@ -54,3 +54,34 @@ def test_conflict_free_batches():
         for i in b:
             assert not (seen & set(keys[i]))
             seen |= set(keys[i])
+
+
+def test_platt_is_finite_and_graded_on_separable_scores():
+    # A good reranker separates in-domain positives from negatives; plain Newton diverged here
+    # (seen on Kaggle: a=2.2e6, b=-1.8e12, i.e. every calibrated relevance 0 and the reranker inert).
+    rng = np.random.default_rng(1)
+    logits = np.concatenate([rng.uniform(-11, -6, 2365), rng.uniform(1, 9, 115)])
+    labels = np.r_[np.zeros(2365), np.ones(115)]
+    a, b = fit_platt(logits, labels)
+    assert np.isfinite([a, b]).all() and 0 < a < 10 and plausible_platt(a, b, logits)
+    p = sigmoid(a * logits + b)
+    assert p[labels == 1].mean() > 0.9 and p[labels == 0].mean() < 0.05
+
+
+def test_plausible_platt_rejects_step_functions():
+    logits = np.linspace(-11, 9, 200)
+    assert not plausible_platt(2.2e6, -1.8e12, logits)
+    assert not plausible_platt(-1.0, 0.0, logits) and not plausible_platt(float("nan"), 0.0, logits)
+    assert plausible_platt(1.0, 0.0, logits)
+
+
+def test_read_jsonl_keeps_unicode_line_separators_inside_strings(tmp_path):
+    import json
+
+    from hams_rag.training.common import read_jsonl
+
+    rows = [{"q": "سطر\u2028ثان\u2029و\x85ثالث"}, {"q": "ok"}]
+    path = tmp_path / "x.jsonl"
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    assert read_jsonl(path) == rows
+

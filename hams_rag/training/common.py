@@ -31,10 +31,12 @@ def load_yaml_section(path: str | Path, section: str) -> dict:
 
 
 def read_jsonl(path: str | Path) -> list[dict]:
+    """One JSON object per "\\n"-terminated line. Not str.splitlines(): that also splits on U+2028/U+2029/U+0085,
+    which json.dumps(ensure_ascii=False) leaves unescaped inside strings (they occur in Arabic Wikipedia text)."""
     p = Path(path)
     if not p.exists():
         return []
-    return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [json.loads(line) for line in p.read_text(encoding="utf-8").split("\n") if line.strip()]
 
 
 def filter_kwargs(cls_or_fn, kwargs: dict[str, Any], aliases: dict[str, str] | None = None) -> dict:

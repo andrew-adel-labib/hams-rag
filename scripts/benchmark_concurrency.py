@@ -74,7 +74,7 @@ def host_memory() -> dict:
         try:
             out = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{json .}}"], capture_output=True,
                                  text=True, timeout=20).stdout
-            rows = [json.loads(l) for l in out.splitlines() if l.strip()]
+            rows = [json.loads(l) for l in out.split("\n") if l.strip()]
             return {"containers": {r["Name"]: r["MemUsage"].split("/")[0].strip() for r in rows}}
         except Exception:
             pass
@@ -192,10 +192,10 @@ def main() -> None:
     args = ap.parse_args()
 
     qp = ROOT / args.queries
-    rows = [json.loads(l) for l in qp.read_text(encoding="utf-8").splitlines() if l.strip()] if qp.exists() else []
+    rows = [json.loads(l) for l in qp.read_text(encoding="utf-8").split("\n") if l.strip()] if qp.exists() else []
     queries = [r["query"] for r in rows if not r.get("aug_type")] or ["سياسة الاسترجاع", "premium support SLA"]
     cp = ROOT / "data" / "conversations_test.jsonl"
-    convs = [json.loads(l) for l in cp.read_text(encoding="utf-8").splitlines() if l.strip()] if cp.exists() else []
+    convs = [json.loads(l) for l in cp.read_text(encoding="utf-8").split("\n") if l.strip()] if cp.exists() else []
     rep = {"hardware": hardware_info(), "slo_ms": args.slo_ms, "duration_s": args.duration, "levels": []}
     for mode in args.modes:
         for users in args.levels:

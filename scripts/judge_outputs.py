@@ -59,7 +59,7 @@ def wait_for_judge(url: str, timeout_s: float) -> dict:
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
 
 
 def judge_row(judge, row: dict) -> dict:

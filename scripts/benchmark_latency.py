@@ -32,7 +32,7 @@ ROOT = Path(_bootstrap.ROOT)
 
 def load_queries(path: Path) -> list[str]:
     if path.suffix == ".jsonl":
-        rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        rows = [json.loads(l) for l in path.read_text(encoding="utf-8").split("\n") if l.strip()]
         return [r.get("query") or r.get("question") for r in rows]
     return [l.strip() for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
 
@@ -105,7 +105,7 @@ def corpus_scaling(settings, sizes, queries, distractor_path, with_dense):
     base = list(KnowledgeBase(settings).store.iter_chunks())
     rng = random.Random(13)
     if distractor_path and Path(distractor_path).exists():
-        rows = [json.loads(l) for l in Path(distractor_path).read_text(encoding="utf-8").splitlines() if l.strip()]
+        rows = [json.loads(l) for l in Path(distractor_path).read_text(encoding="utf-8").split("\n") if l.strip()]
         texts = [r.get("text") or r.get("positive") for r in rows]
         source = str(distractor_path)
     else:
@@ -272,7 +272,7 @@ def main() -> None:
         qpath = ROOT / "demo" / "sample_queries.txt"
     queries = load_queries(qpath)[: args.max_queries]
     convs_path = ROOT / "data" / "conversations_test.jsonl"
-    convs = [json.loads(l) for l in convs_path.read_text(encoding="utf-8").splitlines() if l.strip()] if convs_path.exists() else []
+    convs = [json.loads(l) for l in convs_path.read_text(encoding="utf-8").split("\n") if l.strip()] if convs_path.exists() else []
     longest = max(queries, key=len) if queries else ""
     report = {"hardware": hardware_info()}
     target = "http" if args.api else "inprocess"

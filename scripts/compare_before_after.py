@@ -46,7 +46,7 @@ def main() -> None:
     args = ap.parse_args()
     res = load_settings().paths.results_dir
     root = Path(_bootstrap.ROOT)
-    test_rows = [json.loads(l) for l in (root / "data" / "test.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    test_rows = [json.loads(l) for l in (root / "data" / "test.jsonl").read_text(encoding="utf-8").split("\n") if l.strip()]
     rb, ra = load(res / f"retrieval_{args.before}.json"), load(res / f"retrieval_{args.after}.json")
     gb, ga = load(res / f"generation_{args.before}.json"), load(res / f"generation_{args.after}.json")
     lb, la = load(res / f"latency_{args.before}.json"), load(res / f"latency_{args.after}.json")

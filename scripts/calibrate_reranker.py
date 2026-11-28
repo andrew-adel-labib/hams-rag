@@ -19,7 +19,7 @@ from pathlib import Path
 import _bootstrap
 import yaml
 
-from hams_rag.calibration import choose_abstain_threshold, expected_calibration_error, fit_platt, sigmoid
+from hams_rag.calibration import choose_abstain_threshold, expected_calibration_error, fit_platt, plausible_platt, sigmoid
 from hams_rag.config import CONFIG_DIR, load_settings
 from hams_rag.runtime import Runtime
 from hams_rag.training.common import read_jsonl
@@ -61,6 +61,11 @@ def main() -> None:
     if not logits or sum(labels) == 0:
         raise SystemExit("no labelled candidates; build the index and data first")
     a, b = fit_platt(logits, labels)
+    if not plausible_platt(a, b, logits):
+        # Never ship a calibration that turns every relevance into 0/1: it silently disables the reranker
+        # ordering and the abstention gate. Fall back to the raw sigmoid and say so.
+        print(f"WARNING: implausible Platt fit a={a:.4g} b={b:.4g}; using the raw sigmoid (a=1, b=0)")
+        a, b = 1.0, 0.0
     import numpy as np
 
     raw_p = sigmoid(np.array(logits))

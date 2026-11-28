@@ -50,7 +50,7 @@ def main() -> None:
     qpath = Path(_bootstrap.ROOT) / args.questions
     if qpath.exists():
         known = {c.chunk_id for c in kb.store.iter_chunks()}
-        rows = [json.loads(l) for l in qpath.read_text(encoding="utf-8").splitlines() if l.strip()]
+        rows = [json.loads(l) for l in qpath.read_text(encoding="utf-8").split("\n") if l.strip()]
         kb.store.add_questions((r["chunk_id"], r["language"], r["question"]) for r in rows if r["chunk_id"] in known)
         print(f"follow-up questions loaded: {len(rows)}")
     print(f"profile={settings.profile} elapsed={(time.perf_counter() - t0):.1f}s")
