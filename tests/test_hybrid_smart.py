@@ -48,7 +48,7 @@ def test_smart_degrades_when_llm_fails(runtime, run):
 
         async def stream_chat(self, *a, **k):
             raise ConnectionError("vLLM down")
-            yield  # pragma: no cover
+            yield
 
     runtime.smart.llm = Broken()
     p = run(runtime.smart.answer("What is the SLA for premium support tickets?", use_cache=False))

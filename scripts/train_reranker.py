@@ -109,7 +109,6 @@ def main() -> None:
     if smoke:
         train, val = train[:48], val[:16]
 
-    # ------------------------------------------------------------------ candidate mining
     emb_path = ROOT / cfg["embedder_for_mining"] / "final"
     emb_name = str(emb_path) if emb_path.exists() else cfg["embedder_for_mining"]
     if not emb_path.exists() and not Path(emb_name).exists():
@@ -130,7 +129,6 @@ def main() -> None:
     torch.cuda.empty_cache()
     log.info("candidate mining done in %.0fs", time.time() - t0)
 
-    # ------------------------------------------------------------------ datasets
     n_neg = cfg["num_negatives"]
     rows = []
     for e, cands in zip(train, tr_c):
@@ -145,7 +143,7 @@ def main() -> None:
         elif cfg["loss"] == "lambda":
             rows.append({"query": q, "docs": [corpus[pos[0]]] + [corpus[n] for n in negs],
                          "labels": [1] + [0] * len(negs)})
-        else:  # mnrl
+        else:
             rows.append({"query": q, "positive": corpus[pos[0]],
                          **{f"negative_{k + 1}": corpus[n] for k, n in enumerate(negs)}})
     if cfg["loss"] == "bce":
@@ -162,7 +160,6 @@ def main() -> None:
     evaluator = CrossEncoderRerankingEvaluator(**filter_kwargs(CrossEncoderRerankingEvaluator, dict(
         samples=samples, at_k=10, name="val", always_rerank_positives=True, show_progress_bar=False)))
 
-    # ------------------------------------------------------------------ model + loss
     model = CrossEncoder(cfg["base_model"], num_labels=1, max_length=cfg["max_length"])
     log.info("base reranker validation: %s", evaluator(model))
     if cfg["loss"] == "bce":

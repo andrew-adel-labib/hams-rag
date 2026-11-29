@@ -95,7 +95,6 @@ def main() -> None:
     add("Citation precision", gen(gb, "citation_precision"), gen(ga, "citation_precision"))
     add("Citation recall", gen(gb, "citation_recall"), gen(ga, "citation_recall"))
     add("Language correctness", gen(gb, "language_correct"), gen(ga, "language_correct"))
-    # blind 1-5 ratings from human_eval/score.py; README §12 states how they were produced (AI pre-fill + review)
     for key, label in (("meaning", "Blind rating: meaning (1-5)"), ("faithfulness", "Blind rating: faithfulness (1-5)"),
                        ("completeness", "Blind rating: completeness (1-5)"),
                        ("citation_quality", "Blind rating: citation quality (1-5)"),
@@ -147,7 +146,7 @@ def main() -> None:
                   f"{r['ci95'] or '—'} | {fmt(r['p_value'])} |")
     out = res / "before_after.md"
     old = out.read_text(encoding="utf-8") if out.exists() else ""
-    if "\n## Conclusion" in old:   # hand-written: keep it when the table is regenerated (e.g. after human scores)
+    if "\n## Conclusion" in old:
         md += ["", "## Conclusion" + old.split("\n## Conclusion", 1)[1].rstrip("\n")]
     else:
         md += ["", "Write the conclusion below the table under a `## Conclusion` heading (kept when this file is "

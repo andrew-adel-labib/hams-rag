@@ -57,8 +57,6 @@ def test_conflict_free_batches():
 
 
 def test_platt_is_finite_and_graded_on_separable_scores():
-    # A good reranker separates in-domain positives from negatives; plain Newton diverged here
-    # (seen on Kaggle: a=2.2e6, b=-1.8e12, i.e. every calibrated relevance 0 and the reranker inert).
     rng = np.random.default_rng(1)
     logits = np.concatenate([rng.uniform(-11, -6, 2365), rng.uniform(1, 9, 115)])
     labels = np.r_[np.zeros(2365), np.ones(115)]

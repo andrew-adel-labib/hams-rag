@@ -11,7 +11,7 @@ def test_markdown_front_matter_pages_sections():
     chunks = chunk_document(doc, ChunkingConfig())
     premium = next(c for c in chunks if "Premium" in c.section)
     assert premium.page == 3 and "1 hour" in premium.text
-    assert all("Standard tier" not in c.text for c in chunks if "Premium" in c.section)  # no cross-section
+    assert all("Standard tier" not in c.text for c in chunks if "Premium" in c.section)
 
 
 def test_mixed_document_detected():
@@ -46,7 +46,6 @@ def test_docx_with_table(tmp_path):
 
 
 def test_reingestion_is_idempotent_and_updates(kb, corpus_copy):
-    # Same content (same doc_ids via front matter, same hashes) -> nothing is re-indexed.
     first = kb.ingest_path(corpus_copy)
     assert {f.status for f in first.files} == {"unchanged"}
     target = corpus_copy / "delivery_en.md"

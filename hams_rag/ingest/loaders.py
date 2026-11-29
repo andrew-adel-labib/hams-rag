@@ -34,7 +34,7 @@ _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
 def make_doc_id(path: Path) -> str:
     slug = _SLUG_RE.sub("_", path.stem.lower()).strip("_")
-    if not slug:  # e.g. an all-Arabic filename
+    if not slug:
         slug = "doc_" + hashlib.sha1(path.name.encode("utf-8")).hexdigest()[:10]
     return slug
 
@@ -47,7 +47,6 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-# --------------------------------------------------------------------------- text / md
 def _split_paragraphs(text: str, page: int | None, blocks: list[Block], markdown: bool) -> None:
     para: list[str] = []
 
@@ -69,7 +68,7 @@ def _split_paragraphs(text: str, page: int | None, blocks: list[Block], markdown
         elif not stripped:
             flush()
         elif markdown and re.match(r"^([-*+]|\d+[.)])\s+", stripped):
-            flush()  # list items are their own paragraphs: they are often self-contained facts
+            flush()
             para.append(stripped)
             flush()
         else:
@@ -85,7 +84,6 @@ def _load_text(path: Path, markdown: bool) -> tuple[list[Block], dict]:
         meta = yaml.safe_load(fm.group(1)) or {}
         raw = raw[fm.end():]
     blocks: list[Block] = []
-    # Pages: explicit markers win; otherwise form feeds; otherwise a single page 1.
     pieces = _PAGE_MARKER_RE.split(raw)
     if len(pieces) > 1:
         if pieces[0].strip():
@@ -98,7 +96,6 @@ def _load_text(path: Path, markdown: bool) -> tuple[list[Block], dict]:
     return blocks, meta
 
 
-# --------------------------------------------------------------------------- pdf
 def _load_pdf(path: Path) -> tuple[list[Block], dict]:
     from pypdf import PdfReader
 
@@ -113,7 +110,6 @@ def _load_pdf(path: Path) -> tuple[list[Block], dict]:
     return blocks, meta
 
 
-# --------------------------------------------------------------------------- docx
 def _load_docx(path: Path) -> tuple[list[Block], dict]:
     import docx
     from docx.table import Table
@@ -140,7 +136,7 @@ def _load_docx(path: Path) -> tuple[list[Block], dict]:
             table = Table(element, document)
             for row in table.rows:
                 cells = [c.text.strip() for c in row.cells]
-                cells = [c for i, c in enumerate(cells) if c and c not in cells[:i]]  # merged cells
+                cells = [c for i, c in enumerate(cells) if c and c not in cells[:i]]
                 if cells:
                     blocks.append(Block(text=" | ".join(cells)))
     meta = {}
@@ -149,7 +145,6 @@ def _load_docx(path: Path) -> tuple[list[Block], dict]:
     return blocks, meta
 
 
-# --------------------------------------------------------------------------- html
 _HTML_BLOCK_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "tr", "pre", "blockquote", "dt", "dd"}
 
 

@@ -29,22 +29,18 @@ _AR_LETTERS = "\u0621-\u063A\u0641-\u064A\u0671-\u06D3\u06FA-\u06FC"
 _TOKEN_RE = re.compile(
     rf"(?P<num>\d+(?:\.\d+)?)|(?P<ar>[{_AR_LETTERS}]+)|(?P<lat>[a-z\u00C0-\u024F]+)"
 )
-# Alphanumeric codes: letters+digits joined by - _ / . (must contain both a letter and a digit)
 _CODE_RE = re.compile(r"(?<![a-z0-9])[a-z0-9]+(?:[-_/.][a-z0-9]+)*(?![a-z0-9])")
 _CODE_SEP_RE = re.compile(r"[-_/.]")
 _HAS_LETTER = re.compile(r"[a-z]")
 _HAS_DIGIT = re.compile(r"\d")
 
-# Stored in folded form (ة→ه, ى→ي, أ→ا) because they are compared after folding.
 _AR_STOPWORDS = {
     "ال", "في", "من", "الي", "علي", "عن", "مع", "ان", "او", "ثم", "حتي", "قد", "اذا", "اذ",
     "ما", "ماذا", "هي", "هو", "هم", "هل", "كم", "كيف", "متي", "اين", "لماذا", "ايه", "اي",
     "هذا", "هذه", "ذلك", "تلك", "هناك", "التي", "الذي", "الذين", "كان", "كانت", "يكون",
     "تكون", "به", "بها", "له", "لها", "لهم", "فيه", "فيها", "منه", "منها", "عليه", "عليها",
     "و", "ف", "ب", "ل", "ك", "يا", "انا", "نحن", "انت", "انتم", "لدي", "لديكم", "عند",
-    # Polite / request fillers
     "ارجو", "اريد", "ممكن", "لو", "سمحت", "الرجاء", "رجاء",
-    # Common Saudi-dialect fillers (bonus scope): «أبغى أعرف ...», «وش ...», «ودي ...»
     "ابغي", "ابغا", "ابي", "ودي", "وش", "ايش", "اعرف", "ابغاه", "عشان",
 }
 _EN_STOPWORDS = {
@@ -60,9 +56,9 @@ _EN_STOPWORDS = {
 
 @dataclass
 class AnalyzedText:
-    exact: list[str] = field(default_factory=list)  # positional, folded surface forms
-    stems: list[str] = field(default_factory=list)  # positional, stemmed
-    codes: list[str] = field(default_factory=list)  # joined alphanumeric codes (non-positional)
+    exact: list[str] = field(default_factory=list)
+    stems: list[str] = field(default_factory=list)
+    codes: list[str] = field(default_factory=list)
 
     @property
     def is_empty(self) -> bool:
@@ -101,7 +97,7 @@ def analyze(text: str) -> AnalyzedText:
                 continue
             result.exact.append(folded)
             result.stems.append(light10(folded))
-        else:  # latin
+        else:
             if tok in _EN_STOPWORDS or len(tok) < 2:
                 continue
             result.exact.append(tok)
@@ -112,7 +108,7 @@ def analyze(text: str) -> AnalyzedText:
 
 @dataclass
 class QueryTerms:
-    exact: list[str]  # ordered, may repeat (used for phrase matching)
+    exact: list[str]
     exact_unique: list[str]
     stems_unique: list[str]
     codes: list[str]

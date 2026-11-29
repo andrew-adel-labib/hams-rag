@@ -82,12 +82,12 @@ class IngestionConfig(BaseModel):
 class EmbedderConfig(BaseModel):
     backend: Literal["tei", "local", "hash"] = "tei"
     url: str = "http://localhost:8081"
-    model: str = "BAAI/bge-m3"          # HF id or local path (local backend) / label (tei)
+    model: str = "BAAI/bge-m3"
     revision: str = "main"
-    dim: int = 1024                     # Matryoshka truncation if < native dim
+    dim: int = 1024
     max_length: int = 512
     timeout_s: float = 10.0
-    dtype: Literal["auto", "float16", "float32"] = "auto"   # local backend: auto = FP16 on CUDA (as TEI)
+    dtype: Literal["auto", "float16", "float32"] = "auto"
 
 
 class RerankerConfig(BaseModel):
@@ -96,11 +96,10 @@ class RerankerConfig(BaseModel):
     model: str = "BAAI/bge-reranker-v2-m3"
     max_length: int = 512
     timeout_s: float = 10.0
-    dtype: Literal["auto", "float16", "float32"] = "auto"   # local backend: auto = FP16 on CUDA (as TEI)
-    # Platt scaling sigmoid(a*logit+b), fitted by scripts/calibrate_reranker.py
+    dtype: Literal["auto", "float16", "float32"] = "auto"
     calib_a: float = 1.0
     calib_b: float = 0.0
-    abstain_threshold: float = 0.15     # tau: calibrated top score below => "not found"
+    abstain_threshold: float = 0.15
 
 
 class VectorStoreConfig(BaseModel):
@@ -122,7 +121,7 @@ class RetrievalConfig(BaseModel):
     bm25_weight: float = 1.0
     rerank_top_k: int = 20
     final_top_k: int = 5
-    keep_min_relevance: float = 0.05    # drop reranked chunks below this calibrated score
+    keep_min_relevance: float = 0.05
     context_token_budget: int = 2500
     per_chunk_token_budget: int = 700
 
@@ -130,7 +129,7 @@ class RetrievalConfig(BaseModel):
 class LLMConfig(BaseModel):
     backend: Literal["openai", "mock"] = "openai"
     url: str = "http://localhost:8001/v1"
-    model: str = "Qwen/Qwen3-4B-AWQ"     # served model name or LoRA name in vLLM
+    model: str = "Qwen/Qwen3-4B-AWQ"
     api_key: str = "EMPTY"
     max_tokens: int = 160
     temperature: float = 0.0
@@ -200,7 +199,7 @@ def _env_overrides() -> dict:
         node = out
         for p in parts[:-1]:
             node = node.setdefault(p, {})
-        node[parts[-1]] = yaml.safe_load(value)  # typed: "1.5" -> 1.5, "true" -> True
+        node[parts[-1]] = yaml.safe_load(value)
     return out
 
 
@@ -213,7 +212,7 @@ def load_settings(path: str | Path | None = None, profile: str | None = None) ->
     prof_path = CONFIG_DIR / "profiles" / f"{profile}.yaml"
     if prof_path.exists():
         data = _deep_merge(data, yaml.safe_load(prof_path.read_text(encoding="utf-8")) or {})
-    calib = CONFIG_DIR / f"calibration_{profile}.yaml"  # written by scripts/calibrate_reranker.py
+    calib = CONFIG_DIR / f"calibration_{profile}.yaml"
     if calib.exists():
         data = _deep_merge(data, yaml.safe_load(calib.read_text(encoding="utf-8")) or {})
     data = _deep_merge(data, _env_overrides())

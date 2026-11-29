@@ -35,7 +35,6 @@ def main() -> None:
     groups = {"ar": [i for i in common if before[i]["bucket"] in ("ar", "dialect")],
               "en": [i for i in common if before[i]["bucket"] == "en"],
               "mixed_xl": [i for i in common if before[i]["bucket"] in ("mixed", "xl_ar2en", "xl_en2ar")]}
-    # prefer non-trivial questions: numeric / long / confuser first
     picked = []
     for g, ids in groups.items():
         ids.sort(key=lambda i: (-len(set(before[i]["tags"]) & {"numeric", "long", "confuser"}), rng.random()))

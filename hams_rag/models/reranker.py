@@ -64,7 +64,6 @@ class LocalReranker:
         if not passages:
             return []
         pairs = [(normalize_for_dense(query), normalize_for_dense(p)) for p in passages]
-        # activation_fn=Identity keeps raw logits (sentence-transformers >= 4)
         try:
             import torch
 

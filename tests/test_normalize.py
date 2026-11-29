@@ -15,11 +15,10 @@ def test_eastern_and_persian_digits():
 
 def test_thousands_and_arabic_decimal_separators():
     assert normalize_for_search("٤٬٥٠٠ و 1,250.50 و ١٢٫٥") == "4500 و 1250.50 و 12.5"
-    assert normalize_for_search("1,2,3") == "1,2,3"  # not a thousands pattern
+    assert normalize_for_search("1,2,3") == "1,2,3"
 
 
 def test_presentation_forms_and_invisible_chars():
-    # U+FEFB = lam-alef ligature (PDF extraction artefact); U+200F = RLM
     assert normalize_for_search("\uFEFB\u200Fسعر") == "لاسعر"
 
 

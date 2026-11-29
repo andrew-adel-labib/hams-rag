@@ -45,7 +45,7 @@ class Section(BaseModel):
 class Topic(BaseModel):
     id: str
     doc_type: str
-    language: str  # ar | en | mixed
+    language: str
     eastern_digits: bool = False
     source: str
     title: dict[str, str]

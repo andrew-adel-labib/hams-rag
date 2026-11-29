@@ -138,7 +138,7 @@ def main() -> None:
     rng = random.Random(args.seed)
     m = Miracl(token=os.environ.get("HF_TOKEN") or None)
     counts = {}
-    for lang in dict.fromkeys([*args.langs, "ar"]):          # Arabic always: its dev split is the OOD check
+    for lang in dict.fromkeys([*args.langs, "ar"]):
         plan = {"train": int(args.max_train * 1.2)} if lang in args.langs else {}
         if lang == "ar":
             plan["dev"] = None

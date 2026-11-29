@@ -30,7 +30,7 @@ class Embedder(Protocol):
 
 def _post(vecs: np.ndarray, dim: int) -> np.ndarray:
     vecs = np.asarray(vecs, dtype=np.float32)
-    if dim and vecs.shape[1] > dim:  # Matryoshka truncation, then re-normalize
+    if dim and vecs.shape[1] > dim:
         vecs = vecs[:, :dim]
     norms = np.linalg.norm(vecs, axis=1, keepdims=True)
     return vecs / np.clip(norms, 1e-12, None)
@@ -57,7 +57,7 @@ def use_half(dtype: str, device) -> bool:
 
 class LocalEmbedder:
     def __init__(self, cfg: EmbedderConfig, device: str | None = None):
-        from sentence_transformers import SentenceTransformer  # heavy import, lazy
+        from sentence_transformers import SentenceTransformer
 
         self.cfg = cfg
         self.model_id = f"{cfg.model}@{cfg.revision}"

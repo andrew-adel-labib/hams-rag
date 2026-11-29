@@ -32,7 +32,6 @@ def best_snippet(text: str, terms: QueryTerms, max_chars: int) -> str:
     best = max(range(len(sentences)), key=lambda i: (scores[i], -i))
     lo = hi = best
     length = len(sentences[best])
-    # Grow the window: prefer the following sentence (definitions usually precede details).
     while True:
         grew = False
         if hi + 1 < len(sentences) and length + len(sentences[hi + 1]) + 1 <= max_chars:
@@ -47,7 +46,7 @@ def best_snippet(text: str, terms: QueryTerms, max_chars: int) -> str:
             break
     snippet = " ".join(sentences[lo : hi + 1])
     truncated = len(snippet) > max_chars
-    if truncated:  # a single sentence longer than the budget
+    if truncated:
         snippet = snippet[:max_chars].rsplit(" ", 1)[0]
     prefix = "…" if lo > 0 else ""
     suffix = "…" if truncated or hi < len(sentences) - 1 else ""
@@ -74,7 +73,7 @@ class QuickSearchService:
             results = []
             for hit in hits:
                 chunk = chunks.get(hit.chunk_id)
-                if chunk is None:  # index/store drift; rebuild_keyword_index() repairs it
+                if chunk is None:
                     continue
                 results.append(
                     QuickSearchHit(

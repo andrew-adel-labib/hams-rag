@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hams knowledge desk</title>
 <style>
-  /* Offline by design: no CDN, no web fonts fetched. One family for Arabic + Latin if installed. */
   :root {
     --ink: #14202b; --ink-2: #4a5866; --paper: #fafbf9; --panel: #ffffff; --line: #e3ded3;
     --palm: #0f5c4d; --palm-soft: #e4efeb; --saffron: #b7830f; --saffron-soft: #fbf1d9; --danger: #a33a2b;
@@ -71,7 +70,6 @@
 
   aside .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
   aside h2 { font-size: .95rem; margin: 0 0 10px; font-weight: 600; }
-  /* The memorable element: per-request latency timeline */
   .timeline { position: relative; height: 34px; border-radius: 6px; background: var(--paper); overflow: hidden; border: 1px solid var(--line); }
   .seg { position: absolute; top: 0; bottom: 0; }
   .marker { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }

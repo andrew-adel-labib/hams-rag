@@ -53,7 +53,7 @@ def fit_platt(logits, labels, iters: int = 100, sigma: float = 1e-12) -> tuple[f
                 break
             step /= 2.0
         else:
-            break                                    # no descent possible: (a, b) is optimal to precision
+            break
         a, b, f = na, nb, nf
     return float(a), float(b)
 
@@ -64,7 +64,7 @@ def plausible_platt(a: float, b: float, logits) -> bool:
     if not (np.isfinite(a) and np.isfinite(b)) or a <= 0:
         return False
     spread = float(np.percentile(s, 99) - np.percentile(s, 1)) if len(s) else 0.0
-    return a * spread < 200                         # sigmoid stays graded across the observed logit range
+    return a * spread < 200
 
 
 def expected_calibration_error(probs, labels, n_bins: int = 10) -> float:
@@ -85,8 +85,8 @@ def choose_abstain_threshold(answerable_top, unanswerable_top, max_false_abstain
     best = {"threshold": 0.0, "f1": 0.0, "precision": 0.0, "recall": 0.0, "false_abstain_rate": 0.0}
     curve = []
     for tau in np.unique(np.concatenate([ans, una, [0.0, 1.0]])):
-        tp = float(np.sum(una < tau))  # unanswerable correctly abstained
-        fp = float(np.sum(ans < tau))  # answerable wrongly abstained
+        tp = float(np.sum(una < tau))
+        fp = float(np.sum(ans < tau))
         fn = float(np.sum(una >= tau))
         prec = tp / (tp + fp) if tp + fp else 0.0
         rec = tp / (tp + fn) if tp + fn else 0.0

@@ -30,7 +30,6 @@ def stable_id(prefix: str, *parts: str) -> str:
     return prefix + "_" + hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:10]
 
 
-# ---------------------------------------------------------------------------- facts -> chunks
 def contains_needle(haystack_norm: str, needle_norm: str) -> bool:
     """Numbers must match as whole numbers ("5" must not match "250"); text as substrings."""
     if re.fullmatch(r"[\d.]+", needle_norm):
@@ -47,7 +46,7 @@ def map_facts_to_chunks(bible: Bible, chunks_by_doc: dict[str, list[Chunk]]) -> 
             next(iter(fact.statement.values())))[:40]]
         hits = [c.chunk_id for c in doc_chunks
                 if all(contains_needle(normalize_for_search(f"{c.section} {c.text}"), n) for n in needles)]
-        if not hits:  # fall back to the section heading (LLM prose may reword the match strings)
+        if not hits:
             heading = normalize_for_search(section.heading.get("ar" if topic.language != "en" else "en", ""))
             hits = [c.chunk_id for c in doc_chunks if heading and heading in normalize_for_search(c.section)]
         if not hits:
@@ -77,7 +76,6 @@ def tags_for(query: str, answer: str = "") -> list[str]:
     return tags
 
 
-# ---------------------------------------------------------------------------- retrieval examples
 def template_examples(bible: Bible, fact_chunks: dict[str, list[str]]) -> list[dict]:
     out = []
     for topic, section, fact in bible.facts():
@@ -102,7 +100,7 @@ def llm_examples(teacher, chunks: list[Chunk], chunk_facts: dict[str, list[str]]
 
     def one(chunk: Chunk):
         base = "en" if doc_lang.get(chunk.doc_id) == "en" else "ar"
-        long_lang = "Arabic" if base == "en" else "English"  # long questions double as cross-lingual
+        long_lang = "Arabic" if base == "en" else "English"
         data = teacher.json(SYS_DATA, PROMPT_QUERIES.format(passage=chunk.embedding_text(), long_lang=long_lang),
                             validate=lambda d: isinstance(d, list) and all("query" in x for x in d))
         rows = []
@@ -126,14 +124,12 @@ def llm_examples(teacher, chunks: list[Chunk], chunk_facts: dict[str, list[str]]
     return [r for rows in teacher.map(one, chunks) for r in rows]
 
 
-# ---------------------------------------------------------------------------- hard negatives
 def add_hard_negatives(examples: list[dict], bible: Bible, fact_chunks: dict[str, list[str]],
                        keyword: KeywordIndex, boosts: dict, n_bm25: int = 3, n_confusers: int = 2) -> None:
     section_of_fact = {f.id: (t, s) for t, s, f in bible.facts()}
     for ex in examples:
         positives = set(ex["positive_chunk_ids"])
         pos_facts = set(ex["fact_ids"])
-        # chunks that share any fact with the positives are NOT negatives
         unsafe = positives | {c for f in pos_facts for c in fact_chunks.get(f, [])}
         confusers: list[str] = []
         for f in ex["fact_ids"]:
@@ -153,7 +149,6 @@ def add_hard_negatives(examples: list[dict], bible: Bible, fact_chunks: dict[str
             ex["tags"].append("confuser")
 
 
-# ---------------------------------------------------------------------------- filtering
 def filter_examples(examples: list[dict], chunk_text: dict[str, str], overlap_cap: float | None = 0.7,
                     min_words: int = 2, max_words: int = 80) -> tuple[list[dict], dict]:
     stats = Counter()
@@ -188,7 +183,6 @@ def filter_examples(examples: list[dict], chunk_text: dict[str, str], overlap_ca
     return kept, dict(stats)
 
 
-# ---------------------------------------------------------------------------- augmentation
 _AR_LETTER = re.compile(r"[\u0628-\u064A]")
 _DIACRITICS = ["\u064E", "\u064F", "\u0650", "\u0652"]
 
@@ -211,7 +205,7 @@ def aug_orthographic(q: str, rng: random.Random) -> str | None:
             w = rng.choice(["أ", "إ"]) + w[1:]
         if w.endswith("ي") and rng.random() < 0.3:
             w = w[:-1] + "ى"
-        if rng.random() < 0.3:  # sprinkle diacritics
+        if rng.random() < 0.3:
             w = "".join(ch + (rng.choice(_DIACRITICS) if _AR_LETTER.match(ch) and rng.random() < 0.3 else "")
                         for ch in w)
         out.append(w)
@@ -246,7 +240,7 @@ def augment(examples: list[dict], seed: int = 13, max_share: float = 0.3, teache
             if new and len(out) < budget:
                 out.append({**ex, "query": new, "query_id": stable_id("a", ex["query_id"], name), "aug_type": name,
                             "tags": list(ex["tags"])})
-    if teacher is not None:  # back-translation / paraphrase with the teacher LLM
+    if teacher is not None:
         from .teacher import PROMPT_TRANSLATE, SYS_DATA
 
         picked = cands[: max(0, budget - len(out))]
@@ -266,7 +260,6 @@ def augment(examples: list[dict], seed: int = 13, max_share: float = 0.3, teache
     return out
 
 
-# ---------------------------------------------------------------------------- QA + unanswerable
 def build_qa(examples: list[dict], bible: Bible, unanswerable_share: float = 0.15, seed: int = 7) -> list[dict]:
     facts = {f.id: f for _, _, f in bible.facts()}
     rng = random.Random(seed)
@@ -289,7 +282,6 @@ def build_qa(examples: list[dict], bible: Bible, unanswerable_share: float = 0.1
     return rows
 
 
-# ---------------------------------------------------------------------------- conversations
 _GENERIC_FOLLOWUP = {"ar": "وماذا عن {x}؟", "en": "What about {x}?"}
 
 
@@ -329,7 +321,6 @@ def _turn(query: str, standalone: str, fact: Fact, lang: str, fact_chunks) -> di
             "gold_chunk_ids": fact_chunks[fact.id], "reference_answer": fact.answer[lang] + " [1]"}
 
 
-# ---------------------------------------------------------------------------- splits
 def split_documents(doc_langs: dict[str, str], ratios=(0.7, 0.1, 0.2), seed: int = 42) -> dict[str, str]:
     """Stratified by document language. Every split gets >=1 doc per language when possible."""
     rng = random.Random(seed)

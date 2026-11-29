@@ -15,10 +15,7 @@ from ..text.analyzer import analyze
 from ..text.normalize import normalize_for_search
 from ..utils.cache import TTLCache
 
-# Markers on search-normalized text (folded alef/ya/ta marbuta, lowercase).
 _AR_MARKERS = re.compile(
-    # demonstratives / "same" / "also" / dialect possessives anywhere; personal pronouns only after
-    # a conjunction («وهي»), because «ما هي ...» is the standard STANDALONE question form.
     r"(^|\s)(و?(هذا|هذه|ذلك|تلك|نفس|كذلك|ايضا|طيب|طب)|و(هو|هي|هم)|وماذا|وما|وكم|وهل|ومتي|واين|وكيف"
     r"|حقها|حقه|حقهم|منها|عنها)(\s|$|\?)")
 _AR_SUFFIX_PRONOUN = re.compile(r"[\u0621-\u064A]{2,}(ها|ه|هم)$")
@@ -51,7 +48,7 @@ class HeuristicRewriter:
 
         prev = prev_rewritten or (history[-1][0] if history else "")
         if prev and detect_language(prev).primary != detect_language(query).primary:
-            prev = re.sub(r"\s*\(.*?\)\s*$", "", prev)  # keep only same-script words below
+            prev = re.sub(r"\s*\(.*?\)\s*$", "", prev)
         have = set(analyze(query).stems)
         carry = [w for w, s in zip(analyze(prev).exact, analyze(prev).stems) if s not in have]
         same_script = (lambda w: bool(re.search(r"[\u0600-\u06FF]", w))) if detect_language(query).primary == "ar" \
@@ -75,7 +72,7 @@ class LLMRewriter:
             return hit
         out = await self.llm.complete(build_rewrite_messages(history, query), self.max_tokens, 0.0)
         out = first_line(out).strip().strip('"«»“”').strip()
-        if not out or len(out) > 4 * max(len(query), 40):  # malformed -> fall back to the raw query
+        if not out or len(out) > 4 * max(len(query), 40):
             out = query
         self.cache.set(key, out)
         return out

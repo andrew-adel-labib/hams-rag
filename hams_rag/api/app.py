@@ -81,7 +81,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=503, detail="AI modes are disabled in this deployment profile")
         return rt()
 
-    # ------------------------------------------------------------------ search (all modes)
     @app.post("/v1/search")
     async def search(req: SearchRequest):
         if req.mode == "quick_search":
@@ -92,10 +91,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return StreamingResponse((_sse(ev) async for ev in r.smart.run(req.query, use_cache=not req.no_cache)),
                                          media_type="text/event-stream")
             return await r.smart.answer(req.query, use_cache=not req.no_cache)
-        try:  # interactive
+        try:
             if req.stream:
                 gen = r.interactive.run(req.query, req.session_id, use_cache=not req.no_cache)
-                first = await gen.__anext__()  # surfaces SessionNotFound before streaming starts
+                first = await gen.__anext__()
 
                 async def stream():
                     yield _sse(first)
@@ -130,7 +129,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                          for i in ids if i in chunks]
         return out
 
-    # ------------------------------------------------------------------ knowledge base
     @app.post("/v1/ingest", response_model=IngestReport)
     def ingest(files: Annotated[list[UploadFile], File()]):
         s = rt().settings
@@ -170,7 +168,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(status_code=404, detail="document not found")
         return {"deleted": doc_id}
 
-    # ------------------------------------------------------------------ ops
     @app.get("/health")
     async def health():
         r = rt()

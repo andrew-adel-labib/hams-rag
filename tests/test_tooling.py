@@ -30,15 +30,14 @@ PAYLOAD = {"answer": "Delivery inside Riyadh costs 150 SAR [1]. It takes 3 worki
 QUESTION, REFERENCE = "How much is delivery in Riyadh?", "Delivery inside Riyadh costs 150 SAR."
 
 
-# ------------------------------------------------------------------------------------ two-pass judge
 def test_two_pass_scores_equal_one_pass():
     judge = HeuristicJudge()
     one_pass = score_answer(judge, QUESTION, PAYLOAD, REFERENCE, True, "en")
     row = {"id": "q1", "mode": "smart_ai_search", "bucket": "en", "tags": [], "question": QUESTION,
            "answer": PAYLOAD["answer"], "reference": REFERENCE, "citations": PAYLOAD["citations"], "contexts": CTX,
            "s": score_answer(None, QUESTION, PAYLOAD, REFERENCE, True, "en")}
-    assert not any(k in row["s"] for k in JUDGE_KEYS)          # pass 1 has no judge metrics
-    row["s"].update(judge_outputs.judge_row(judge, row))        # pass 2
+    assert not any(k in row["s"] for k in JUDGE_KEYS)
+    row["s"].update(judge_outputs.judge_row(judge, row))
     assert row["s"] == one_pass
 
 
@@ -67,12 +66,10 @@ def test_judge_outputs_rewrites_reports(tmp_path):
     assert rep["smart_ai_search"]["overall"]["faithfulness"] == 1.0
     assert "hallucination_rate_answerable" in rep["smart_ai_search"]["overall"]
     assert (tmp_path / "judge_cache_base_heuristic.jsonl").exists()
-    # resume: a second run judges nothing new and gives the same report
     assert judge_outputs.process_profile("base", HeuristicJudge(), "heuristic:", tmp_path, Args())
     assert json.loads((tmp_path / "generation_base.json").read_text())["smart_ai_search"] == rep["smart_ai_search"]
 
 
-# --------------------------------------------------------------------------------------- task runner
 def test_every_task_has_help_and_listing_shows_groups(capsys):
     assert all(group and help_text for group, help_text, _ in tasks.TASKS.values())
     assert tasks.main([]) == 0
@@ -134,7 +131,7 @@ def test_every_task_dry_runs(task, tmp_path, monkeypatch):
         pytest.skip("inspects or edits files rather than launching commands")
     args = [task, "--dry-run", "--profile", "base", "--hf-user", "someone", "--sheets", "a.csv"]
     if task == "data":
-        args.append("--force")   # its guard refuses when data/ holds a teacher dataset (e.g. after pull-data)
+        args.append("--force")
     assert tasks.main(args) == 0
 
 
@@ -144,16 +141,15 @@ def test_every_task_dry_runs_natively(task):
         pytest.skip("inspects or edits files rather than launching commands")
     args = [task, "--dry-run", "--native", "--profile", "base", "--hf-user", "someone", "--sheets", "a.csv"]
     if task == "data":
-        args.append("--force")   # its guard refuses when data/ holds a teacher dataset (e.g. after pull-data)
+        args.append("--force")
     assert tasks.main(args) == 0
 
 
-# -------------------------------------------------------------------------------- native (no Docker)
 def test_native_env_uses_local_models_and_localhost():
     env = native_stack.native_env("finetuned")
     assert env["HAMS__EMBEDDER__BACKEND"] == env["HAMS__RERANKER__BACKEND"] == "local"
     assert env["HAMS__EMBEDDER__MODEL"].endswith("models/hams-bge-m3-ft/final")
-    assert not env["HAMS__EMBEDDER__MODEL"].startswith("/models/")          # container path mapped
+    assert not env["HAMS__EMBEDDER__MODEL"].startswith("/models/")
     assert env["HAMS__LLM__URL"] == "http://localhost:8001/v1" and env["HAMS__SESSIONS__BACKEND"] == "memory"
     assert native_stack.native_env("base")["HAMS__EMBEDDER__MODEL"] == "BAAI/bge-m3"
     assert "CUDA_VISIBLE_DEVICES" not in native_stack.native_env("mock")
@@ -185,14 +181,12 @@ def test_fp16_only_on_cuda_by_default():
     assert use_half("float16", "cpu") and not use_half("float32", "cuda:0")
 
 
-# ------------------------------------------------------------------------------- error-analysis guard
 def test_error_analysis_detects_hand_written_root_causes():
     generated = "\n".join(error_analysis.PLACEHOLDERS)
     assert not error_analysis.hand_edited(generated)
     assert error_analysis.hand_edited(generated.replace("_to fill after reading_", "reranker gate too strict"))
 
 
-# ------------------------------------------------------------------------------------ MIRACL download
 download_public = _load("download_public_data", "scripts/download_public_data.py")
 
 
@@ -231,12 +225,12 @@ def test_miracl_reads_raw_files_without_scripts(tmp_path):
 
     m = _fake_miracl(tmp_path)
     data = m.load("ar", {"train": None, "dev": None}, random.Random(0))
-    assert [r["query"] for r in data["train"]] == ["ما عاصمة مصر؟"]          # query without a positive dropped
+    assert [r["query"] for r in data["train"]] == ["ما عاصمة مصر؟"]
     row = data["train"][0]
     assert [p["docid"] for p in row["positive_passages"]] == ["10#0"]
-    assert [p["docid"] for p in row["negative_passages"]] == ["11#0"]      # judged non-relevant, not random
+    assert [p["docid"] for p in row["negative_passages"]] == ["11#0"]
     assert [p["docid"] for p in data["dev"][0]["positive_passages"]] == ["13#0"]
-    assert not any("miracl.py" in u for u in m.used)                     # the loading script is never read
+    assert not any("miracl.py" in u for u in m.used)
 
 
 def test_miracl_reports_missing_language(tmp_path):
@@ -246,7 +240,6 @@ def test_miracl_reports_missing_language(tmp_path):
         _fake_miracl(tmp_path).load("xx", {"train": None}, random.Random(0))
 
 
-# --------------------------------------------------------------------------- single-GPU training guard
 @pytest.mark.parametrize("before,after", [(None, "0"), ("0,1", "0"), ("1", "1"), ("", "")])
 def test_single_gpu_keeps_one_device(monkeypatch, before, after):
     import _bootstrap
@@ -269,10 +262,9 @@ def test_single_gpu_leaves_torchrun_alone(monkeypatch):
     assert __import__("os").environ["CUDA_VISIBLE_DEVICES"] == "0,1"
 
 
-# ------------------------------------------------------------------------------- mixed precision choice
-@pytest.mark.parametrize("capability,reported,expected", [((7, 5), True, "fp16"),    # T4: emulated BF16 only
-                                                          ((8, 9), True, "bf16"),    # L4
-                                                          ((7, 0), False, "fp16")])  # V100
+@pytest.mark.parametrize("capability,reported,expected", [((7, 5), True, "fp16"),
+                                                          ((8, 9), True, "bf16"),
+                                                          ((7, 0), False, "fp16")])
 def test_precision_uses_bf16_only_in_hardware(monkeypatch, capability, reported, expected):
     torch = pytest.importorskip("torch")
     from hams_rag.training import common
@@ -284,13 +276,11 @@ def test_precision_uses_bf16_only_in_hardware(monkeypatch, capability, reported,
     assert flags[expected] and not flags["bf16" if expected == "fp16" else "fp16"]
 
 
-# ------------------------------------------------------------------------------- T4 training presets
 def test_t4_presets_validate_within_the_run_and_push_into_existing_repos():
     from hams_rag.training.common import load_training_config
 
     emb = load_training_config(ROOT / "configs/training_config.yaml", "embedder", "t4")
     rer = load_training_config(ROOT / "configs/training_config.yaml", "reranker", "t4")
-    # a T4 embedder run is ~60 optimizer steps: validation/checkpoints must happen inside it
     assert emb["eval_steps"] <= 20 and emb["save_steps"] == emb["eval_steps"] and emb["save_only_model"]
     assert rer["eval_steps"] <= 100 and rer["save_only_model"]
     for script in ("train_embeddings.py", "train_reranker.py"):
@@ -313,7 +303,6 @@ def test_fp16_amp_preparation_leaves_no_bf16_and_fp32_trainables():
 
 
 def test_native_stack_has_no_prefix_caching_on_t4_by_default():
-    # vLLM's Triton prefix-prefill kernel does not compile on Turing (T4): first request -> HTTP 500
     assert native_stack.cache_flags() == ["--no-enable-prefix-caching"]
     assert native_stack.cache_flags(chunked_prefill=True) == ["--no-enable-prefix-caching", "--no-enable-chunked-prefill"]
 
@@ -327,7 +316,6 @@ def test_split_lora_strips_vllm_lora_options():
 def test_native_merge_mode_serves_merged_fp16_under_the_adapter_names():
     assert native_stack.LAYOUT["lora"] == "merge"
     base, ft = native_stack.serving_plan("base"), native_stack.serving_plan("finetuned")
-    # same FP16 generator before and after (the LoRA's training base), no AWQ, no runtime LoRA
     assert base["gen"]["model"] == "Qwen/Qwen3-4B" and base["gen"]["flags"] == [] and base["gen"]["adapter"] is None
     assert ft["gen"]["model"].replace("\\", "/").endswith("models/hams-qwen3-rag-lora/merged")
     assert ft["gen"]["served"] == "hams-rag" and ft["rewrite"]["served"] == "hams-rewriter"
@@ -353,7 +341,7 @@ def test_merge_lora_skips_when_up_to_date(tmp_path):
     out.mkdir()
     (out / "config.json").write_text("{}", encoding="utf-8")
     (out / "merge_info.json").write_text(json.dumps({"adapter_digest": merge_lora.adapter_digest(adapter)}), encoding="utf-8")
-    assert merge_lora.merge(adapter, out) == out            # no torch needed: nothing to do
+    assert merge_lora.merge(adapter, out) == out
     (adapter / "adapter_model.safetensors").write_bytes(b"w2")
     assert not merge_lora.is_current(out, merge_lora.adapter_digest(adapter))
 
@@ -362,26 +350,26 @@ def test_merge_lora_skips_when_up_to_date(tmp_path):
 def test_resume_skips_only_complete_stages(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(tasks, "RESULTS", tmp_path)
     (tmp_path / "retrieval_base.json").write_text("{}", encoding="utf-8")
-    (tmp_path / "generation_base.json").write_text("{}", encoding="utf-8")       # outputs jsonl missing
-    (tmp_path / "latency_base.json").write_text('{"quick_search@inprocess": {}}', encoding="utf-8")  # partial
+    (tmp_path / "generation_base.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "latency_base.json").write_text('{"quick_search@inprocess": {}}', encoding="utf-8")
     assert tasks.main(["bench-retrieval", "bench-generation", "bench-latency", "--profile", "base",
                        "--resume", "--dry-run"]) == 0
     out = capsys.readouterr().out
     assert "bench-retrieval: --resume" in out and "benchmark_retrieval.py" not in out
     assert "benchmark_generation.py" in out and "--corpus-sizes" in out
-    assert tasks.main(["bench-retrieval", "--profile", "base", "--dry-run"]) == 0     # no --resume: always runs
+    assert tasks.main(["bench-retrieval", "--profile", "base", "--dry-run"]) == 0
     assert "benchmark_retrieval.py" in capsys.readouterr().out
 
 
 def test_resume_redoes_http_latency_and_concurrency_measured_with_the_cache(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(tasks, "RESULTS", tmp_path)
     lat = {"corpus_scaling": {}, "quick_search@inprocess": {}, "quick_search@http": {},
-           "smart_ai_search@http": {}, "interactive@http": {"no_cache": True}}            # smart: old, cached run
+           "smart_ai_search@http": {}, "interactive@http": {"no_cache": True}}
     (tmp_path / "latency_base.json").write_text(json.dumps(lat), encoding="utf-8")
-    (tmp_path / "concurrency_base.json").write_text('{"levels": []}', encoding="utf-8")   # no "no_cache": old run
+    (tmp_path / "concurrency_base.json").write_text('{"levels": []}', encoding="utf-8")
     assert tasks.main(["bench-latency", "bench-concurrency", "--profile", "base", "--resume", "--dry-run"]) == 0
     out = capsys.readouterr().out
-    assert "--corpus-sizes" not in out                                   # in-process results are kept
+    assert "--corpus-sizes" not in out
     assert "--api http://localhost:8000 --modes smart_ai_search --out" in out
     assert "benchmark_concurrency.py" in out
     lat["smart_ai_search@http"] = {"no_cache": True}

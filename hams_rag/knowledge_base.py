@@ -47,7 +47,6 @@ class KnowledgeBase:
                                     settings.paths.index_dir, settings.ingestion.embed_batch_size)
             self.indexers.append(self.dense)
 
-    # ------------------------------------------------------------------ ingestion
     def ingest_file(self, path: Path, force: bool = False) -> IngestFileResult:
         path = Path(path)
         if path.suffix.lower() not in self.settings.ingestion.allowed_extensions:
@@ -61,14 +60,12 @@ class KnowledgeBase:
             chunks = chunk_document(doc, self.settings.chunking)
             if not chunks:
                 raise ValueError("document produced no chunks")
-            # Indexes first, store last: if indexing fails the hash is not recorded, so a
-            # retry re-ingests instead of skipping the file as "unchanged".
             for indexer in self.indexers:
                 indexer.replace_documents([doc.doc_id], chunks)
             self.store.upsert_document(doc.doc_id, doc.title, doc.source, doc.language, sha, chunks)
             status = "updated" if previous else "added"
             return IngestFileResult(path=str(path), doc_id=doc.doc_id, status=status, chunks=len(chunks))
-        except Exception as exc:  # one bad file must not abort a batch
+        except Exception as exc:
             log.exception("Failed to ingest %s", path)
             return IngestFileResult(path=str(path), status="failed", error=f"{type(exc).__name__}: {exc}")
 
@@ -92,7 +89,6 @@ class KnowledgeBase:
             indexer.delete_document(doc_id)
         return self.store.delete_document(doc_id)
 
-    # ------------------------------------------------------------------ maintenance
     def reset(self) -> None:
         self.store.clear()
         for indexer in self.indexers:

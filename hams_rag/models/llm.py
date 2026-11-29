@@ -65,7 +65,6 @@ class OpenAICompatLLM:
                 if data == "[DONE]":
                     break
                 delta = json.loads(data)["choices"][0].get("delta", {}).get("content") or ""
-                # Defensive: drop any <think> block if a template still emits one.
                 if "<think>" in delta:
                     in_think = True
                 if in_think:

@@ -1,6 +1,3 @@
-# CPU-only smoke profile: no GPU, no network. Deterministic stand-ins with the SAME
-# interfaces (hash embedder, lexical reranker, extractive LLM, heuristic rewriter,
-# embedded Qdrant, in-memory sessions). Used by tests, CI and laptops.
 embedder:
   backend: hash
   model: hash-256

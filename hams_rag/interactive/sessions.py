@@ -47,7 +47,7 @@ class InMemorySessionStore:
         if item is None or time.monotonic() > item[0]:
             self._data.pop(session_id, None)
             return None
-        return json.loads(json.dumps(item[1]))  # defensive copy
+        return json.loads(json.dumps(item[1]))
 
     async def save(self, session_id: str, data: dict) -> None:
         data["turns"] = data["turns"][-self.cfg.max_turns:]

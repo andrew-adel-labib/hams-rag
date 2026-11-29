@@ -26,7 +26,6 @@ Lang = Literal["ar", "en"]
 _AR_WORD = re.compile(r"[\u0621-\u064A\u0671-\u06D3\u06FA-\u06FC]+")
 _LAT_WORD = re.compile(r"[A-Za-z\u00C0-\u024F]+")
 
-# Patterns run on normalize_for_search() output (folded, lowercase).
 _REQ_EN = re.compile(
     r"(\b(answer|reply|respond|write|explain|translate)\b.{0,25}\bin english\b)"
     r"|(\bin english\s*[?.!]*$)"

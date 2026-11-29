@@ -50,7 +50,7 @@ def _explode(text: str, page: int | None, max_words: int) -> list[_Piece]:
         if buf and count + n > max_words:
             pieces.append(_Piece(" ".join(buf), page))
             buf, count = [], 0
-        if n > max_words:  # a single run-on "sentence" (tables, lists): hard wrap by words
+        if n > max_words:
             words = sent.split()
             for i in range(0, len(words), max_words):
                 pieces.append(_Piece(" ".join(words[i : i + max_words]), page))
@@ -81,14 +81,14 @@ def chunk_document(doc: ParsedDocument, cfg: ChunkingConfig) -> list[Chunk]:
     chunks: list[Chunk] = []
     headings: list[tuple[int, str]] = []
     buffer: list[_Piece] = []
-    carried = 0  # number of leading pieces in buffer that are overlap from previous chunk
+    carried = 0
 
     def section_path() -> str:
         return " > ".join(text for _, text in headings)
 
     def emit() -> None:
         nonlocal buffer, carried
-        if len(buffer) <= carried:  # only overlap, nothing new
+        if len(buffer) <= carried:
             buffer, carried = [], 0
             return
         text = "\n".join(p.text for p in buffer).strip()
@@ -111,7 +111,7 @@ def chunk_document(doc: ParsedDocument, cfg: ChunkingConfig) -> list[Chunk]:
 
     for block in doc.blocks:
         if block.heading_level:
-            emit()  # hard boundary
+            emit()
             headings = [(lvl, t) for lvl, t in headings if lvl < block.heading_level]
             headings.append((block.heading_level, block.text))
             continue

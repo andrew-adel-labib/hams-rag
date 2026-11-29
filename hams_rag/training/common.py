@@ -65,7 +65,7 @@ def precision_flags() -> dict:
         return {"bf16": False, "fp16": False}
     if native_bf16(torch):
         return {"bf16": True, "fp16": False}
-    return {"bf16": False, "fp16": True}  # T4 / V100 / P100
+    return {"bf16": False, "fp16": True}
 
 
 def native_bf16(torch) -> bool:

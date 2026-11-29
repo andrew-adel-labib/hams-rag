@@ -24,11 +24,7 @@ ROOT = Path(_bootstrap.ROOT)
 MODEL_REPOS = ("hams-bge-m3-ft", "hams-reranker-ft", "hams-qwen3-rag-lora", "hams-rewriter-lora")
 MODEL_IGNORE = ["last-checkpoint/*", "checkpoint-*/*", "training_logs/*"]
 DATASET_REPO = "hams-kb-rag"
-# benchmark outputs move between GPU sessions (e.g. Kaggle: base run, fine-tuned run, judge run) through
-# their own private dataset repo, so pull-data never mixes them into data/
 RESULTS_REPO = "hams-rag-results"
-# never uploaded: the serving index and user uploads are rebuilt locally. data/prep_index IS uploaded
-# (the training scripts mine negatives from it), so later sessions skip data preparation entirely.
 DATA_IGNORE = ["index/*", "uploads/*", "qdrant_native/*"]
 
 
@@ -53,7 +49,6 @@ def main() -> None:
         out = ROOT / "results" / "train_logs"
         out.mkdir(parents=True, exist_ok=True)
         for repo in MODEL_REPOS:
-            # training_info.json = the training script's report (config, hardware, minutes, eval curve, final eval)
             src = hf_hub_download(f"{args.hf_user}/{repo}", "training_info.json", token=token, revision=args.revision)
             shutil.copyfile(src, out / f"{repo}.json")
             print(f"{args.hf_user}/{repo}/training_info.json -> results/train_logs/{repo}.json")
@@ -61,7 +56,6 @@ def main() -> None:
         for repo in MODEL_REPOS:
             dest = ROOT / "models" / repo / "final"
             print(f"{args.hf_user}/{repo} -> {dest.relative_to(ROOT)}")
-            # the final model only: training checkpoints and logs on the Hub are several GB and not needed here
             snapshot_download(f"{args.hf_user}/{repo}", local_dir=dest, revision=args.revision, token=token,
                               ignore_patterns=MODEL_IGNORE)
     elif args.action == "pull-data":

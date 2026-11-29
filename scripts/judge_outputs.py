@@ -29,7 +29,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 import httpx
 
 from hams_rag.config import load_settings
@@ -49,7 +49,7 @@ def wait_for_judge(url: str, timeout_s: float) -> dict:
             if models:
                 return models[0]
             last = "server is up but lists no model"
-        except Exception as e:  # any failure means "not ready yet"
+        except Exception as e:
             last = f"{type(e).__name__}: {e}"
         if time.monotonic() > deadline:
             sys.exit(f"judge not reachable at {url} after {timeout_s:.0f}s ({last}).\n"
@@ -106,7 +106,7 @@ def process_profile(profile: str, judge, judge_label: str, res: Path, args) -> b
         return True
 
     for row in rows:
-        for k in JUDGE_KEYS:              # drop stale judge metrics from an earlier judge
+        for k in JUDGE_KEYS:
             row["s"].pop(k, None)
         row["s"].update(cache.get(row["id"], {}))
 
@@ -149,7 +149,7 @@ def main() -> None:
     if args.judge == "openai":
         info = wait_for_judge(args.judge_url, args.wait)
         model = args.judge_model or info["id"]
-        weights = info.get("root") or model          # vLLM reports the checkpoint it loaded in "root"
+        weights = info.get("root") or model
         label = f"openai:{weights}" if weights == model else f"openai:{model} ({weights})"
         print(f"judge ready: {label}")
     else:

@@ -22,10 +22,10 @@ def _ids(group: str) -> list[int]:
 
 @dataclass
 class ParsedAnswer:
-    text: str                      # answer with renumbered markers
-    used: list[int]                # original 1-based context ids, in new citation order
-    invalid: list[int]             # ids that did not exist in the context
-    sentence_cites: list[tuple[str, list[int]]]  # (sentence without markers, NEW ids)
+    text: str
+    used: list[int]
+    invalid: list[int]
+    sentence_cites: list[tuple[str, list[int]]]
 
 
 def parse_citations(answer: str, n_contexts: int) -> ParsedAnswer:
@@ -46,7 +46,6 @@ def parse_citations(answer: str, n_contexts: int) -> ParsedAnswer:
     text = CITE_RE.sub(renumber, answer)
     text = re.sub(r"\s+([.!?\u061F\u060C,])", r"\1", re.sub(r"[ \t]{2,}", " ", text)).strip()
     sentence_cites = []
-    # "...hours. [1]" -> "...hours [1]." so a trailing marker stays with its sentence
     attached = re.sub(r"([.!?\u061F])\s*((?:\[\d+\]\s*)+)", lambda m: " " + m.group(2).strip() + m.group(1) + " ", text)
     for sent in _SENT_RE.split(attached):
         ids = [int(x) for g in CITE_RE.findall(sent) for x in _ids(g)]

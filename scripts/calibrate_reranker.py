@@ -28,7 +28,7 @@ ROOT = Path(_bootstrap.ROOT)
 
 
 async def collect(rt, val, qa):
-    rt.settings.reranker.abstain_threshold = -1.0  # gate off while collecting
+    rt.settings.reranker.abstain_threshold = -1.0
     rt.settings.reranker.calib_a, rt.settings.reranker.calib_b = 1.0, 0.0
     logits, labels = [], []
     for e in val:
@@ -62,8 +62,6 @@ def main() -> None:
         raise SystemExit("no labelled candidates; build the index and data first")
     a, b = fit_platt(logits, labels)
     if not plausible_platt(a, b, logits):
-        # Never ship a calibration that turns every relevance into 0/1: it silently disables the reranker
-        # ordering and the abstention gate. Fall back to the raw sigmoid and say so.
         print(f"WARNING: implausible Platt fit a={a:.4g} b={b:.4g}; using the raw sigmoid (a=1, b=0)")
         a, b = 1.0, 0.0
     import numpy as np

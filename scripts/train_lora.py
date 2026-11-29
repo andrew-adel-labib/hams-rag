@@ -119,7 +119,7 @@ def main() -> None:
     trainer = SFTTrainer(**filter_kwargs(SFTTrainer, dict(
         model=model, args=sft_args, train_dataset=train_ds, eval_dataset=eval_ds, peft_config=peft_cfg,
         processing_class=tok), aliases={"processing_class": "tokenizer"}))
-    if precision_flags()["fp16"]:   # T4: FP32 master weights for the LoRA adapters, nothing left in BF16
+    if precision_flags()["fp16"]:
         log.info("fp16 AMP: %d tensors re-typed", prepare_for_fp16_amp(trainer.model))
     trainer.model.print_trainable_parameters()
     resume = None if args.no_resume else last_checkpoint(ROOT / cfg["output_dir"])
@@ -130,7 +130,6 @@ def main() -> None:
     trainer.model.save_pretrained(str(final_dir))
     tok.save_pretrained(str(final_dir))
 
-    # quick qualitative check on a few validation prompts
     trainer.model.eval()
     samples = []
     for r in eval_rows[:5]:

@@ -28,7 +28,6 @@ _LOCAL_LOCK = threading.Lock()
 def _client(cfg: VectorStoreConfig, local_path: Path) -> QdrantClient:
     if cfg.backend == "qdrant":
         return QdrantClient(url=cfg.url, timeout=30, prefer_grpc=False)
-    # Embedded mode allows one client per folder per process: share it.
     with _LOCAL_LOCK:
         key = str(local_path)
         if key not in _LOCAL_CLIENTS:
@@ -66,7 +65,6 @@ class DenseIndex:
         self._meta_path = meta_dir / f"dense_meta_{cfg.collection}.json"
         self._ensure_collection()
 
-    # ------------------------------------------------------------------ setup
     def _ensure_collection(self) -> None:
         if not self.client.collection_exists(self.collection):
             quant = None
@@ -79,7 +77,7 @@ class DenseIndex:
                 hnsw_config=models.HnswConfigDiff(m=self.cfg.hnsw_m, ef_construct=self.cfg.hnsw_ef_construct),
                 quantization_config=quant,
             )
-            if self.cfg.backend == "qdrant":  # payload indexes only exist on the server
+            if self.cfg.backend == "qdrant":
                 self.client.create_payload_index(self.collection, "doc_id", models.PayloadSchemaType.KEYWORD)
             self._write_meta()
         else:
@@ -100,7 +98,6 @@ class DenseIndex:
                 f"{self.embedder.model_id} (dim {self.embedder.dim}). Rebuild with scripts/build_index.py "
                 "or use another collection name.")
 
-    # ------------------------------------------------------------------ Indexer protocol
     def replace_documents(self, doc_ids: Iterable[str], chunks: Iterable[Chunk]) -> int:
         for doc_id in doc_ids:
             self.delete_document(doc_id)
@@ -125,13 +122,12 @@ class DenseIndex:
         self._meta_path.unlink(missing_ok=True)
         self._ensure_collection()
 
-    # ------------------------------------------------------------------ search
     def count(self) -> int:
         return self.client.count(self.collection, exact=True).count
 
     def search_vector(self, vector, top_k: int) -> list[DenseHit]:
         params = None
-        if self.cfg.backend == "qdrant":  # embedded mode is exact search; params do not apply
+        if self.cfg.backend == "qdrant":
             params = models.SearchParams(
                 hnsw_ef=self.cfg.hnsw_ef,
                 quantization=models.QuantizationSearchParams(rescore=True, oversampling=self.cfg.oversampling)

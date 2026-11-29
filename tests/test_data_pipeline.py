@@ -24,8 +24,8 @@ def test_prepare_data_template_mode(tmp_path):
         rows = [json.loads(l) for l in (out / f"{split}.jsonl").read_text(encoding="utf-8").splitlines()]
         assert rows
         for r in rows:
-            assert split_of[r["doc_id"]] == split                      # document-level split, no leakage
-            assert set(r["positive_chunk_ids"]) <= chunk_ids             # labels point at real chunks
+            assert split_of[r["doc_id"]] == split
+            assert set(r["positive_chunk_ids"]) <= chunk_ids
             assert not set(r["hard_negative_chunk_ids"]) & set(r["positive_chunk_ids"])
             buckets.add(r["bucket"])
     assert {"ar", "en", "mixed", "dialect", "xl_ar2en", "xl_en2ar"} <= buckets

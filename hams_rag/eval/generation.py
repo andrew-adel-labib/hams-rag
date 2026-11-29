@@ -19,7 +19,6 @@ from .judge import citation_scores, context_precision
 from .metrics import bootstrap_ci, mean
 from .text_metrics import corpus_bleu_chrf, rouge_l_f, sentence_chrf
 
-# Metrics that need a judge (LLM or heuristic). Everything else is deterministic.
 JUDGE_KEYS = ("faithfulness", "answer_relevance", "context_precision", "context_recall",
               "citation_recall", "citation_precision", "rewrite_equivalent")
 
@@ -82,7 +81,6 @@ def score_answer(judge, question: str, payload: dict, reference: str, answerable
     return s
 
 
-# ----------------------------------------------------------------------------------------- reports
 SUMMARY_KEYS = ["faithfulness", "answer_relevance", "context_precision", "context_recall", "citation_recall",
                 "citation_precision", "citation_validity", "number_accuracy", "rouge_l", "chrf_sent",
                 "language_correct", "untranslated"]

@@ -79,7 +79,7 @@ class SmartSearchService:
 
         base = {"mode": mode, "query": query, "language_detected": lang.primary,
                 "response_language": out_lang, "code_switched": lang.code_switched}
-        if include_contexts:  # evaluation only: what the LLM saw (or would have seen)
+        if include_contexts:
             base["contexts"] = [{"chunk_id": c.chunk.chunk_id, "text": c.context_text or c.chunk.text,
                                  "relevance": c.relevance} for c in (retrieval.selected or retrieval.candidates[:5])]
             base["retrieved_ids"] = [c.chunk.chunk_id for c in retrieval.candidates]
@@ -99,8 +99,6 @@ class SmartSearchService:
                     "text": c.context_text} for c in retrieval.selected]
             messages = build_answer_messages(query, ctx, out_lang, history)
 
-        # ---------------- generation (streamed). Hold back output while it could still be
-        # the NOT_FOUND sentinel, so the sentinel itself is never shown to the user.
         raw, buffered, flushed, degraded = "", "", False, False
         with timer.stage("generation_total"):
             try:
@@ -116,7 +114,7 @@ class SmartSearchService:
                         timer.mark("time_to_first_token")
                         flushed = True
                         yield {"event": "token", "data": buffered}
-            except Exception as exc:  # LLM down/timeout: degrade, never crash
+            except Exception as exc:
                 log.warning("LLM failure, degrading: %s", exc)
                 degraded = True
 
@@ -133,14 +131,13 @@ class SmartSearchService:
         payload["latency_ms"] = timer.finish()
         yield {"event": "final", "data": payload}
 
-    # ------------------------------------------------------------------ helpers
     def _finalize(self, base: dict, raw: str, retrieval: RetrievalResult, out_lang: str) -> dict:
         selected = retrieval.selected
         if raw.strip().startswith(NOT_FOUND_TOKEN):
             return {**base, "answer": NOT_FOUND_MESSAGES[out_lang], "not_found": True,
                     "not_found_reason": "model", "citations": [], "grounding": {}, "model": self._model_info()}
         parsed = parse_citations(raw.strip(), len(selected))
-        if not parsed.used:  # an uncited answer is treated as unsupported
+        if not parsed.used:
             return {**base, "answer": NOT_FOUND_MESSAGES[out_lang], "not_found": True,
                     "not_found_reason": "no_valid_citation", "raw_answer": raw.strip(), "citations": [],
                     "grounding": {"invalid_citations": parsed.invalid}, "model": self._model_info()}

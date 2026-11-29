@@ -14,7 +14,7 @@ import json
 import re
 from collections import defaultdict
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 
 from hams_rag.config import load_settings
 from hams_rag.generation.grounding import unsupported_numbers

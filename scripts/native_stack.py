@@ -41,12 +41,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RUN_DIR = ROOT / ".native"
 LOGS = RUN_DIR / "logs"
 STATE = RUN_DIR / "state.json"
-QDRANT_VERSION = "v1.19.0"          # same as the docker-compose image tag; qdrant-client 1.20 allows +-1 minor
+QDRANT_VERSION = "v1.19.0"
 QDRANT_DIR = Path(os.environ.get("HAMS_QDRANT_DIR", Path.home() / ".cache" / "hams-rag" / f"qdrant-{QDRANT_VERSION}"))
 QDRANT_URL = (f"https://github.com/qdrant/qdrant/releases/download/{QDRANT_VERSION}/"
               "qdrant-x86_64-unknown-linux-musl.tar.gz")
 VLLM_ENV = Path(os.environ.get("HAMS_VLLM_ENV", "/tmp/vllm-env"))
-VLLM_PINS = ["vllm==0.9.2", "transformers==4.53.2"]   # transformers 5.x breaks vLLM 0.9.2 at import
+VLLM_PINS = ["vllm==0.9.2", "transformers==4.53.2"]
 JUDGE_MODEL = os.environ.get("HAMS_NATIVE_JUDGE_MODEL", "stelterlab/Mistral-Small-24B-Instruct-2501-AWQ")
 
 
@@ -54,30 +54,22 @@ def _f(name: str, default: str) -> str:
     return os.environ.get(name, default)
 
 
-# 2x T4 (16 GB each, Turing: no BF16, no Marlin kernels). Every value can be overridden by env var.
 LAYOUT = {
     "dtype": _f("HAMS_NATIVE_DTYPE", "half"),
-    "awq_kernel": _f("HAMS_NATIVE_AWQ", "awq"),          # awq_marlin needs Ampere+; plain AWQ runs on T4
+    "awq_kernel": _f("HAMS_NATIVE_AWQ", "awq"),
     "gen_gpu": _f("HAMS_NATIVE_GEN_GPU", "0"),
     "rew_gpu": _f("HAMS_NATIVE_REWRITE_GPU", "1"),
-    "app_gpu": _f("HAMS_NATIVE_APP_GPU", "1"),          # API + in-process embedder/reranker + benchmarks
+    "app_gpu": _f("HAMS_NATIVE_APP_GPU", "1"),
     "gen_util": _f("HAMS_NATIVE_GEN_UTIL", "0.85"),
     "rew_util": _f("HAMS_NATIVE_REWRITE_UTIL", "0.40"),
     "judge_gpus": _f("HAMS_NATIVE_JUDGE_GPUS", "0,1"),
     "judge_util": _f("HAMS_NATIVE_JUDGE_UTIL", "0.90"),
     "judge_len": _f("HAMS_NATIVE_JUDGE_MAX_LEN", "8192"),
     "judge_seqs": _f("HAMS_NATIVE_JUDGE_MAX_SEQS", "16"),
-    "v1": _f("VLLM_USE_V1", "0"),                        # vLLM V1 engine needs compute capability >= 8.0
-    # Prefix caching and chunked prefill route prompts through vLLM's Triton prefix-prefill kernel, which fails
-    # to compile on Turing (T4: "PassManager::run failed" on the first request). Off by default here; the L4
-    # (Docker) keeps both. Set HAMS_NATIVE_PREFIX_CACHE=1 on Ampere+ GPUs.
+    "v1": _f("VLLM_USE_V1", "0"),
     "prefix_cache": _f("HAMS_NATIVE_PREFIX_CACHE", "0") == "1",
-    # vLLM's runtime-LoRA (punica) Triton kernels do not compile on Turing either, so by default each adapter is
-    # merged into its FP16 training base (scripts/merge_lora.py) and served under the adapter's name. The base
-    # profile then serves the same FP16 generator (no AWQ), so before/after differ only in the fine-tuning.
-    # HAMS_NATIVE_LORA=runtime keeps the Docker behaviour (AWQ base + --enable-lora) on Ampere+ GPUs.
     "lora": _f("HAMS_NATIVE_LORA", "merge"),
-    "gen_base": _f("HAMS_NATIVE_GEN_BASE", "Qwen/Qwen3-4B"),   # the generator LoRA's training base
+    "gen_base": _f("HAMS_NATIVE_GEN_BASE", "Qwen/Qwen3-4B"),
 }
 PORTS = {"qdrant": 6333, "gen": 8001, "rewrite": 8002, "api": 8000, "judge": 8003}
 HEALTH = {"qdrant": "/readyz", "gen": "/health", "rewrite": "/health", "api": "/health", "judge": "/health"}
@@ -87,7 +79,6 @@ class StackError(RuntimeError):
     pass
 
 
-# ------------------------------------------------------------------------------------------ helpers
 def log(msg: str) -> None:
     print(f"[native] {msg}", flush=True)
 
@@ -160,7 +151,7 @@ def native_env(profile: str) -> dict[str, str]:
            "HAMS__VECTOR_STORE__BACKEND": "qdrant",
            "HAMS__VECTOR_STORE__URL": f"http://localhost:{PORTS['qdrant']}",
            "HAMS__SESSIONS__BACKEND": "memory"}
-    if profile == "mock":                       # CPU rehearsal: stand-in models, real Qdrant server
+    if profile == "mock":
         return env
     cfg = read_env_file(profile)
     env.update({"CUDA_VISIBLE_DEVICES": LAYOUT["app_gpu"],
@@ -171,7 +162,7 @@ def native_env(profile: str) -> dict[str, str]:
         env["HAMS__EMBEDDER__MODEL"] = cfg["EMBED_MODEL"]
     if cfg.get("RERANK_MODEL"):
         env["HAMS__RERANKER__MODEL"] = cfg["RERANK_MODEL"]
-    plan = serving_plan(profile)                 # merge mode: the API asks for the names vLLM actually serves
+    plan = serving_plan(profile)
     if plan["gen"]["served"]:
         env["HAMS__LLM__MODEL"] = plan["gen"]["served"]
     if plan["rewrite"]["served"]:
@@ -280,7 +271,6 @@ def vllm_env(gpus: str) -> dict[str, str]:
 def cache_flags(chunked_prefill: bool = False) -> list[str]:
     """Prefix caching (+ chunked prefill for the generator) only where the GPU supports them (see LAYOUT)."""
     if not LAYOUT["prefix_cache"]:
-        # Explicitly off, so no vLLM default (e.g. chunked prefill for >32K contexts) can turn them back on.
         return ["--no-enable-prefix-caching", *(["--no-enable-chunked-prefill"] if chunked_prefill else [])]
     return ["--enable-prefix-caching", *(["--enable-chunked-prefill"] if chunked_prefill else [])]
 
@@ -289,7 +279,6 @@ def quant_flags(flags: str) -> list[str]:
     return shlex.split(flags.replace("awq_marlin", LAYOUT["awq_kernel"]))
 
 
-# ---------------------------------------------------------------------------------------- commands
 def cmd_setup(args) -> None:
     """vLLM in its own Python 3.12 environment (never touches the notebook's torch) + the Qdrant binary.
 
@@ -389,7 +378,7 @@ def cmd_down(_args) -> None:
 
 
 def cmd_judge_up(_args) -> None:
-    for name in ("api", "rewrite", "gen"):          # the judge needs both GPUs
+    for name in ("api", "rewrite", "gen"):
         stop(name)
     tp = str(len(LAYOUT["judge_gpus"].split(",")))
     cmd = [vllm_bin(), "serve", JUDGE_MODEL, "--served-model-name", "hams-judge", "--host", "127.0.0.1",

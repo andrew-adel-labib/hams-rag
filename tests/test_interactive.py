@@ -5,12 +5,12 @@ from hams_rag.interactive.service import SessionNotFound
 
 
 @pytest.mark.parametrize("query,turn,expected", [
-    ("كم مدة الضمان على غرف النوم؟", 1, False),            # first turn never rewritten
-    ("وكم رسوم التركيب؟", 2, True),                           # Arabic ellipsis marker
-    ("And is installation free for basic pieces?", 3, True),  # English "and"
+    ("كم مدة الضمان على غرف النوم؟", 1, False),
+    ("وكم رسوم التركيب؟", 2, True),
+    ("And is installation free for basic pieces?", 3, True),
     ("What about it?", 2, True),
-    ("ما هي سياسة الاسترجاع للطلبات المتأخرة؟", 2, False),    # standalone
-    ("كم سعرها؟", 2, True),                                   # pronoun suffix, short
+    ("ما هي سياسة الاسترجاع للطلبات المتأخرة؟", 2, False),
+    ("كم سعرها؟", 2, True),
 ])
 def test_rewrite_gate(query, turn, expected):
     assert needs_rewrite(query, turn) is expected
@@ -20,7 +20,7 @@ def test_heuristic_rewriter_carries_topic_within_script(run):
     out = run(HeuristicRewriter().rewrite([("كم مدة الضمان على غرف النوم؟", "")], "وكم رسوم التركيب؟", None))
     assert "غرف" in out and "النوم" in out
     en = run(HeuristicRewriter().rewrite([("كم مدة الضمان على غرف النوم؟", "")], "And the fee?", None))
-    assert "غرف" not in en  # no Arabic carried into an English query
+    assert "غرف" not in en
 
 
 def test_multi_turn_with_language_switch(runtime, run):

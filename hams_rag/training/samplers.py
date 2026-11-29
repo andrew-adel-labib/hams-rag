@@ -34,7 +34,6 @@ def conflict_free_batches(keys: list[Iterable[str]], batch_size: int, seed: int 
         for b in full:
             batches.append(b[0])
             open_batches.remove(b)
-        # bound the number of partially-filled batches (memory and shuffling quality)
         if len(open_batches) > 64:
             members, _ = open_batches.pop(0)
             batches.append(members)
@@ -62,5 +61,5 @@ try:
         def __len__(self) -> int:
             n = len(self.keys) // self.batch_size
             return n if self.drop_last else n + (1 if len(self.keys) % self.batch_size else 0)
-except ImportError:  # CPU-only environments without torch
-    FactAwareBatchSampler = None  # type: ignore
+except ImportError:
+    FactAwareBatchSampler = None

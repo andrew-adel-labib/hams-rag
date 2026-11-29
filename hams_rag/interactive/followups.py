@@ -21,7 +21,7 @@ def suggest_followups(store: ChunkStore, cited_chunk_ids: list[str], language: s
                       asked: list[str], k: int = 3) -> list[str]:
     pool_ids = list(dict.fromkeys(cited_chunk_ids + [n for c in cited_chunk_ids for n in store.neighbours(c)]))
     candidates = [q for _, q in store.questions_for(pool_ids, language)]
-    if not candidates:  # fallback: neighbouring section headings
+    if not candidates:
         for cid, chunk in store.get_chunks(pool_ids).items():
             section = (chunk.section or "").split(" > ")[-1]
             if section and cid not in cited_chunk_ids:

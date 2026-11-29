@@ -29,7 +29,7 @@ def test_quick_and_health(mock_settings):
         r = c.post("/v1/search", json={"mode": "quick_search", "query": "ضمان غرف النوم", "top_k": 3})
         assert r.status_code == 200 and "X-Process-Time-Ms" in r.headers and "X-Request-Id" in r.headers
         assert r.json()["results"][0]["doc_id"] == "warranty_ar"
-        assert "غرف" in r.text  # Arabic not \\u-escaped
+        assert "غرف" in r.text
 
 
 def test_smart_json_and_sse(mock_settings):
@@ -68,7 +68,7 @@ def test_ingest_delete_and_debug(mock_settings, tmp_path):
         assert up["files"][0]["status"] == "added"
         assert c.post("/v1/search", json={"query": "loyalty points"}).json()["results"][0]["doc_id"] == "loyalty_en"
         dbg = c.get("/v1/debug/retrieval", params={"query": "loyalty points"}).json()
-        assert dbg["dense"][0]["chunk_id"].startswith("loyalty_en")  # new doc is in the vector index too
+        assert dbg["dense"][0]["chunk_id"].startswith("loyalty_en")
         bad = c.post("/v1/ingest", files=[("files", ("x.exe", b"MZ", "application/octet-stream"))]).json()
         assert bad["files"][0]["status"] == "skipped"
         assert c.delete("/v1/documents/loyalty_en").status_code == 200
@@ -81,7 +81,6 @@ def test_quick_only_deployment(settings, kb):
 
 
 def test_no_cache_bypasses_the_answer_cache(mock_settings):
-    # Benchmarks send no_cache so repeated test queries measure retrieval + generation, not cache hits
     mock_settings.cache.enabled = True
     q = {"mode": "smart_ai_search", "query": "What is the SLA for premium support tickets?"}
     with _client(mock_settings) as c:

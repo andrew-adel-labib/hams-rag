@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
 for _stream in (sys.stdin, sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):  # replaced or detached streams (pytest capture, notebooks)
+    except (AttributeError, ValueError):
         pass
 
 

@@ -36,11 +36,9 @@ ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 PROFILES = ("base", "finetuned", "mock")
 HUB_REPOS = ("hams-bge-m3-ft", "hams-reranker-ft", "hams-qwen3-rag-lora", "hams-rewriter-lora")
-# results/ files written by hand (or slow to recreate) that `clean` never deletes
 PROTECTED_RESULTS = {".gitkeep", "optimization_log.md", "error_analysis.md", "human_eval.json"}
 PROTECTED_RESULT_DIRS = {"train_logs"}
 COMPOSE_PROFILES = ("cpu", "full", "judge")
-# tasks whose behaviour depends on --profile (the banner shows it only for these)
 PROFILE_TASKS = {"serve", "index", "calibrate", "prepare", "bench", "bench-retrieval", "bench-generation",
                  "bench-latency", "bench-concurrency", "evaluate", "restart-api"}
 
@@ -49,7 +47,6 @@ class TaskError(RuntimeError):
     pass
 
 
-# ---------------------------------------------------------------------------------------- helpers
 def _quote(cmd: list[str]) -> str:
     return subprocess.list2cmdline(cmd) if os.name == "nt" else shlex.join(cmd)
 
@@ -79,7 +76,6 @@ class Runner:
         self.o = opts
         self._native_env: dict[str, str] | None = None
 
-    # -- process execution ---------------------------------------------------------------------
     def run(self, cmd: list[str], env: dict[str, str] | None = None, check: bool = True) -> int:
         shown = " ".join(f"{k}={v}" for k, v in (env or {}).items())
         print(f"\n  > {(shown + ' ') if shown else ''}{_quote(cmd)}", flush=True)
@@ -96,7 +92,7 @@ class Runner:
         return code
 
     def py(self, *args: str, env: dict[str, str] | None = None, check: bool = True) -> int:
-        if self.o.native:   # native stack: localhost URLs, in-process FP16 models on the app GPU
+        if self.o.native:
             env = {**self.native_env(), **(env or {})}
         return self.run([*_python(), *args], env=env, check=check)
 
@@ -117,7 +113,6 @@ class Runner:
             cmd += ["--env-file", env_file]
         return self.run([*cmd, *args], env=env)
 
-    # -- options ----------------------------------------------------------------------------------
     @property
     def profile(self) -> str:
         return self.o.profile
@@ -133,7 +128,6 @@ class Runner:
             raise TaskError("Hugging Face user name missing: add --hf-user YOUR_NAME (or set HF_USER)")
         return user
 
-    # -- HTTP ---------------------------------------------------------------------------------------
     @staticmethod
     def healthy(url: str, timeout: float = 3) -> bool:
         try:
@@ -164,7 +158,6 @@ def task(group: str, help_text: str):
     return deco
 
 
-# ============================================================================================ setup
 @task("Setup", "check tools, GPU, ports, tokens and data on this machine")
 def doctor(r: Runner) -> None:
     fails = 0
@@ -290,7 +283,6 @@ def set_hf_user(r: Runner) -> None:
                 p.write_text(text.replace("<hf-user>", user), encoding="utf-8")
 
 
-# ========================================================================================== quality
 @task("Quality", "unit tests (CPU, no network)")
 def test(r: Runner) -> None:
     r.py("-m", "pytest", "-q")
@@ -307,7 +299,6 @@ def check(r: Runner) -> None:
     test(r)
 
 
-# ============================================================================================= data
 def _dataset_mode() -> str | None:
     mf = ROOT / "data" / "splits" / "manifest.json"
     return json.loads(mf.read_text(encoding="utf-8")).get("llm") if mf.exists() else None
@@ -352,7 +343,6 @@ def push_data(r: Runner) -> None:
     r.py("scripts/hub.py", "push-data", "--hf-user", r.hf_user())
 
 
-# ========================================================================================= training
 @task("Training", "fine-tune BGE-M3 (--preset l4|t4|smoke)")
 def train_embedder(r: Runner) -> None:
     r.py("scripts/train_embeddings.py", "--preset", r.o.preset, "--push", "--eval-base")
@@ -396,7 +386,6 @@ def merge_lora(r: Runner) -> None:
         r.py("scripts/merge_lora.py", "--adapter", f"models/{name}/final", "--out", f"models/{name}/merged")
 
 
-# ========================================================================================== serving
 def _up(r: Runner, env_file: str | None, profile: str, env: dict[str, str] | None = None) -> None:
     r.compose("--profile", profile, "up", "-d", "--build", "--wait", "--wait-timeout", str(r.o.timeout),
               env_file=env_file, env=env)
@@ -489,7 +478,6 @@ def demo_cpu(r: Runner) -> None:
     r.py("demo/app.py", env={"HAMS_PROFILE": "mock"})
 
 
-# ======================================================================================= benchmarks
 def _json(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -544,7 +532,6 @@ def bench_latency(r: Runner) -> None:
             print("  note: data/public missing (uv run tasks.py public); corpus scaling uses synthetic distractors")
         r.py("scripts/benchmark_latency.py", "--profile", r.profile, "--modes", *all_modes, *extra, "--out", out,
              env={"HAMS_PROFILE": r.profile})
-    # HTTP results count only if measured without the answer/rewrite caches (Quick Search has no cache)
     http = [m for m in all_modes
             if not (f"{m}@http" in done and (m == "quick_search" or done[f"{m}@http"].get("no_cache")))]
     if not http:
@@ -639,7 +626,6 @@ def report(r: Runner) -> None:
     r.py("scripts/compare_before_after.py", "--before", "base", "--after", "finetuned")
 
 
-# ============================================================================================ local
 @task("Local", "CPU end-to-end check of every stage with deterministic stand-in models (minutes)")
 def smoke(r: Runner) -> None:
     mock = {"HAMS_PROFILE": "mock"}
@@ -676,7 +662,6 @@ def clean(r: Runner) -> None:
     print(f"  kept: results/{{{', '.join(sorted(PROTECTED_RESULTS | PROTECTED_RESULT_DIRS))}}}")
 
 
-# ============================================================================================== cli
 def _listing() -> str:
     groups: dict[str, list[str]] = {}
     for name, (group, help_text, _) in TASKS.items():

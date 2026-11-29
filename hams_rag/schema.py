@@ -9,14 +9,13 @@ from pydantic import BaseModel, Field
 Mode = Literal["quick_search", "smart_ai_search", "interactive"]
 
 
-# --------------------------------------------------------------------------- domain
 @dataclass
 class Block:
     """A structural unit extracted from a source file (heading or paragraph)."""
 
     text: str
     page: int | None = None
-    heading_level: int = 0  # 0 = body text, 1..6 = heading
+    heading_level: int = 0
 
 
 @dataclass
@@ -47,15 +46,12 @@ class Chunk:
         return f"{header}\n{self.text}" if header else self.text
 
 
-# --------------------------------------------------------------------------- API
 class SearchRequest(BaseModel):
     mode: Mode = "quick_search"
     query: str = Field(..., min_length=1, max_length=4000)
     top_k: int | None = Field(default=None, ge=1, le=100)
     session_id: str | None = None
     stream: bool = False
-    # Skip the answer and query-rewrite caches for this request. The deployment keeps its caches; benchmarks set
-    # this so that latency and throughput measure retrieval + generation, not cache hits on repeated test queries.
     no_cache: bool = False
 
 

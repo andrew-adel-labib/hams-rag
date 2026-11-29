@@ -44,7 +44,6 @@ log = logging.getLogger("train_embeddings")
 ROOT = Path(_bootstrap.ROOT)
 
 
-# ---------------------------------------------------------------------------- data
 def load_corpus(store_path: Path) -> dict[str, str]:
     store = ChunkStore(store_path)
     return {c.chunk_id: normalize_for_dense(c.embedding_text()) for c in store.iter_chunks()}
@@ -93,7 +92,7 @@ def build_rows(examples, corpus, mined, n_neg, rng):
                   + e.get("bm25_negative_chunk_ids", [])):
             if c in corpus and c not in unsafe and c not in negs:
                 negs.append(c)
-        while len(negs) < n_neg:  # pad with random chunks (rare: tiny corpora)
+        while len(negs) < n_neg:
             c = rng.choice(all_ids)
             if c not in unsafe and c not in negs:
                 negs.append(c)
@@ -119,7 +118,6 @@ def load_public(paths, caps) -> dict[str, list[dict]]:
     return out
 
 
-# ---------------------------------------------------------------------------- evaluation
 def build_ir_evaluators(examples, corpus, prefix: str, truncate_dim=None):
     from sentence_transformers.evaluation import InformationRetrievalEvaluator
 
@@ -162,7 +160,6 @@ def make_macro_evaluator(evaluators: dict):
     return MacroIREvaluator()
 
 
-# ---------------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/training_config.yaml")
@@ -220,7 +217,6 @@ def main() -> None:
     train_ds = datasets["kb"] if len(datasets) == 1 else DatasetDict(datasets)
     log.info("training rows: %s", {k: len(v) for k, v in datasets.items()})
 
-    # ------------------------------------------------------------------ model surgery
     if cfg.get("freeze_word_embeddings"):
         model[0].auto_model.embeddings.word_embeddings.weight.requires_grad_(False)
     if cfg.get("method") == "lora":
@@ -233,7 +229,6 @@ def main() -> None:
     total = sum(p.numel() for p in model.parameters())
     log.info("trainable parameters: %.1fM / %.1fM", trainable / 1e6, total / 1e6)
 
-    # ------------------------------------------------------------------ loss
     if cfg["loss"] == "cached_mnrl":
         base_loss = st_losses.CachedMultipleNegativesRankingLoss(model, scale=cfg["scale"],
                                                                  mini_batch_size=cfg["mini_batch_size"])
@@ -248,7 +243,6 @@ def main() -> None:
     evaluator = make_macro_evaluator(build_ir_evaluators(val, corpus, "val"))
     log.info("base model validation: %s", {k: round(v, 4) for k, v in evaluator(model).items() if "ndcg" in k})
 
-    # ------------------------------------------------------------------ trainer
     cached = cfg["loss"] in ("cached_mnrl", "gist")
     hub_id = f"{cfg['hf_namespace']}/{cfg['hub_model_id']}" if cfg.get("hf_namespace") else cfg["hub_model_id"]
     targs = dict(
@@ -256,7 +250,7 @@ def main() -> None:
         per_device_train_batch_size=cfg["batch_size"], per_device_eval_batch_size=64,
         learning_rate=cfg["learning_rate"], warmup_ratio=cfg["warmup_ratio"], weight_decay=cfg["weight_decay"],
         lr_scheduler_type=cfg["lr_scheduler"], **precision_flags(),
-        gradient_checkpointing=bool(cfg.get("gradient_checkpointing")) and not cached,  # GradCache already saves memory
+        gradient_checkpointing=bool(cfg.get("gradient_checkpointing")) and not cached,
         eval_strategy="steps", eval_steps=cfg["eval_steps"], save_strategy="steps", save_steps=cfg["save_steps"],
         save_total_limit=cfg["save_total_limit"], load_best_model_at_end=True,
         save_only_model=bool(cfg.get("save_only_model")),
@@ -289,7 +283,6 @@ def main() -> None:
     final_dir = ROOT / cfg["output_dir"] / "final"
     model.save_pretrained(str(final_dir))
 
-    # ------------------------------------------------------------------ test evaluation per dim
     report = {"config": cfg, "hardware": gpu_summary(), "train_minutes": round(train_minutes, 1),
               "trainable_params_m": round(trainable / 1e6, 1), "rows": {k: len(v) for k, v in datasets.items()},
               "test": {}}
@@ -307,7 +300,6 @@ def main() -> None:
     (final_dir / "training_info.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     log.info("test macro nDCG@10 per dim: %s", {d: r.get("macro_ndcg@10") for d, r in report["test"].items()})
     if args.push:
-        # the Trainer already created the repo (push_to_hub=True): upload into it
         model.push_to_hub(hub_id, **filter_kwargs(model.push_to_hub, {"private": True, "exist_ok": True,
                                                                        "commit_message": "final fine-tuned model"}))
         mark_final_on_hub(hub_id, final_dir / "training_info.json")

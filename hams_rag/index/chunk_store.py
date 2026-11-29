@@ -68,7 +68,6 @@ class ChunkStore:
                 self._conn.rollback()
                 raise
 
-    # ------------------------------------------------------------------ versioning
     def _bump(self, conn) -> None:
         conn.execute("UPDATE meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key='kb_version'")
 
@@ -76,7 +75,6 @@ class ChunkStore:
         with self._lock:
             return self._conn.execute("SELECT value FROM meta WHERE key='kb_version'").fetchone()[0]
 
-    # ------------------------------------------------------------------ follow-up questions
     def add_questions(self, rows: Iterable[tuple[str, str, str]]) -> None:
         """rows: (chunk_id, language, question)."""
         with self._tx() as conn:
@@ -102,7 +100,6 @@ class ChunkStore:
                 (row[0], row[1] - radius, row[1] + radius, chunk_id)).fetchall()
         return [r[0] for r in rows]
 
-    # ------------------------------------------------------------------ writes
     def upsert_document(
         self, doc_id: str, title: str, source: str, language: str, sha256: str, chunks: list[Chunk]
     ) -> None:
@@ -136,7 +133,6 @@ class ChunkStore:
             conn.execute("DELETE FROM chunk_questions")
             self._bump(conn)
 
-    # ------------------------------------------------------------------ reads
     def document_sha(self, doc_id: str) -> str | None:
         with self._lock:
             row = self._conn.execute(

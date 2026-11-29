@@ -5,13 +5,13 @@ CASES = [
     ("What is the SLA for premium support tickets?", "sla_support_en#2"),
     ("أبغى أعرف الـ pricing حق الباقة المؤسسية", "pricing_plans_mixed#1"),
     ("كم مدة الضمان على غرف النوم؟", "warranty_ar#0"),
-    ("مَا هِيَ مُدَّةُ الإسْتِرْجَاعِ", "policy_returns_ar#1"),          # diacritics + hamza variant
-    ("HMS-MT-500 warranty", "warranty_ar#2"),                         # product code, cross-script
-    ("hmsmt500", "warranty_ar#2"),                                    # joined code form
-    ("Enterprise plan 4500", "pricing_plans_mixed#1"),                # Western digits vs ٤٬٥٠٠
-    ("Is delivery free in Jeddah for 1500 SAR orders?", "delivery_en#1"),  # confuser: Riyadh
-    ("Standard tier first response time", "sla_support_en#1"),        # confuser: Premium
-    ("Tabby instalments payment methods", "faq_general_en#0"),        # HTML source
+    ("مَا هِيَ مُدَّةُ الإسْتِرْجَاعِ", "policy_returns_ar#1"),
+    ("HMS-MT-500 warranty", "warranty_ar#2"),
+    ("hmsmt500", "warranty_ar#2"),
+    ("Enterprise plan 4500", "pricing_plans_mixed#1"),
+    ("Is delivery free in Jeddah for 1500 SAR orders?", "delivery_en#1"),
+    ("Standard tier first response time", "sla_support_en#1"),
+    ("Tabby instalments payment methods", "faq_general_en#0"),
 ]
 
 

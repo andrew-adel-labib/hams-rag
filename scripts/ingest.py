@@ -22,7 +22,7 @@ import logging
 import sys
 from pathlib import Path
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 
 from hams_rag.config import load_settings
 from hams_rag.knowledge_base import KnowledgeBase
@@ -54,7 +54,7 @@ def run_api(args) -> int:
             ok &= r.is_success
             print(json.dumps({"deleted": doc_id, "found": r.is_success}, ensure_ascii=False))
         files = collect(args.path)
-        for i in range(0, len(files), 16):            # batches keep each request small
+        for i in range(0, len(files), 16):
             batch = files[i:i + 16]
             handles = [open(f, "rb") for f in batch]
             try:

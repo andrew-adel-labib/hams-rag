@@ -74,10 +74,10 @@ async def generator_examples(rt, examples, facts, rng, teacher=None):
             if not any(c.chunk.chunk_id in e["positive_chunk_ids"] for c in ctx):
                 gold = next((c for c in pool if c.chunk.chunk_id in e["positive_chunk_ids"]), None)
                 if gold is None:
-                    continue  # gold not even in the candidate pool: skip rather than fabricate
+                    continue
                 ctx = ctx[: k - 1] + [gold]
             if rng.random() < 0.5:
-                rng.shuffle(ctx)  # avoid learning "the answer is always source [1]"
+                rng.shuffle(ctx)
             if r > 0.95:
                 case = "language_request"
                 lang = "ar" if lang == "en" else "en"

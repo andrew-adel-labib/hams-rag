@@ -81,8 +81,8 @@ class Candidate:
 @dataclass
 class RetrievalResult:
     query: str
-    candidates: list[Candidate] = field(default_factory=list)  # reranked, before the gate
-    selected: list[Candidate] = field(default_factory=list)    # what goes to the LLM
+    candidates: list[Candidate] = field(default_factory=list)
+    selected: list[Candidate] = field(default_factory=list)
     abstain: bool = False
     top_relevance: float = 0.0
 
@@ -95,7 +95,6 @@ class HybridRetriever:
         self.cfg = settings.retrieval
         self._qvec_cache = TTLCache(max_items=4096, ttl_s=3600)
 
-    # ------------------------------------------------------------------ legs
     def _bm25(self, query: str, k: int) -> list[str]:
         qs = self.settings.quick_search
         return [h.chunk_id for h in self.keyword.search(query_terms(query), k, qs.boosts, qs.phrase_slop)]
@@ -110,7 +109,6 @@ class HybridRetriever:
             self._qvec_cache.set(key, vec)
         return [h.chunk_id for h in self.dense.search_vector(vec, k)]
 
-    # ------------------------------------------------------------------ main entry
     async def retrieve(self, query: str, timer: StageTimer | None = None, *, rerank: bool = True,
                        bm25_k: int | None = None, dense_k: int | None = None,
                        rerank_k: int | None = None, final_k: int | None = None) -> RetrievalResult:
@@ -167,7 +165,6 @@ class HybridRetriever:
             used += t
         return out
 
-    # ------------------------------------------------------------------ evaluation helper
     async def rank(self, query: str, mode: RankMode, k: int = 20) -> list[str]:
         if mode == "bm25":
             return await asyncio.to_thread(self._bm25, query, k)

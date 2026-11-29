@@ -61,7 +61,6 @@ class KeywordIndex:
         self.index = tantivy.Index(self.schema, path=str(self.path), reuse=True)
         self.index.reload()
 
-    # ------------------------------------------------------------------ writes
     @staticmethod
     def _to_document(chunk: Chunk) -> tantivy.Document:
         body = analyze(chunk.text)
@@ -103,7 +102,6 @@ class KeywordIndex:
             shutil.rmtree(self.path, ignore_errors=True)
             self._open()
 
-    # ------------------------------------------------------------------ reads
     def num_docs(self) -> int:
         return self.index.searcher().num_docs
 
@@ -121,7 +119,7 @@ class KeywordIndex:
         for t in terms.exact_unique:
             add("body_exact", t, boosts.get("body_exact", 0.0))
             add("title_exact", t, boosts.get("title_exact", 0.0))
-        for code in terms.codes:  # exact code match is a strong signal
+        for code in terms.codes:
             add("body_exact", code, boosts.get("body_stem", 1.0) * 2)
             add("title_exact", code, boosts.get("title_stem", 1.0) * 2)
         if 2 <= len(terms.exact) <= _MAX_PHRASE_TERMS and boosts.get("phrase", 0) > 0:

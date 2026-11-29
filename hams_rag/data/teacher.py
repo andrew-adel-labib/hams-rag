@@ -64,7 +64,6 @@ class Teacher:
             return list(pool.map(fn, items))
 
 
-# ---------------------------------------------------------------------------- prompts
 SYS_DATA = ("You generate realistic enterprise knowledge-base content and search queries for a Saudi "
             "furniture retailer. Follow the instructions exactly and output only valid JSON.")
 

@@ -1,4 +1,3 @@
-# BEFORE fine-tuning: off-the-shelf models through the identical pipeline.
 embedder:
   model: BAAI/bge-m3
   url: http://localhost:8081
@@ -8,8 +7,8 @@ reranker:
   calib_a: 1.0
   calib_b: 0.0
 llm:
-  model: Qwen/Qwen3-4B-AWQ          # base weights, no adapter (vLLM served name = GEN_MODEL)
+  model: Qwen/Qwen3-4B-AWQ
 rewriter:
-  model: Qwen/Qwen3-1.7B            # zero-shot
+  model: Qwen/Qwen3-1.7B
 vector_store:
-  collection: kb_chunks_base        # separate collection: base embeddings
+  collection: kb_chunks_base

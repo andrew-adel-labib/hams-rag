@@ -22,7 +22,7 @@ import sys
 import time
 from pathlib import Path
 
-import _bootstrap  # noqa: F401  (hams_rag importable, UTF-8 console)
+import _bootstrap
 
 INFO = "merge_info.json"
 
@@ -58,7 +58,7 @@ def merge(adapter: Path, out: Path, base: str | None = None, dtype: str = "float
     if is_current(out, digest):
         print(f"merge_lora: {out} is up to date", flush=True)
         return out
-    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")         # CPU: leaves both GPUs to vLLM
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -74,7 +74,6 @@ def merge(adapter: Path, out: Path, base: str | None = None, dtype: str = "float
     tmp = out.with_name(out.name + ".partial")
     shutil.rmtree(tmp, ignore_errors=True)
     model.save_pretrained(str(tmp), safe_serialization=True, max_shard_size="2GB")
-    # The tokenizer (chat template) used in training: the adapter's copy when it has one, else the base's.
     tok_src = str(adapter) if (adapter / "tokenizer_config.json").exists() else base
     AutoTokenizer.from_pretrained(tok_src).save_pretrained(str(tmp))
     (tmp / INFO).write_text(json.dumps({"adapter": str(adapter), "adapter_digest": digest, "base_model": base,

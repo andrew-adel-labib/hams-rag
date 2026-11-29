@@ -10,7 +10,7 @@ def test_definite_article_and_prefix_variants_share_stem():
 def test_plural_and_feminine_variants():
     assert light10("طلبات") == light10("الطلبات") == "طلب"
     assert analyze("غرفة").stems == analyze("الغرف").stems
-    assert analyze("الضمان").stems == analyze("ضمان").stems  # Snowball fails this one
+    assert analyze("الضمان").stems == analyze("ضمان").stems
 
 
 def test_tanween_alef():
@@ -19,7 +19,7 @@ def test_tanween_alef():
 
 def test_script_split_for_code_switching():
     a = analyze("أبغى أعرف الـpricing حق الباقة")
-    assert "price" in a.stems and "ابغي" not in a.exact  # dialect filler removed
+    assert "price" in a.stems and "ابغي" not in a.exact
 
 
 def test_numbers_unified_across_scripts():

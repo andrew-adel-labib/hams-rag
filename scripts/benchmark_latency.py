@@ -45,7 +45,6 @@ def stage_stats(payloads: list[dict]) -> dict:
     return {k: summarize(v) for k, v in stages.items()}
 
 
-# ---------------------------------------------------------------------------- in-process
 async def inproc_ai(rt, mode, queries, iterations, convs):
     answered, gated = [], []
     for _ in range(iterations):
@@ -63,7 +62,7 @@ async def inproc_ai(rt, mode, queries, iterations, convs):
     out = {"answered": {"n": len(answered), "stages_ms": stage_stats(answered)}}
     if gated:
         out["abstained_at_gate"] = {"n": len(gated), "stages_ms": stage_stats(gated)}
-    if mode == "smart_ai_search" and queries:  # cache-hit latency, reported separately
+    if mode == "smart_ai_search" and queries:
         await rt.smart.answer(queries[0])
         hits = [await rt.smart.answer(queries[0]) for _ in range(20)]
         out["cache_hit_total_ms"] = summarize([h["latency_ms"]["total"] for h in hits])
@@ -163,7 +162,6 @@ def corpus_scaling(settings, sizes, queries, distractor_path, embedder=None, rer
     return out
 
 
-# ---------------------------------------------------------------------------- HTTP end-to-end
 async def http_mode(api, mode, queries, convs, iterations, warmup):
     import httpx
 
@@ -171,7 +169,7 @@ async def http_mode(api, mode, queries, convs, iterations, warmup):
     async with httpx.AsyncClient(base_url=api, timeout=60) as c:
         async def one(query, session=None):
             body = {"mode": mode, "query": query, "stream": mode != "quick_search", "session_id": session,
-                    "no_cache": True}       # measure retrieval + generation, not answer-cache hits on repeats
+                    "no_cache": True}
             t0 = time.perf_counter()
             if mode == "quick_search":
                 r = await c.post("/v1/search", json=body)

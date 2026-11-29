@@ -20,7 +20,7 @@ import asyncio
 import json
 import sys
 
-import _bootstrap  # noqa: F401
+import _bootstrap
 
 
 def show(payload: dict) -> None:

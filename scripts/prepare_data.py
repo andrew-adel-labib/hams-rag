@@ -63,7 +63,6 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-# ---------------------------------------------------------------------------- bible expansion
 PROMPT_EXPAND = """Here are example topics from the knowledge base of a fictional Saudi furniture retailer, in YAML:
 {examples}
 Write ONE new topic in exactly the same schema about: {theme}.
@@ -111,7 +110,7 @@ def expand_bible(bible: Bible, teacher, n_topics: int, seed: int) -> Bible:
     new = [t for t in teacher.map(one, jobs) if t is not None]
     seen = {f.id for _, _, f in bible.facts()}
     clean = []
-    for t in new:  # drop topics with colliding fact ids
+    for t in new:
         ids = [f.id for s in t.sections for f in s.facts]
         if seen.isdisjoint(ids) and len(set(ids)) == len(ids):
             clean.append(t)
@@ -120,7 +119,6 @@ def expand_bible(bible: Bible, teacher, n_topics: int, seed: int) -> Bible:
     return Bible(company=bible.company, topics=bible.topics + clean, unanswerable=bible.unanswerable)
 
 
-# ---------------------------------------------------------------------------- corpus rendering
 def section_prose(teacher, topic, bible) -> dict:
     from hams_rag.data.teacher import PROMPT_SECTION_PROSE, SYS_DATA
 
@@ -136,7 +134,6 @@ def section_prose(teacher, topic, bible) -> dict:
             if lang == "mixed" else "", facts="\n".join(f"- {x}" for x in facts if x)),
             validate=lambda d: isinstance(d, dict) and d.get("text"))
         text = (data or {}).get("text", "")
-        # fact check: every match string must survive, otherwise keep the template statement
         from hams_rag.data.builders import contains_needle
         from hams_rag.text.normalize import normalize_for_search
         if text and all(contains_needle(normalize_for_search(text), normalize_for_search(m))
@@ -176,8 +173,6 @@ def _write_docx(topic, text, path: Path) -> Path:
             d.add_heading(line[2:], level=1)
         else:
             d.add_paragraph(line)
-    # Byte-reproducible output: fixed document dates and fixed zip timestamps, so regenerating the template
-    # dataset (e.g. by `tasks.py smoke`) leaves the SHA-256 hashes in data/splits/manifest.json unchanged.
     fixed = datetime(2026, 1, 1, tzinfo=UTC)
     cp = d.core_properties
     cp.created = cp.modified = cp.last_printed = fixed
@@ -210,7 +205,6 @@ def _write_html(topic, text, path: Path) -> Path:
     return path
 
 
-# ---------------------------------------------------------------------------- main
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bible", default="data/bible/company.yaml")
@@ -234,7 +228,6 @@ def main() -> None:
 
         teacher = Teacher(args.teacher_url, args.teacher_model, concurrency=args.concurrency)
 
-    # 1) bible ---------------------------------------------------------------------------
     bible = load_bible(root / args.bible)
     if teacher and args.expand_topics:
         bible = expand_bible(bible, teacher, args.expand_topics, args.seed)
@@ -242,7 +235,6 @@ def main() -> None:
         exp.write_text(yaml.safe_dump(bible.model_dump(), allow_unicode=True, sort_keys=False), encoding="utf-8")
     print(f"bible: {len(bible.topics)} topics, {sum(1 for _ in bible.facts())} facts")
 
-    # 2) corpus --------------------------------------------------------------------------
     corpus = out / "corpus"
     if corpus.exists():
         shutil.rmtree(corpus)
@@ -252,12 +244,11 @@ def main() -> None:
         write_document(topic, render_topic(bible, topic, prose), corpus)
     print(f"corpus: {len(list(corpus.iterdir()))} documents -> {corpus}")
 
-    # 3) chunk with the serving chunker (ids must match build_index) ------------------------
     settings = load_settings(args.config, profile="mock")
     prep_dir = out / "prep_index"
     shutil.rmtree(prep_dir, ignore_errors=True)
     settings.paths.index_dir = prep_dir
-    kb = KnowledgeBase(settings)  # chunk store + BM25 only
+    kb = KnowledgeBase(settings)
     report = kb.ingest_path(corpus)
     failed = [f for f in report.files if f.status == "failed"]
     if failed:
@@ -271,7 +262,6 @@ def main() -> None:
         print(f"WARNING: {len(unmatched)} facts not located in any chunk: {unmatched[:10]}")
     print(f"chunks: {len(chunks)}")
 
-    # 4) queries ---------------------------------------------------------------------------
     examples = template_examples(bible, fact_chunks)
     if teacher:
         chunk_facts = defaultdict(list)
@@ -283,7 +273,7 @@ def main() -> None:
         examples += llm_examples(teacher, chunks, chunk_facts, fact_chunks, doc_lang, topic_of)
     chunk_text = {c.chunk_id: c.text for c in chunks}
     examples, filter_stats = filter_examples(examples, chunk_text)
-    if teacher:  # answerability judge
+    if teacher:
         from hams_rag.data.teacher import PROMPT_ANSWERABLE, SYS_DATA
 
         def judge(ex):
@@ -298,10 +288,8 @@ def main() -> None:
         filter_stats["kept"] = len(examples)
     print(f"queries after filtering: {len(examples)}  {filter_stats}")
 
-    # 5) hard negatives -------------------------------------------------------------------
     add_hard_negatives(examples, bible, fact_chunks, kb.keyword, settings.quick_search.boosts)
 
-    # 6) split by document ------------------------------------------------------------------
     doc_langs = {t.doc_id: t.language for t in bible.topics}
     assign = split_documents(doc_langs, seed=args.seed)
     splits = {"train": [], "validation": [], "test": []}
@@ -312,7 +300,6 @@ def main() -> None:
     for name, rows in splits.items():
         write_jsonl(out / f"{name}.jsonl", rows)
 
-    # 7) QA (generation eval) and conversations --------------------------------------------
     qa_val = build_qa(splits["validation"], bible, seed=args.seed)
     qa_test = build_qa(splits["test"], bible, seed=args.seed + 1)
     write_jsonl(out / "qa_validation.jsonl", qa_val)
@@ -324,7 +311,6 @@ def main() -> None:
     for name in ("train", "validation", "test"):
         write_jsonl(out / f"conversations_{name}.jsonl", conv_splits[name])
 
-    # 8) follow-up questions per chunk -------------------------------------------------------
     cq = []
     for ex in examples:
         lang = "en" if ex["query_language"] == "en" else "ar"
@@ -332,7 +318,6 @@ def main() -> None:
             cq.append({"chunk_id": cid, "language": lang, "question": ex["query"]})
     write_jsonl(out / "chunk_questions.jsonl", cq)
 
-    # 9) manifest + stats ------------------------------------------------------------------
     files = sorted(p for p in out.rglob("*") if p.is_file() and "prep_index" not in p.parts
                    and p.suffix in (".jsonl", ".md", ".docx", ".html"))
     manifest = {"seed": args.seed, "llm": args.llm, "teacher_model": args.teacher_model if teacher else None,

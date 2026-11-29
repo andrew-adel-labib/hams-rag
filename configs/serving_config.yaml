@@ -1,8 +1,6 @@
-# Runtime configuration (layering: this file -> profiles/<profile>.yaml -> calibration_<profile>.yaml
-# -> env HAMS__SECTION__KEY). Relative paths resolve against the project root.
-profile: finetuned                 # base | finetuned | mock   (or env HAMS_PROFILE)
-default_language: en               # only used when a query contains no letters
-ai_modes_enabled: true             # false = Quick-Search-only deployment (CPU)
+profile: finetuned
+default_language: en
+ai_modes_enabled: true
 
 paths:
   corpus_dir: data/corpus
@@ -10,7 +8,7 @@ paths:
   uploads_dir: data/uploads
   results_dir: results
 
-chunking:                          # changing this requires re-running prepare_data.py
+chunking:
   target_words: 160
   max_words: 240
   overlap_words: 30
@@ -28,16 +26,16 @@ ingestion:
   doc_mixed_threshold: 0.05
   embed_batch_size: 32
 
-embedder:                          # Text-Embeddings-Inference
+embedder:
   backend: tei
   url: http://localhost:8081
-  dim: 1024                        # Matryoshka: set 512/256 if Phase-14 experiment O6 says so
+  dim: 1024
   timeout_s: 10
 
 reranker:
   backend: tei
   url: http://localhost:8082
-  abstain_threshold: 0.15          # replaced by calibration_<profile>.yaml after calibration
+  abstain_threshold: 0.15
   timeout_s: 10
 
 vector_store:
@@ -59,7 +57,7 @@ retrieval:
   context_token_budget: 2500
   per_chunk_token_budget: 700
 
-llm:                               # vLLM (OpenAI-compatible)
+llm:
   backend: openai
   url: http://localhost:8001/v1
   max_tokens: 160

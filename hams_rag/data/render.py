@@ -36,6 +36,6 @@ def render_topic(bible: Bible, topic: Topic, prose: dict[str, str] | None = None
     lines += [_CONTACT[title_lang], ""]
     text = "\n".join(lines)
     if topic.eastern_digits:
-        head, sep, rest = text.partition("---\n#")  # keep front matter digits Western
+        head, sep, rest = text.partition("---\n#")
         text = head + sep + to_eastern_digits(rest)
     return text

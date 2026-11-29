@@ -23,26 +23,21 @@ from functools import lru_cache
 
 import Stemmer
 
-# Inputs are expected to be letter-folded already (ة→ه, ى→ي, أإآ→ا).
-_AR_DEFINITE_ARTICLES = ("وال", "بال", "كال", "فال", "لل", "ال")  # longest first
+_AR_DEFINITE_ARTICLES = ("وال", "بال", "كال", "فال", "لل", "ال")
 _AR_SUFFIXES = ("ها", "ان", "ات", "ون", "ين", "يه", "ه", "ي")
 
 
 @lru_cache(maxsize=200_000)
 def light10(word: str, min_stem_len: int = 3) -> str:
     w = word
-    # 1) conjunction waw
     if len(w) > 3 and w.startswith("و"):
         w = w[1:]
-    # 2) one definite-article prefix
     for prefix in _AR_DEFINITE_ARTICLES:
         if w.startswith(prefix) and len(w) - len(prefix) >= 2:
             w = w[len(prefix):]
             break
-    # 3) tanween-fatha alef (deviation, see module docstring)
     if len(w) >= 4 and w.endswith("ا") and not w.endswith(("ها", "نا")):
         w = w[:-1]
-    # 4) suffixes, each considered once, in Light10 order
     for suffix in _AR_SUFFIXES:
         if w.endswith(suffix) and len(w) - len(suffix) >= min_stem_len:
             w = w[: -len(suffix)]
