@@ -86,7 +86,7 @@ def host_memory() -> dict:
         return {}
 
 
-async def user_loop(client, mode, queries, convs, deadline, results, rng):
+async def user_loop(client, mode, queries, convs, deadline, results, rng, no_cache=True):
     import httpx
 
     session, turn_iter = None, iter(())
@@ -100,9 +100,10 @@ async def user_loop(client, mode, queries, convs, deadline, results, rng):
                 q = next(turn_iter, rng.choice(queries))
         else:
             q = rng.choice(queries)
-        body = {"mode": m, "query": q, "stream": m != "quick_search", "session_id": session if m == "interactive" else None}
+        body = {"mode": m, "query": q, "stream": m != "quick_search", "session_id": session if m == "interactive" else None,
+                "no_cache": no_cache}
         t0 = time.perf_counter()
-        ttft, status = None, "ok"
+        ttft, status, cache_hit = None, "ok", False
         try:
             if m == "quick_search":
                 r = await client.post("/v1/search", json=body)
@@ -129,14 +130,16 @@ async def user_loop(client, mode, queries, convs, deadline, results, rng):
                     status = "bad_payload"
                 elif m == "interactive" and final:
                     session = final["session_id"]
+                cache_hit = bool(final and final.get("cache_hit"))
         except (TimeoutError, httpx.TimeoutException):
             status = "timeout"
         except Exception as exc:
             status = type(exc).__name__
-        results.append({"mode": m, "ms": (time.perf_counter() - t0) * 1000, "ttft": ttft, "status": status})
+        results.append({"mode": m, "ms": (time.perf_counter() - t0) * 1000, "ttft": ttft, "status": status,
+                        "cache_hit": cache_hit})
 
 
-async def run_level(api, mode, users, duration, queries, convs, timeout, seed):
+async def run_level(api, mode, users, duration, queries, convs, timeout, seed, no_cache=True):
     import httpx
 
     sampler = GpuSampler()
@@ -146,7 +149,7 @@ async def run_level(api, mode, users, duration, queries, convs, timeout, seed):
         sampler.start()
         t0 = time.monotonic()
         deadline = t0 + duration
-        await asyncio.gather(*[user_loop(client, mode, queries, convs, deadline, results, random.Random(seed + u))
+        await asyncio.gather(*[user_loop(client, mode, queries, convs, deadline, results, random.Random(seed + u), no_cache)
                                for u in range(users)])
         elapsed = time.monotonic() - t0
         gpu = await sampler.stop()
@@ -161,19 +164,23 @@ async def run_level(api, mode, users, duration, queries, convs, timeout, seed):
         per_mode[m] = {"latency_ms": summarize([r["ms"] for r in rs]),
                        "ttft_ms": summarize([r["ttft"] for r in rs if r["ttft"] is not None]), "n": len(rs)}
     return {"mode": mode, "users": users, "duration_s": round(elapsed, 1), "requests": len(results),
-            "throughput_qps": round(len(ok) / elapsed, 3), "failure_rate": round(1 - len(ok) / max(1, len(results)), 4),
+            "throughput_qps": round(len(ok) / elapsed, 3),
+            "cache_hit_rate": round(sum(r["cache_hit"] for r in ok) / max(1, len(ok)), 4), "failure_rate": round(1 - len(ok) / max(1, len(results)), 4),
             "failures": fails, "latency_ms": summarize([r["ms"] for r in ok]),
             "ttft_ms": summarize([r["ttft"] for r in ok if r["ttft"] is not None]),
             "per_mode": per_mode, "gpu_memory": gpu, "host_memory": host_memory()}
 
 
 def to_md(rep):
-    lines = ["# Concurrency report", "", f"Hardware: `{json.dumps(rep['hardware'])}`", "",
-             "| Mode | Users | QPS | avg ms | p95 ms | p95 TTFT ms | failure rate | GPU peak GB | host memory |",
-             "|---|---|---|---|---|---|---|---|---|"]
+    cache = ("bypassed (`no_cache`): numbers measure retrieval + generation" if rep.get("no_cache", False)
+             else "ENABLED: repeated test queries are served from the answer cache")
+    lines = ["# Concurrency report", "", f"Hardware: `{json.dumps(rep['hardware'])}`", "", f"Answer cache: {cache}.", "",
+             "| Mode | Users | QPS | avg ms | p95 ms | p95 TTFT ms | failure rate | cache hits | GPU peak GB | host memory |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rep["levels"]:
         lines.append(f"| {r['mode']} | {r['users']} | {r['throughput_qps']} | {r['latency_ms'].get('avg')} | "
                      f"{r['latency_ms'].get('p95')} | {r['ttft_ms'].get('p95', '-')} | {r['failure_rate']} | "
+                     f"{r.get('cache_hit_rate', 'n/a')} | "
                      f"{r['gpu_memory'].get('peak_gb', 'n/a')} | {json.dumps(r['host_memory'])[:80]} |")
     lines += ["", f"Knee (highest users with Smart AI p95 < {rep['slo_ms']} ms): {rep.get('knee')}"]
     return "\n".join(lines) + "\n"
@@ -189,6 +196,8 @@ def main() -> None:
     ap.add_argument("--slo-ms", type=float, default=4000)
     ap.add_argument("--queries", default="data/test.jsonl")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--use-cache", action="store_true",
+                    help="let requests hit the answer cache (default: bypass it, so the numbers measure the models)")
     args = ap.parse_args()
 
     qp = ROOT / args.queries
@@ -196,13 +205,15 @@ def main() -> None:
     queries = [r["query"] for r in rows if not r.get("aug_type")] or ["سياسة الاسترجاع", "premium support SLA"]
     cp = ROOT / "data" / "conversations_test.jsonl"
     convs = [json.loads(l) for l in cp.read_text(encoding="utf-8").split("\n") if l.strip()] if cp.exists() else []
-    rep = {"hardware": hardware_info(), "slo_ms": args.slo_ms, "duration_s": args.duration, "levels": []}
+    rep = {"hardware": hardware_info(), "slo_ms": args.slo_ms, "duration_s": args.duration,
+           "no_cache": not args.use_cache, "levels": []}
     for mode in args.modes:
         for users in args.levels:
-            r = asyncio.run(run_level(args.api, mode, users, args.duration, queries, convs, args.timeout, args.seed))
+            r = asyncio.run(run_level(args.api, mode, users, args.duration, queries, convs, args.timeout, args.seed,
+                                      not args.use_cache))
             rep["levels"].append(r)
             print(f"{mode:<16} users={users:<3} qps={r['throughput_qps']:<7} p95={r['latency_ms'].get('p95')} ms "
-                  f"fail={r['failure_rate']} gpu_peak={r['gpu_memory'].get('peak_gb', 'n/a')}")
+                  f"fail={r['failure_rate']} cache_hits={r['cache_hit_rate']} gpu_peak={r['gpu_memory'].get('peak_gb', 'n/a')}")
     smart = [r for r in rep["levels"] if r["mode"] == "smart_ai_search" and r["latency_ms"].get("p95", 1e9) < args.slo_ms
              and r["failure_rate"] == 0]
     rep["knee"] = max((r["users"] for r in smart), default=None)

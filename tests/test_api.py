@@ -78,3 +78,17 @@ def test_quick_only_deployment(settings, kb):
     with TestClient(create_app(settings)) as c:
         assert c.post("/v1/search", json={"mode": "smart_ai_search", "query": "x"}).status_code == 503
         assert c.post("/v1/search", json={"query": "ضمان"}).status_code == 200
+
+
+def test_no_cache_bypasses_the_answer_cache(mock_settings):
+    # Benchmarks send no_cache so repeated test queries measure retrieval + generation, not cache hits
+    mock_settings.cache.enabled = True
+    q = {"mode": "smart_ai_search", "query": "What is the SLA for premium support tickets?"}
+    with _client(mock_settings) as c:
+        assert not c.post("/v1/search", json=q).json().get("cache_hit")
+        assert c.post("/v1/search", json=q).json().get("cache_hit") is True
+        assert not c.post("/v1/search", json={**q, "no_cache": True}).json().get("cache_hit")
+        sid = c.post("/v1/search", json={"mode": "interactive", "query": "كم مدة الضمان؟", "no_cache": True}).json()["session_id"]
+        p = c.post("/v1/search", json={"mode": "interactive", "query": "وكم رسوم التركيب؟", "session_id": sid,
+                                        "no_cache": True}).json()
+        assert p["turn"] == 2 and p["answer"]

@@ -45,7 +45,8 @@ class HeuristicRewriter:
 
     model_id = "heuristic"
 
-    async def rewrite(self, history: list[tuple[str, str]], query: str, prev_rewritten: str | None) -> str:
+    async def rewrite(self, history: list[tuple[str, str]], query: str, prev_rewritten: str | None,
+                      use_cache: bool = True) -> str:
         from ..text.lang import detect_language
 
         prev = prev_rewritten or (history[-1][0] if history else "")
@@ -66,9 +67,10 @@ class LLMRewriter:
         self.model_id = llm.model_id
         self.cache = TTLCache(max_items=4096, ttl_s=1800)
 
-    async def rewrite(self, history: list[tuple[str, str]], query: str, prev_rewritten: str | None) -> str:
+    async def rewrite(self, history: list[tuple[str, str]], query: str, prev_rewritten: str | None,
+                      use_cache: bool = True) -> str:
         key = (tuple(h[0] for h in history), query)
-        hit = self.cache.get(key)
+        hit = self.cache.get(key) if use_cache else None
         if hit:
             return hit
         out = await self.llm.complete(build_rewrite_messages(history, query), self.max_tokens, 0.0)

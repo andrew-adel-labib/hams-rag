@@ -31,7 +31,7 @@ class InteractiveService:
         self.settings = settings
 
     async def run(self, query: str, session_id: str | None = None,
-                  include_contexts: bool = False) -> AsyncIterator[dict]:
+                  include_contexts: bool = False, use_cache: bool = True) -> AsyncIterator[dict]:
         timer = StageTimer()
         if not session_id or session_id == "new":
             session_id = await self.sessions.create()
@@ -49,7 +49,7 @@ class InteractiveService:
                 gate = needs_rewrite(query, turn_no) if self.cfg.gate_enabled else turn_no > 1
                 if gate:
                     prev = turns[-1]["query_rewritten"] if turns else None
-                    rewritten = await self.rewriter.rewrite(history, query, prev)
+                    rewritten = await self.rewriter.rewrite(history, query, prev, use_cache=use_cache)
                     skipped = False
 
             final = None
@@ -73,9 +73,10 @@ class InteractiveService:
         payload["latency_ms"] = {**final["latency_ms"], "total": timer.finish()["total"]}
         yield {"event": "final", "data": payload}
 
-    async def answer(self, query: str, session_id: str | None = None, include_contexts: bool = False) -> dict:
+    async def answer(self, query: str, session_id: str | None = None, include_contexts: bool = False,
+                     use_cache: bool = True) -> dict:
         final = None
-        async for ev in self.run(query, session_id, include_contexts):
+        async for ev in self.run(query, session_id, include_contexts, use_cache):
             if ev["event"] == "final":
                 final = ev["data"]
         return final

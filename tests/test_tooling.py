@@ -364,12 +364,28 @@ def test_resume_skips_only_complete_stages(tmp_path, monkeypatch, capsys):
                        "--resume", "--dry-run"]) == 0
     out = capsys.readouterr().out
     assert "bench-retrieval: --resume" in out and "benchmark_retrieval.py" not in out
-    assert "benchmark_generation.py" in out and "benchmark_latency.py" in out
-    (tmp_path / "latency_base.json").write_text('{"corpus_scaling": {}, "interactive@http": {}}', encoding="utf-8")
-    assert tasks.main(["bench-latency", "--profile", "base", "--resume", "--dry-run"]) == 0
-    assert "benchmark_latency.py" not in capsys.readouterr().out
+    assert "benchmark_generation.py" in out and "--corpus-sizes" in out
     assert tasks.main(["bench-retrieval", "--profile", "base", "--dry-run"]) == 0     # no --resume: always runs
     assert "benchmark_retrieval.py" in capsys.readouterr().out
+
+
+def test_resume_redoes_http_latency_and_concurrency_measured_with_the_cache(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(tasks, "RESULTS", tmp_path)
+    lat = {"corpus_scaling": {}, "quick_search@inprocess": {}, "quick_search@http": {},
+           "smart_ai_search@http": {}, "interactive@http": {"no_cache": True}}            # smart: old, cached run
+    (tmp_path / "latency_base.json").write_text(json.dumps(lat), encoding="utf-8")
+    (tmp_path / "concurrency_base.json").write_text('{"levels": []}', encoding="utf-8")   # no "no_cache": old run
+    assert tasks.main(["bench-latency", "bench-concurrency", "--profile", "base", "--resume", "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "--corpus-sizes" not in out                                   # in-process results are kept
+    assert "--api http://localhost:8000 --modes smart_ai_search --out" in out
+    assert "benchmark_concurrency.py" in out
+    lat["smart_ai_search@http"] = {"no_cache": True}
+    (tmp_path / "latency_base.json").write_text(json.dumps(lat), encoding="utf-8")
+    (tmp_path / "concurrency_base.json").write_text('{"no_cache": true, "levels": []}', encoding="utf-8")
+    assert tasks.main(["bench-latency", "bench-concurrency", "--profile", "base", "--resume", "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "benchmark_latency.py" not in out and "benchmark_concurrency.py" not in out
 
 
 def test_latency_corpus_scaling_reuses_loaded_models():

@@ -89,12 +89,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         r = require_ai()
         if req.mode == "smart_ai_search":
             if req.stream:
-                return StreamingResponse((_sse(ev) async for ev in r.smart.run(req.query)),
+                return StreamingResponse((_sse(ev) async for ev in r.smart.run(req.query, use_cache=not req.no_cache)),
                                          media_type="text/event-stream")
-            return await r.smart.answer(req.query)
+            return await r.smart.answer(req.query, use_cache=not req.no_cache)
         try:  # interactive
             if req.stream:
-                gen = r.interactive.run(req.query, req.session_id)
+                gen = r.interactive.run(req.query, req.session_id, use_cache=not req.no_cache)
                 first = await gen.__anext__()  # surfaces SessionNotFound before streaming starts
 
                 async def stream():
@@ -103,7 +103,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         yield _sse(ev)
 
                 return StreamingResponse(stream(), media_type="text/event-stream")
-            return await r.interactive.answer(req.query, req.session_id)
+            return await r.interactive.answer(req.query, req.session_id, use_cache=not req.no_cache)
         except SessionNotFound:
             raise HTTPException(status_code=404, detail="session not found or expired; send session_id 'new'") from None
 

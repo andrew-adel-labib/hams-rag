@@ -485,6 +485,13 @@ def demo_cpu(r: Runner) -> None:
 
 
 # ======================================================================================= benchmarks
+def _json(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def _resumed(r: Runner, stage: str, *files: str, has_keys: tuple[str, ...] = ()) -> bool:
     """--resume: skip a benchmark stage whose complete results for this profile already exist (e.g. pulled
     from the Hub after a run that failed later), so a retry only pays for what is missing."""
@@ -519,26 +526,34 @@ def bench_generation(r: Runner) -> None:
 @task("Benchmarks", "per-stage latency in-process (with scaling sweeps) and over HTTP when the API is up")
 def bench_latency(r: Runner) -> None:
     out = f"results/latency_{r.profile}.json"
-    if _resumed(r, "bench-latency", f"latency_{r.profile}.json", has_keys=("corpus_scaling", "interactive@http")):
-        return
-    modes = ["--modes", "quick_search", "smart_ai_search", "interactive"]
-    extra = ["--sweep-topk", "--corpus-sizes", "1000", "10000", "100000"]
-    distractors = ROOT / "data" / "public" / "miracl_ar_train.jsonl"
-    if distractors.exists():
-        extra += ["--distractors", "data/public/miracl_ar_train.jsonl"]
+    done = _json(RESULTS / f"latency_{r.profile}.json") if r.o.resume else {}
+    all_modes = ["quick_search", "smart_ai_search", "interactive"]
+    if "corpus_scaling" in done and "quick_search@inprocess" in done:
+        print("  bench-latency (in-process): --resume, complete results present: skipped")
     else:
-        print("  note: data/public missing (uv run tasks.py public); corpus scaling uses synthetic distractors")
-    r.py("scripts/benchmark_latency.py", "--profile", r.profile, *modes, *extra, "--out", out,
-         env={"HAMS_PROFILE": r.profile})
-    if r.o.dry_run or r.healthy(f"{r.o.api}/health"):
-        r.py("scripts/benchmark_latency.py", "--api", r.o.api, *modes, "--out", out)
+        extra = ["--sweep-topk", "--corpus-sizes", "1000", "10000", "100000"]
+        distractors = ROOT / "data" / "public" / "miracl_ar_train.jsonl"
+        if distractors.exists():
+            extra += ["--distractors", "data/public/miracl_ar_train.jsonl"]
+        else:
+            print("  note: data/public missing (uv run tasks.py public); corpus scaling uses synthetic distractors")
+        r.py("scripts/benchmark_latency.py", "--profile", r.profile, "--modes", *all_modes, *extra, "--out", out,
+             env={"HAMS_PROFILE": r.profile})
+    # HTTP results count only if measured without the answer/rewrite caches (Quick Search has no cache)
+    http = [m for m in all_modes
+            if not (f"{m}@http" in done and (m == "quick_search" or done[f"{m}@http"].get("no_cache")))]
+    if not http:
+        print("  bench-latency (HTTP): --resume, complete results present: skipped")
+    elif r.o.dry_run or r.healthy(f"{r.o.api}/health"):
+        r.py("scripts/benchmark_latency.py", "--api", r.o.api, "--modes", *http, "--out", out)
     else:
         print(f"  note: API not reachable at {r.o.api}; HTTP end-to-end latency skipped")
 
 
 @task("Benchmarks", "1-16 concurrent users per mode against --api; copies the report to concurrency_<profile>.*")
 def bench_concurrency(r: Runner) -> None:
-    if _resumed(r, "bench-concurrency", f"concurrency_{r.profile}.json"):
+    if _resumed(r, "bench-concurrency", f"concurrency_{r.profile}.json", has_keys=("no_cache",)) \
+            and _json(RESULTS / f"concurrency_{r.profile}.json").get("no_cache"):
         return
     r.wait_http(f"{r.o.api}/health", 10, "API")
     r.py("scripts/benchmark_concurrency.py", "--api", r.o.api, "--duration", str(r.o.duration))

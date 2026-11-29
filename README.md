@@ -317,6 +317,11 @@ reranked results side by side, which is used in the video to show base vs fine-t
 | `compare_before_after.py` | the before/after table with paired bootstrap Δ, CI, p | `results/before_after.md` |
 | `human_eval/make_sheet.py`, `score.py` | 30 blinded items × 2 systems, 5 criteria, inter-rater κ | `results/human_eval.json` |
 
+The HTTP latency and concurrency benchmarks send `"no_cache": true` (a request field; the deployment keeps its
+answer and rewrite caches). The test set is a few hundred questions replayed for minutes, so with the cache on
+most Smart AI requests become cache hits and the numbers describe the cache, not the models. Each concurrency
+level also reports its cache-hit rate (0 with `no_cache`; `--use-cache` measures the cached deployment instead).
+
 ## 12. Results
 
 All numbers are produced by the scripts above. **Never edit these tables by hand**: paste them from the
@@ -371,7 +376,7 @@ configs/         serving_config.yaml, training_config.yaml, profiles/{base,finet
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
 demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
 human_eval/      blinded sheet builder + scorer           results/  generated reports only
-tests/           196 tests (CPU, no network, no Docker)
+tests/           198 tests (CPU, no network, no Docker)
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors
 RUNBOOK.md       step-by-step implementation guide        model_card.md  DATASHEET.md  LICENSES.md
 ```

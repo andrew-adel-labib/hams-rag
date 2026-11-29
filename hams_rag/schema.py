@@ -54,6 +54,9 @@ class SearchRequest(BaseModel):
     top_k: int | None = Field(default=None, ge=1, le=100)
     session_id: str | None = None
     stream: bool = False
+    # Skip the answer and query-rewrite caches for this request. The deployment keeps its caches; benchmarks set
+    # this so that latency and throughput measure retrieval + generation, not cache hits on repeated test queries.
+    no_cache: bool = False
 
 
 class QuickSearchHit(BaseModel):

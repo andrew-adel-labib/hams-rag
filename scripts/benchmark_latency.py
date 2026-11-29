@@ -170,7 +170,8 @@ async def http_mode(api, mode, queries, convs, iterations, warmup):
     client_ttft, client_total, server, failures = [], [], [], 0
     async with httpx.AsyncClient(base_url=api, timeout=60) as c:
         async def one(query, session=None):
-            body = {"mode": mode, "query": query, "stream": mode != "quick_search", "session_id": session}
+            body = {"mode": mode, "query": query, "stream": mode != "quick_search", "session_id": session,
+                    "no_cache": True}       # measure retrieval + generation, not answer-cache hits on repeats
             t0 = time.perf_counter()
             if mode == "quick_search":
                 r = await c.post("/v1/search", json=body)
@@ -221,7 +222,8 @@ async def http_mode(api, mode, queries, convs, iterations, warmup):
                     except Exception:
                         failures += 1
     return {"client_total_ms": summarize(client_total), "client_ttft_ms": summarize(client_ttft),
-            "server_stages_ms": stage_stats([p for p in server if p and "latency_ms" in p]), "failures": failures}
+            "server_stages_ms": stage_stats([p for p in server if p and "latency_ms" in p]), "failures": failures,
+            "no_cache": True}
 
 
 def to_md(report: dict) -> str:
