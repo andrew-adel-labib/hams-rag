@@ -133,6 +133,8 @@ def test_every_task_dry_runs(task, tmp_path, monkeypatch):
     if task in ("doctor", "clean", "set-hf-user", "requirements"):
         pytest.skip("inspects or edits files rather than launching commands")
     args = [task, "--dry-run", "--profile", "base", "--hf-user", "someone", "--sheets", "a.csv"]
+    if task == "data":
+        args.append("--force")   # its guard refuses when data/ holds a teacher dataset (e.g. after pull-data)
     assert tasks.main(args) == 0
 
 
@@ -141,6 +143,8 @@ def test_every_task_dry_runs_natively(task):
     if task in ("doctor", "clean", "set-hf-user", "requirements"):
         pytest.skip("inspects or edits files rather than launching commands")
     args = [task, "--dry-run", "--native", "--profile", "base", "--hf-user", "someone", "--sheets", "a.csv"]
+    if task == "data":
+        args.append("--force")   # its guard refuses when data/ holds a teacher dataset (e.g. after pull-data)
     assert tasks.main(args) == 0
 
 
