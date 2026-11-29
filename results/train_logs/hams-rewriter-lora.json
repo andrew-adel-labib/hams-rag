@@ -1,0 +1,76 @@
+{
+  "task": "rewriter",
+  "config": {
+    "base_model": "Qwen/Qwen3-1.7B",
+    "output_dir": "models/hams-rewriter-lora",
+    "hub_model_id": "hams-rewriter-lora",
+    "train_file": "data/sft/rewriter_train.jsonl",
+    "eval_file": "data/sft/rewriter_validation.jsonl",
+    "quantization": "none",
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "max_length": 1024,
+    "epochs": 3,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "eval_steps": 25,
+    "save_steps": 25,
+    "save_total_limit": 2,
+    "optim": "adamw_torch",
+    "seed": 42,
+    "hf_namespace": "AndrOidBB7",
+    "preset": "t4"
+  },
+  "hardware": {
+    "gpu": "Tesla T4",
+    "vram_gb": 15.6,
+    "count": 1,
+    "bf16": false,
+    "fp16": true
+  },
+  "train_minutes": 2.9,
+  "train_rows": 191,
+  "final_eval": {
+    "eval_loss": 0.5509036183357239,
+    "eval_runtime": 2.3522,
+    "eval_samples_per_second": 11.904,
+    "eval_steps_per_second": 2.976
+  },
+  "samples": [
+    {
+      "target": "ما هي وسائل الدفع المقبولة؟",
+      "output": "ما هي طريقة الدفع المقبولة؟"
+    },
+    {
+      "target": "How long does it take to resolve non-critical IT issues?",
+      "output": "What is the resolution time for critical IT issues?"
+    },
+    {
+      "target": "What compensation is available if the SLA is not met?",
+      "output": "What is the service credit policy for missed SLAs?"
+    },
+    {
+      "target": "What is the guarantee period in the premium price match policy?",
+      "output": "What is the Premium Price Match Policy?"
+    },
+    {
+      "target": "What discount is available for bulk orders?",
+      "output": "What is the discount for bulk orders?"
+    }
+  ]
+}

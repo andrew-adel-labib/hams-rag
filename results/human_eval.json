@@ -1,0 +1,32 @@
+{
+  "finetuned": {
+    "meaning": 3.867,
+    "faithfulness": 4.667,
+    "fluency": 4.5,
+    "completeness": 3.667,
+    "citation_quality": 4.467,
+    "meaning_std": 1.5,
+    "faithfulness_std": 0.83,
+    "fluency_std": 0.719,
+    "completeness_std": 1.513,
+    "citation_quality_std": 1.231,
+    "fluency_ar": 4.45,
+    "fluency_en": 4.6,
+    "n_ratings": 30
+  },
+  "base": {
+    "meaning": 3.7,
+    "faithfulness": 4.067,
+    "fluency": 4.467,
+    "completeness": 3.567,
+    "citation_quality": 3.9,
+    "meaning_std": 1.509,
+    "faithfulness_std": 1.289,
+    "fluency_std": 0.884,
+    "completeness_std": 1.476,
+    "citation_quality_std": 1.578,
+    "fluency_ar": 4.25,
+    "fluency_en": 4.9,
+    "n_ratings": 30
+  }
+}

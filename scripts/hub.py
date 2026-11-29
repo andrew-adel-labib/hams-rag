@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,7 +34,8 @@ DATA_IGNORE = ["index/*", "uploads/*", "qdrant_native/*"]
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["pull-models", "pull-data", "push-data", "pull-results", "push-results"])
+    ap.add_argument("action", choices=["pull-models", "pull-data", "push-data", "pull-results", "push-results",
+                                       "pull-train-logs"])
     ap.add_argument("--hf-user", default=os.environ.get("HF_USER"), required=os.environ.get("HF_USER") is None)
     ap.add_argument("--dataset-repo", default=DATASET_REPO)
     ap.add_argument("--results-repo", default=RESULTS_REPO)
@@ -45,7 +47,17 @@ def main() -> None:
         sys.exit("huggingface_hub is missing: install the ML extra (uv run tasks.py install)")
     token = os.environ.get("HF_TOKEN") or None
 
-    if args.action == "pull-models":
+    if args.action == "pull-train-logs":
+        from huggingface_hub import hf_hub_download
+
+        out = ROOT / "results" / "train_logs"
+        out.mkdir(parents=True, exist_ok=True)
+        for repo in MODEL_REPOS:
+            # training_info.json = the training script's report (config, hardware, minutes, eval curve, final eval)
+            src = hf_hub_download(f"{args.hf_user}/{repo}", "training_info.json", token=token, revision=args.revision)
+            shutil.copyfile(src, out / f"{repo}.json")
+            print(f"{args.hf_user}/{repo}/training_info.json -> results/train_logs/{repo}.json")
+    elif args.action == "pull-models":
         for repo in MODEL_REPOS:
             dest = ROOT / "models" / repo / "final"
             print(f"{args.hf_user}/{repo} -> {dest.relative_to(ROOT)}")
@@ -60,6 +72,9 @@ def main() -> None:
         repo = f"{args.hf_user}/{args.results_repo}"
         api = HfApi(token=token)
         if not api.repo_exists(repo, repo_type="dataset"):
+            if not token:
+                sys.exit(f"{repo} not visible: it is private, so set HF_TOKEN in this terminal first "
+                         "(Windows: set HF_TOKEN=<your token>; macOS/Linux: export HF_TOKEN=<your token>)")
             print(f"{repo} does not exist yet: nothing to pull (the first push-results creates it)")
             return
         print(f"{repo} (dataset) -> results/")

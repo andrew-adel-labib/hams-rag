@@ -1,0 +1,23 @@
+{
+  "run_mode": "judge",
+  "commit": "6faf9c3f4584b1b53a32b2c2394f807ed911e81b",
+  "git_ref": "main",
+  "started_utc": "2026-11-29T16:37:26+00:00",
+  "platform": "Kaggle notebook, native serving (scripts/native_stack.py), no Docker",
+  "gpus": [
+    "0, Tesla T4, 15360 MiB, 580.178.04",
+    "1, Tesla T4, 15360 MiB, 580.178.04"
+  ],
+  "torch": "2.11.0+cu130",
+  "python": "Python 3.13.16",
+  "vllm": "0.9.2",
+  "qdrant": "qdrant-v1.19.0",
+  "layout": {
+    "gpu0": "vLLM generator, Qwen3-4B FP16 (fine-tuned: generator LoRA merged into it), no prefix caching",
+    "gpu1": "vLLM rewriter, Qwen3-1.7B FP16 (fine-tuned: rewriter LoRA merged) + API + in-process FP16 BGE-M3 and reranker",
+    "judge": "Mistral-Small-24B-Instruct-2501 AWQ, tensor parallel over both GPUs, stack stopped"
+  },
+  "deviation_from_brief": "Brief: 1x NVIDIA L4 24 GB. Here: 2x T4 16 GB. Before/after use identical hardware and settings.",
+  "concurrency_seconds": 60,
+  "results_present_at_start": []
+}

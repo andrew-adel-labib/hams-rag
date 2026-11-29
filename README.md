@@ -324,24 +324,73 @@ level also reports its cache-hit rate (0 with `no_cache`; `--use-cache` measures
 
 ## 12. Results
 
-All numbers are produced by the scripts above. **Never edit these tables by hand**: paste them from the
-generated files after the benchmark runs. Hardware of every run: `results/environment_<run>.json` (§7.1).
+Measured on Kaggle 2× T4 (§7.1); every number below is copied from the generated file named next to it, and the
+hardware and commit of each run are in `results/environment_<run>.json`. Before and after ran on the same
+hardware, code and settings. Base results come from three runs on code that is identical for each part:
+retrieval and generation at `e007d21`, in-process latency at `64b757f`, HTTP latency and concurrency at
+`6faf9c3`, with `--resume` skipping parts already measured (`results_present_at_start` lists them). Fine-tuned
+and judge runs are both at `6faf9c3`.
 
-- Before vs after fine-tuning: `results/before_after.md`, with a written conclusion stating whether
-  fine-tuning improved retrieval, answers, latency, or a combination.
-- Retrieval: `results/retrieval_report_base.md`, `results/retrieval_report_finetuned.md`.
-- Generation: `results/generation_report_{base,finetuned}.md`, `results/human_eval.json`.
-- Error analysis: `results/error_analysis.md`. Optimization log: `results/optimization_log.md`.
+**Verdict** (full table, CIs and written conclusion: `results/before_after.md`). Fine-tuning clearly improved
+**retrieval**, mostly cross-lingual and through the reranker, and improved **grounding and language**, but made
+answers **less complete and quicker to abstain**. Latency **cost** is unchanged.
+
+| | Base | Fine-tuned | Source |
+|---|---|---|---|
+| nDCG@10, served config (hybrid + rerank) | 0.819 | **0.873** | `retrieval_report_*.md` |
+| nDCG@10 cross-lingual (Δ 95% CI, p) | 0.705 | **0.811** ([0.070, 0.144], p = 0.0005) | `before_after.md` |
+| Recall@1 / Recall@5, served config | 0.677 / 0.913 | **0.784 / 0.937** | `retrieval_report_*.md` |
+| Dense only, nDCG@10 (embedder effect) | 0.820 | 0.823 | `retrieval_report_*.md` |
+| MIRACL-ar dev, out of domain, nDCG@10 | 0.900 | 0.893 | `retrieval_report_*.md` |
+| Faithfulness (judge) | 0.912 | 0.915 | `generation_report_*.md` |
+| Hallucination rate, answerable | 0.184 | **0.152** | `before_after.md` |
+| Interactive faithfulness / hallucination rate | 0.829 / 0.328 | **0.908 / 0.177** | `generation_report_*.md` |
+| Answer relevance (judge) | **0.875** | 0.766 | `before_after.md` |
+| Citation precision / recall | **0.857 / 0.834** | 0.740 / 0.736 | `before_after.md` |
+| Not-found F1 (false-abstain rate) | **0.571 (5.9%)** | 0.419 (9.5%) | `generation_report_*.md` |
+| Language correctness / number accuracy | 0.996 / 0.987 | **1.000 / 0.991** | `generation_report_*.md` |
+| chrF / ROUGE-L vs reference | 36.7 / 0.355 | **47.6 / 0.482** | `generation_report_*.md` |
+| Blind rating, faithfulness / citation quality (1–5) | 4.07 / 3.90 | **4.67 / 4.47** | `human_eval.json` |
+| Blind rating, meaning / completeness (1–5) | 3.70 / 3.57 | 3.87 / 3.67 | `human_eval.json` |
+| Blind rating, fluency AR / EN (1–5) | 4.25 / **4.90** | **4.45** / 4.60 | `human_eval.json` |
+
+Judge: Mistral-Small-24B-Instruct-2501 (AWQ), the same for both profiles.
+
+**Blind rating.** 30 test questions × 2 systems = 60 answers, shuffled and unlabelled (`human_eval/make_sheet.py`;
+the key stays hidden until `human_eval/score.py`), scored on five criteria from 1 to 5. Scores were pre-filled by
+an AI assistant and then reviewed item by item by the author, who changed 17 of the 300 scores; ratings and notes
+are in `results/blind_eval_rater1.csv`. With one rater there is no inter-rater agreement, and since 94% of the final
+scores equal the AI pre-fill, these are AI-assisted ratings checked by one person, not an independent human panel.
+They favour the fine-tuned system on faithfulness and citation quality and show no clear difference in meaning or
+completeness (`before_after.md`, conclusion). The root causes, both of the gains and
+of the regressions, are in `results/error_analysis.md` (R1–R7), and the attempted optimizations in
+`results/optimization_log.md`.
 
 ## 13. Latency and concurrency
 
-Targets (p95, one L4): Quick Search < 100 ms; Smart AI TTFT < 1.5 s and total < 4 s; rewrite < 200 ms.
-The published measurements were taken on 2× T4 (§7.1); each report states the GPU it ran on.
-Reports: `results/latency_report.md` and `results/concurrency_report.md`, including the hardware fingerprint,
-batch and streaming settings, and the longest input tested.
+Targets (p95, one L4): Quick Search < 100 ms; Smart AI TTFT < 1.5 s and total < 4 s; rewrite < 200 ms. Measured on
+2× T4 in FP16, without prefix caching (§7.1), with the answer and rewrite caches **bypassed** (`no_cache`, §11).
+Sources: `results/latency_{base,finetuned}.md` and `results/concurrency_{base,finetuned}.md`.
 
-Measured during development, on 1 vCPU with no GPU: Quick Search p95 was **8.1 ms at 100k chunks**, and
-4.3 ms end to end over HTTP.
+| p95 | Base | Fine-tuned | Target |
+|---|---|---|---|
+| Quick Search, in process / HTTP | 4.4 / 7.5 ms | 4.7 / 7.3 ms | < 100 ms ✓ |
+| Quick Search at 100k chunks (MIRACL distractors) | 27.5 ms | 22.3 ms | ✓ |
+| Smart AI TTFT, HTTP | 0.56 s | 0.61 s | < 1.5 s ✓ |
+| Smart AI total, HTTP | 5.74 s | 3.99 s | < 4 s: base ✗, fine-tuned at the limit |
+| Interactive total, HTTP | 5.65 s | 3.95 s | |
+| Query rewrite, in process | 0.27 s | 0.29 s | < 0.2 s ✗ |
+| Retrieval + rerank at 1k / 10k / 100k chunks | 255 / 305 / 438 ms | 428 / 290 / 401 ms | |
+
+Under load (60 s per level, no failures at any level): Quick Search holds about 155–200 q/s, with p95 under
+120 ms at 16 users. Smart AI saturates the generator at about 2.4 q/s for both profiles. Its p95 grows from
+5.0 / 4.6 s with 1 user to 17.1 / 11.7 s with 16 users (base / fine-tuned). The highest load with Smart AI
+p95 < 4 s is none for base and 2 users for fine-tuned. GPU memory peaks at 26.5 GB across both T4s.
+
+Smart AI total time is dominated by generating up to 160 tokens in FP16 on a T4, at about 2–4 s. Two runs of the
+identical base stack differed by 43% in p95, so the fine-tuned stack's lower p95 (shorter answers) is likely but
+not established. Answer length and the token cap (O17), speculative decoding (O3) and prefix caching on an L4
+(O4) are the levers; see `results/optimization_log.md`.
 
 ## 14. Known limitations
 
@@ -356,10 +405,37 @@ Measured during development, on 1 vCPU with no GPU: Quick Search p95 was **8.1 m
 - **LLM judge metrics** depend on the judge. Its agreement with humans is reported per language.
 - **Single API process**, because Tantivy allows one writer. Reads scale on the thread pool and the event loop.
 - **Speculative decoding together with LoRA** depends on the vLLM version; the merged-model path is provided.
+- **Fine-tuned generator trade-off.** It is more grounded but less complete and abstains more (answer relevance
+  0.875 → 0.766, false abstentions 5.9% → 9.5%; `results/error_analysis.md` R1–R2). Its SFT targets were short,
+  single-citation answers, and the model copied that style.
+- **The query rewriter lowers retrieval** compared with the raw follow-up (Interactive nDCG@10 0.676 vs 0.834,
+  fine-tuned; R3): it sometimes switches to English or picks the wrong antecedent.
+- **Embedder fine-tuning had no measurable effect** (dense nDCG@10 0.820 → 0.823); the retrieval gain comes from
+  the reranker.
+- **Hybrid candidate recall caps the reranker** at Recall@5 0.937 (R5): equal-weight fusion with a weak BM25 drops
+  positives that dense retrieval alone keeps (Recall@20 0.965).
+- **Latency on T4** misses the 4 s Smart AI p95 target for base; single-run Kaggle numbers vary by up to 43%.
+- **Synthetic knowledge bank inconsistencies** across language versions (R7) cap the achievable accuracy.
+- **Blind rating** has one rater and AI pre-filled scores (17 of 300 changed on review), 30 answers per system;
+  a second independent rater would give agreement (κ, supported by `score.py`) and tighter intervals.
 
 ## 15. Possible improvements
 
-ColBERT/sparse heads of BGE-M3 as a third retrieval leg; listwise distillation of the reranker from a larger
+In order of expected value, from the error analysis (`results/error_analysis.md`):
+
+1. **Retrain the generator LoRA** with multi-fact, per-sentence-cited and partially answerable targets, and add
+   a guard that regenerates once when the model abstains despite a high reranker relevance (R1, R2).
+2. **Retrieve with the raw and the rewritten follow-up and fuse them**, and make rewrites keep the user's language
+   (R3). This is cheap and attacks the largest Interactive retrieval loss.
+3. **Raise candidate recall before reranking**: rerank the union of dense top 20 and BM25 top 10, or weight dense
+   higher in RRF (R5; ceiling 0.937 → 0.965).
+4. **Ablation:** fine-tuned retrieval with the base generator. It is likely the best combination available today,
+   but was not run within the GPU budget.
+5. **Latency:** a lower answer-token cap (O17), speculative decoding (O3), and prefix caching on Ampere+ (O4).
+6. **Evaluation fixes:** digit normalization for the judge, a minimum length for language scoring, a negation
+   lexicon (R6); and conflict detection for the knowledge bank at ingestion (R7).
+
+Longer term: ColBERT/sparse heads of BGE-M3 as a third retrieval leg; listwise distillation of the reranker from a larger
 LLM; OCR (e.g. an open Arabic-capable OCR) for scanned PDFs; Arabic morphological analysis (CAMeL Tools) for
 Quick Search; KV-cache offloading for longer conversations; a dialect-specific fine-tuning round; a smaller
 distilled generator for CPU-only deployment.
@@ -376,7 +452,7 @@ configs/         serving_config.yaml, training_config.yaml, profiles/{base,finet
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
 demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
 human_eval/      blinded sheet builder + scorer           results/  generated reports only
-tests/           198 tests (CPU, no network, no Docker)
+tests/           200 tests (CPU, no network, no Docker)
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors
 RUNBOOK.md       step-by-step implementation guide        model_card.md  DATASHEET.md  LICENSES.md
 ```

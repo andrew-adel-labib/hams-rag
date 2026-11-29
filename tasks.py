@@ -380,6 +380,11 @@ def lora(r: Runner) -> None:
     r.py("scripts/train_lora.py", "--task", "rewriter", "--preset", r.o.preset, "--push")
 
 
+@task("Training", "download the four models' training reports (training_info.json) into results/train_logs (--hf-user)")
+def pull_train_logs(r: Runner) -> None:
+    r.py("scripts/hub.py", "pull-train-logs", "--hf-user", r.hf_user())
+
+
 @task("Training", "download the four fine-tuned models from the Hub into ./models (--hf-user)")
 def pull_models(r: Runner) -> None:
     r.py("scripts/hub.py", "pull-models", "--hf-user", r.hf_user())

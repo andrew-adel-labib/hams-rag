@@ -51,7 +51,8 @@ def main() -> None:
     gb, ga = load(res / f"generation_{args.before}.json"), load(res / f"generation_{args.after}.json")
     lb, la = load(res / f"latency_{args.before}.json"), load(res / f"latency_{args.after}.json")
     human = load(res / "human_eval.json") or {}
-    conc = load(res / "concurrency_report.json") or {}
+    cb = load(res / f"concurrency_{args.before}.json") or {}
+    ca = load(res / f"concurrency_{args.after}.json") or {}
 
     rows = []
 
@@ -94,8 +95,11 @@ def main() -> None:
     add("Citation precision", gen(gb, "citation_precision"), gen(ga, "citation_precision"))
     add("Citation recall", gen(gb, "citation_recall"), gen(ga, "citation_recall"))
     add("Language correctness", gen(gb, "language_correct"), gen(ga, "language_correct"))
-    for key, label in (("meaning", "Human meaning score"), ("fluency_ar", "Human fluency score (AR)"),
-                       ("fluency_en", "Human fluency score (EN)")):
+    # blind 1-5 ratings from human_eval/score.py; README §12 states how they were produced (AI pre-fill + review)
+    for key, label in (("meaning", "Blind rating: meaning (1-5)"), ("faithfulness", "Blind rating: faithfulness (1-5)"),
+                       ("completeness", "Blind rating: completeness (1-5)"),
+                       ("citation_quality", "Blind rating: citation quality (1-5)"),
+                       ("fluency_ar", "Blind rating: fluency AR (1-5)"), ("fluency_en", "Blind rating: fluency EN (1-5)")):
         add(label, human.get(args.before, {}).get(key), human.get(args.after, {}).get(key))
 
     def lat(l, mode, stage, stat):
@@ -113,9 +117,21 @@ def main() -> None:
         lat(la, "smart_ai_search", "total", "p95"), lower_is_better=True)
     add("Quick Search p95 (ms)", lat(lb, "quick_search", "total", "p95"), lat(la, "quick_search", "total", "p95"),
         lower_is_better=True)
-    peak = max((r["gpu_memory"].get("peak_gb", 0) for r in conc.get("levels", []) if r["gpu_memory"].get("available")),
-               default=None)
-    add("GPU memory peak (GB, after only: same serving stack)", None, peak, lower_is_better=True)
+    def level(c, mode, users, field):
+        r = next((x for x in c.get("levels", []) if x["mode"] == mode and x["users"] == users), None)
+        if r is None:
+            return None
+        return r["throughput_qps"] if field == "qps" else r["latency_ms"].get(field)
+
+    def peak(c):
+        return max((r["gpu_memory"].get("peak_gb", 0) for r in c.get("levels", []) if r["gpu_memory"].get("available")),
+                   default=None)
+
+    add("Smart AI p95, 1 user over HTTP (ms)", level(cb, "smart_ai_search", 1, "p95"),
+        level(ca, "smart_ai_search", 1, "p95"), lower_is_better=True)
+    add("Smart AI throughput, 16 users (queries/s)", level(cb, "smart_ai_search", 16, "qps"),
+        level(ca, "smart_ai_search", 16, "qps"))
+    add("GPU memory peak, both GPUs (GB)", peak(cb), peak(ca), lower_is_better=True)
 
     (res / "before_finetuning_metrics.json").write_text(json.dumps({r["metric"]: r["before"] for r in rows},
                                                                   ensure_ascii=False, indent=2), encoding="utf-8")
@@ -129,10 +145,15 @@ def main() -> None:
     for r in rows:
         md.append(f"| {r['metric']} | {fmt(r['before'])} | {fmt(r['after'])} | {fmt(r['delta'])} | "
                   f"{r['ci95'] or '—'} | {fmt(r['p_value'])} |")
-    md += ["", "Write the conclusion below the table: did fine-tuning improve retrieval (where most?), answer "
-           "quality (through which component, see R8/R9 ablations), latency (it should not change: same "
-           "architectures; merged LoRA adds no cost)? Cite the numbers."]
-    (res / "before_after.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    out = res / "before_after.md"
+    old = out.read_text(encoding="utf-8") if out.exists() else ""
+    if "\n## Conclusion" in old:   # hand-written: keep it when the table is regenerated (e.g. after human scores)
+        md += ["", "## Conclusion" + old.split("\n## Conclusion", 1)[1].rstrip("\n")]
+    else:
+        md += ["", "Write the conclusion below the table under a `## Conclusion` heading (kept when this file is "
+               "regenerated): did fine-tuning improve retrieval (where most?), answer quality (through which "
+               "component), latency? Cite the numbers."]
+    out.write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 

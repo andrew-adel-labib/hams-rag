@@ -1,0 +1,888 @@
+{
+  "hardware": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_logical_cores": 4,
+    "gpus": [
+      {
+        "name": "Tesla T4",
+        "memory_total": "15360 MiB",
+        "driver": "580.178.04"
+      },
+      {
+        "name": "Tesla T4",
+        "memory_total": "15360 MiB",
+        "driver": "580.178.04"
+      }
+    ],
+    "ram_total_gb": 33.7
+  },
+  "quick_search@inprocess": {
+    "n": 600,
+    "stages_ms": {
+      "preprocessing": {
+        "n": 600,
+        "avg": 0.114,
+        "p50": 0.104,
+        "p95": 0.194,
+        "p99": 0.247,
+        "max": 0.286,
+        "min": 0.045
+      },
+      "search": {
+        "n": 600,
+        "avg": 0.165,
+        "p50": 0.159,
+        "p95": 0.235,
+        "p99": 0.292,
+        "max": 0.335,
+        "min": 0.085
+      },
+      "postprocessing": {
+        "n": 600,
+        "avg": 2.756,
+        "p50": 3.126,
+        "p95": 4.074,
+        "p99": 4.322,
+        "max": 4.967,
+        "min": 0.236
+      },
+      "total": {
+        "n": 600,
+        "avg": 3.056,
+        "p50": 3.434,
+        "p95": 4.431,
+        "p99": 4.675,
+        "max": 5.259,
+        "min": 0.387
+      },
+      "end_to_end_incl_serialization": {
+        "n": 600,
+        "avg": 3.131,
+        "p50": 3.512,
+        "p95": 4.544,
+        "p99": 4.761,
+        "max": 5.337,
+        "min": 0.417
+      }
+    }
+  },
+  "settings": {
+    "profile": "base",
+    "llm_max_tokens": 160,
+    "retrieval": {
+      "bm25_top_k": 50,
+      "dense_top_k": 50,
+      "rrf_k": 60,
+      "dense_weight": 1.0,
+      "bm25_weight": 1.0,
+      "rerank_top_k": 20,
+      "final_top_k": 5,
+      "keep_min_relevance": 0.05,
+      "context_token_budget": 2500,
+      "per_chunk_token_budget": 700
+    },
+    "streaming": "server-sent events",
+    "chunking": {
+      "target_words": 160,
+      "max_words": 240,
+      "overlap_words": 30
+    },
+    "longest_query_chars": 184,
+    "longest_query": "I have a large carpet that needs cleaning, but I delivered it late and it was contaminated with some unauthorized materials. What will be the total cost including all possible charges?",
+    "process_rss_mb": 60.4
+  },
+  "smart_ai_search@inprocess": {
+    "answered": {
+      "n": 567,
+      "stages_ms": {
+        "preprocessing": {
+          "n": 567,
+          "avg": 0.077,
+          "p50": 0.069,
+          "p95": 0.134,
+          "p99": 0.192,
+          "max": 0.208,
+          "min": 0.031
+        },
+        "retrieval": {
+          "n": 567,
+          "avg": 16.027,
+          "p50": 7.872,
+          "p95": 34.245,
+          "p99": 36.993,
+          "max": 411.661,
+          "min": 4.79
+        },
+        "time_to_first_result": {
+          "n": 567,
+          "avg": 16.121,
+          "p50": 7.976,
+          "p95": 34.418,
+          "p99": 37.114,
+          "max": 411.742,
+          "min": 4.9
+        },
+        "rerank": {
+          "n": 567,
+          "avg": 126.336,
+          "p50": 127.589,
+          "p95": 155.182,
+          "p99": 166.306,
+          "max": 171.466,
+          "min": 76.211
+        },
+        "prompt_build": {
+          "n": 567,
+          "avg": 0.021,
+          "p50": 0.02,
+          "p95": 0.032,
+          "p99": 0.071,
+          "max": 0.101,
+          "min": 0.012
+        },
+        "time_to_first_token": {
+          "n": 567,
+          "avg": 427.838,
+          "p50": 391.608,
+          "p95": 600.602,
+          "p99": 631.135,
+          "max": 2183.982,
+          "min": 267.957
+        },
+        "generation_total": {
+          "n": 567,
+          "avg": 2755.097,
+          "p50": 2048.189,
+          "p95": 7207.468,
+          "p99": 9508.551,
+          "max": 10016.044,
+          "min": 287.769
+        },
+        "postprocessing": {
+          "n": 567,
+          "avg": 1.447,
+          "p50": 1.184,
+          "p95": 3.203,
+          "p99": 4.983,
+          "max": 5.94,
+          "min": 0.014
+        },
+        "total": {
+          "n": 567,
+          "avg": 2899.35,
+          "p50": 2202.8,
+          "p95": 7364.695,
+          "p99": 9664.873,
+          "max": 10180.436,
+          "min": 447.943
+        }
+      }
+    },
+    "abstained_at_gate": {
+      "n": 33,
+      "stages_ms": {
+        "preprocessing": {
+          "n": 33,
+          "avg": 0.068,
+          "p50": 0.059,
+          "p95": 0.123,
+          "p99": 0.144,
+          "max": 0.144,
+          "min": 0.043
+        },
+        "retrieval": {
+          "n": 33,
+          "avg": 14.94,
+          "p50": 7.767,
+          "p95": 33.391,
+          "p99": 33.951,
+          "max": 33.951,
+          "min": 5.976
+        },
+        "time_to_first_result": {
+          "n": 33,
+          "avg": 15.024,
+          "p50": 7.841,
+          "p95": 33.454,
+          "p99": 34.026,
+          "max": 34.026,
+          "min": 6.059
+        },
+        "rerank": {
+          "n": 33,
+          "avg": 118.925,
+          "p50": 115.957,
+          "p95": 150.196,
+          "p99": 153.106,
+          "max": 153.106,
+          "min": 80.379
+        },
+        "time_to_first_token": {
+          "n": 33,
+          "avg": 133.994,
+          "p50": 129.073,
+          "p95": 170.313,
+          "p99": 182.638,
+          "max": 182.638,
+          "min": 92.404
+        },
+        "total": {
+          "n": 33,
+          "avg": 134.007,
+          "p50": 129.086,
+          "p95": 170.324,
+          "p99": 182.649,
+          "max": 182.649,
+          "min": 92.415
+        }
+      }
+    },
+    "cache_hit_total_ms": {
+      "n": 20,
+      "avg": 1217.011,
+      "p50": 1211.979,
+      "p95": 1252.937,
+      "p99": 1273.273,
+      "max": 1273.273,
+      "min": 1190.906
+    },
+    "topk_sweep": [
+      {
+        "top_k_retrieved_per_leg": 10,
+        "top_k_reranked": 5,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 31.441,
+          "p50": 28.16,
+          "p95": 48.041,
+          "p99": 52.99,
+          "max": 52.99,
+          "min": 25.71
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 10,
+        "top_k_reranked": 10,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 49.933,
+          "p50": 47.228,
+          "p95": 61.449,
+          "p99": 61.723,
+          "max": 61.723,
+          "min": 43.187
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 10,
+        "top_k_reranked": 20,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 71.997,
+          "p50": 72.44,
+          "p95": 83.902,
+          "p99": 96.167,
+          "max": 96.167,
+          "min": 49.397
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 20,
+        "top_k_reranked": 5,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 30.183,
+          "p50": 28.723,
+          "p95": 36.545,
+          "p99": 38.943,
+          "max": 38.943,
+          "min": 25.88
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 20,
+        "top_k_reranked": 10,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 50.952,
+          "p50": 47.462,
+          "p95": 61.772,
+          "p99": 63.013,
+          "max": 63.013,
+          "min": 42.335
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 20,
+        "top_k_reranked": 20,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 98.103,
+          "p50": 100.778,
+          "p95": 112.461,
+          "p99": 117.527,
+          "max": 117.527,
+          "min": 80.846
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 20,
+        "top_k_reranked": 40,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 139.175,
+          "p50": 145.367,
+          "p95": 178.778,
+          "p99": 186.034,
+          "max": 186.034,
+          "min": 82.285
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 50,
+        "top_k_reranked": 5,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 30.565,
+          "p50": 28.969,
+          "p95": 37.87,
+          "p99": 40.174,
+          "max": 40.174,
+          "min": 26.4
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 50,
+        "top_k_reranked": 10,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 52.032,
+          "p50": 47.988,
+          "p95": 63.05,
+          "p99": 66.181,
+          "max": 66.181,
+          "min": 43.536
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 50,
+        "top_k_reranked": 20,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 102.385,
+          "p50": 105.251,
+          "p95": 116.931,
+          "p99": 129.374,
+          "max": 129.374,
+          "min": 83.902
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 50,
+        "top_k_reranked": 40,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 198.754,
+          "p50": 200.839,
+          "p95": 211.266,
+          "p99": 214.177,
+          "max": 214.177,
+          "min": 182.294
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 100,
+        "top_k_reranked": 5,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 32.202,
+          "p50": 30.348,
+          "p95": 40.723,
+          "p99": 42.998,
+          "max": 42.998,
+          "min": 27.173
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 100,
+        "top_k_reranked": 10,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 53.663,
+          "p50": 50.453,
+          "p95": 65.483,
+          "p99": 66.33,
+          "max": 66.33,
+          "min": 45.847
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 100,
+        "top_k_reranked": 20,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 107.667,
+          "p50": 110.319,
+          "p95": 121.797,
+          "p99": 122.354,
+          "max": 122.354,
+          "min": 89.078
+        }
+      },
+      {
+        "top_k_retrieved_per_leg": 100,
+        "top_k_reranked": 40,
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 208.813,
+          "p50": 210.508,
+          "p95": 221.35,
+          "p99": 227.006,
+          "max": 227.006,
+          "min": 191.786
+        }
+      }
+    ]
+  },
+  "interactive@inprocess": {
+    "answered": {
+      "n": 198,
+      "stages_ms": {
+        "query_rewrite": {
+          "n": 198,
+          "avg": 49.902,
+          "p50": 0.069,
+          "p95": 270.599,
+          "p99": 617.762,
+          "max": 1366.983,
+          "min": 0.001
+        },
+        "preprocessing": {
+          "n": 198,
+          "avg": 0.001,
+          "p50": 0.001,
+          "p95": 0.002,
+          "p99": 0.003,
+          "max": 0.003,
+          "min": 0.001
+        },
+        "retrieval": {
+          "n": 198,
+          "avg": 11.079,
+          "p50": 7.511,
+          "p95": 33.977,
+          "p99": 35.532,
+          "max": 36.289,
+          "min": 5.102
+        },
+        "time_to_first_result": {
+          "n": 198,
+          "avg": 61.165,
+          "p50": 7.815,
+          "p95": 294.479,
+          "p99": 652.103,
+          "max": 1399.159,
+          "min": 5.257
+        },
+        "rerank": {
+          "n": 198,
+          "avg": 117.392,
+          "p50": 116.368,
+          "p95": 150.906,
+          "p99": 161.924,
+          "max": 162.483,
+          "min": 69.337
+        },
+        "prompt_build": {
+          "n": 186,
+          "avg": 0.022,
+          "p50": 0.02,
+          "p95": 0.038,
+          "p99": 0.08,
+          "max": 0.081,
+          "min": 0.012
+        },
+        "time_to_first_token": {
+          "n": 198,
+          "avg": 443.238,
+          "p50": 436.919,
+          "p95": 647.118,
+          "p99": 987.217,
+          "max": 1756.185,
+          "min": 87.58
+        },
+        "generation_total": {
+          "n": 186,
+          "avg": 3084.987,
+          "p50": 2476.58,
+          "p95": 6974.166,
+          "p99": 9485.34,
+          "max": 9510.512,
+          "min": 270.932
+        },
+        "postprocessing": {
+          "n": 186,
+          "avg": 1.288,
+          "p50": 1.148,
+          "p95": 2.83,
+          "p99": 3.248,
+          "max": 4.93,
+          "min": 0.014
+        },
+        "total": {
+          "n": 198,
+          "avg": 3079.536,
+          "p50": 2565.625,
+          "p95": 7190.617,
+          "p99": 9600.973,
+          "max": 9658.216,
+          "min": 87.699
+        }
+      }
+    }
+  },
+  "corpus_scaling": {
+    "corpus_scaling": [
+      {
+        "corpus_chunks": 1000,
+        "distractors": "data/public/miracl_ar_train.jsonl",
+        "quick_search_ms": {
+          "n": 150,
+          "avg": 3.942,
+          "p50": 4.221,
+          "p95": 6.927,
+          "p99": 7.883,
+          "max": 8.064,
+          "min": 0.906
+        },
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 181.105,
+          "p50": 143.504,
+          "p95": 254.695,
+          "p99": 414.183,
+          "max": 414.183,
+          "min": 106.977
+        }
+      },
+      {
+        "corpus_chunks": 10000,
+        "distractors": "data/public/miracl_ar_train.jsonl",
+        "quick_search_ms": {
+          "n": 150,
+          "avg": 5.017,
+          "p50": 4.376,
+          "p95": 9.341,
+          "p99": 11.305,
+          "max": 11.606,
+          "min": 1.013
+        },
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 190.926,
+          "p50": 173.016,
+          "p95": 304.714,
+          "p99": 371.512,
+          "max": 371.512,
+          "min": 108.59
+        }
+      },
+      {
+        "corpus_chunks": 100000,
+        "distractors": "data/public/miracl_ar_train.jsonl",
+        "quick_search_ms": {
+          "n": 150,
+          "avg": 8.566,
+          "p50": 5.193,
+          "p95": 27.499,
+          "p99": 37.67,
+          "max": 183.324,
+          "min": 1.025
+        },
+        "retrieval_plus_rerank_ms": {
+          "n": 50,
+          "avg": 248.562,
+          "p50": 255.843,
+          "p95": 438.165,
+          "p99": 450.738,
+          "max": 450.738,
+          "min": 107.351
+        }
+      }
+    ]
+  },
+  "quick_search@http": {
+    "client_total_ms": {
+      "n": 600,
+      "avg": 5.882,
+      "p50": 6.15,
+      "p95": 7.485,
+      "p99": 10.252,
+      "max": 13.708,
+      "min": 2.546
+    },
+    "client_ttft_ms": {
+      "n": 0
+    },
+    "server_stages_ms": {
+      "preprocessing": {
+        "n": 600,
+        "avg": 0.14,
+        "p50": 0.127,
+        "p95": 0.228,
+        "p99": 0.321,
+        "max": 0.556,
+        "min": 0.065
+      },
+      "search": {
+        "n": 600,
+        "avg": 0.178,
+        "p50": 0.166,
+        "p95": 0.27,
+        "p99": 0.362,
+        "max": 0.461,
+        "min": 0.086
+      },
+      "postprocessing": {
+        "n": 600,
+        "avg": 2.898,
+        "p50": 3.253,
+        "p95": 4.261,
+        "p99": 6.166,
+        "max": 8.898,
+        "min": 0.24
+      },
+      "total": {
+        "n": 600,
+        "avg": 3.241,
+        "p50": 3.602,
+        "p95": 4.661,
+        "p99": 6.714,
+        "max": 9.732,
+        "min": 0.423
+      }
+    },
+    "failures": 0
+  },
+  "smart_ai_search@http": {
+    "client_total_ms": {
+      "n": 600,
+      "avg": 2156.337,
+      "p50": 1647.841,
+      "p95": 5740.338,
+      "p99": 7460.616,
+      "max": 8102.866,
+      "min": 100.661
+    },
+    "client_ttft_ms": {
+      "n": 600,
+      "avg": 385.239,
+      "p50": 361.391,
+      "p95": 555.75,
+      "p99": 590.552,
+      "max": 610.051,
+      "min": 100.03
+    },
+    "server_stages_ms": {
+      "preprocessing": {
+        "n": 600,
+        "avg": 0.096,
+        "p50": 0.086,
+        "p95": 0.158,
+        "p99": 0.221,
+        "max": 0.259,
+        "min": 0.044
+      },
+      "retrieval": {
+        "n": 600,
+        "avg": 15.024,
+        "p50": 7.294,
+        "p95": 34.635,
+        "p99": 37.696,
+        "max": 49.786,
+        "min": 5.555
+      },
+      "time_to_first_result": {
+        "n": 600,
+        "avg": 15.139,
+        "p50": 7.401,
+        "p95": 34.731,
+        "p99": 37.776,
+        "max": 49.886,
+        "min": 5.638
+      },
+      "rerank": {
+        "n": 600,
+        "avg": 126.54,
+        "p50": 124.265,
+        "p95": 156.265,
+        "p99": 167.145,
+        "max": 172.523,
+        "min": 79.752
+      },
+      "prompt_build": {
+        "n": 567,
+        "avg": 0.023,
+        "p50": 0.021,
+        "p95": 0.039,
+        "p99": 0.067,
+        "max": 0.082,
+        "min": 0.012
+      },
+      "time_to_first_token": {
+        "n": 600,
+        "avg": 382.986,
+        "p50": 359.171,
+        "p95": 553.252,
+        "p99": 588.252,
+        "max": 607.861,
+        "min": 97.669
+      },
+      "generation_total": {
+        "n": 567,
+        "avg": 2126.972,
+        "p50": 1593.304,
+        "p95": 5628.89,
+        "p99": 7360.949,
+        "max": 7940.501,
+        "min": 255.826
+      },
+      "postprocessing": {
+        "n": 567,
+        "avg": 1.5,
+        "p50": 1.265,
+        "p95": 3.418,
+        "p99": 4.389,
+        "max": 5.991,
+        "min": 0.076
+      },
+      "total": {
+        "n": 600,
+        "avg": 2153.523,
+        "p50": 1645.091,
+        "p95": 5737.723,
+        "p99": 7457.813,
+        "max": 8099.835,
+        "min": 97.89
+      }
+    },
+    "failures": 0,
+    "no_cache": true
+  },
+  "interactive@http": {
+    "client_total_ms": {
+      "n": 198,
+      "avg": 2491.285,
+      "p50": 2076.023,
+      "p95": 5652.408,
+      "p99": 7471.1,
+      "max": 7545.23,
+      "min": 245.96
+    },
+    "client_ttft_ms": {
+      "n": 198,
+      "avg": 509.861,
+      "p50": 519.245,
+      "p95": 710.244,
+      "p99": 985.691,
+      "max": 1911.586,
+      "min": 245.623
+    },
+    "server_stages_ms": {
+      "query_rewrite": {
+        "n": 198,
+        "avg": 141.513,
+        "p50": 173.203,
+        "p95": 306.866,
+        "p99": 633.092,
+        "max": 1534.283,
+        "min": 0.002
+      },
+      "preprocessing": {
+        "n": 198,
+        "avg": 0.003,
+        "p50": 0.003,
+        "p95": 0.004,
+        "p99": 0.012,
+        "max": 0.023,
+        "min": 0.001
+      },
+      "retrieval": {
+        "n": 198,
+        "avg": 11.252,
+        "p50": 7.017,
+        "p95": 37.829,
+        "p99": 39.884,
+        "max": 42.632,
+        "min": 5.617
+      },
+      "time_to_first_result": {
+        "n": 198,
+        "avg": 152.982,
+        "p50": 184.615,
+        "p95": 331.48,
+        "p99": 651.796,
+        "max": 1573.897,
+        "min": 5.951
+      },
+      "rerank": {
+        "n": 198,
+        "avg": 109.557,
+        "p50": 108.476,
+        "p95": 147.174,
+        "p99": 154.721,
+        "max": 156.137,
+        "min": 73.086
+      },
+      "prompt_build": {
+        "n": 186,
+        "avg": 0.03,
+        "p50": 0.027,
+        "p95": 0.047,
+        "p99": 0.08,
+        "max": 0.08,
+        "min": 0.014
+      },
+      "time_to_first_token": {
+        "n": 198,
+        "avg": 507.603,
+        "p50": 517.15,
+        "p95": 707.979,
+        "p99": 983.603,
+        "max": 1909.095,
+        "min": 242.768
+      },
+      "generation_total": {
+        "n": 186,
+        "avg": 2364.903,
+        "p50": 1924.496,
+        "p95": 5354.481,
+        "p99": 7332.872,
+        "max": 7420.01,
+        "min": 250.302
+      },
+      "postprocessing": {
+        "n": 186,
+        "avg": 1.452,
+        "p50": 1.313,
+        "p95": 3.071,
+        "p99": 4.684,
+        "max": 5.209,
+        "min": 0.076
+      },
+      "total": {
+        "n": 198,
+        "avg": 2488.395,
+        "p50": 2073.155,
+        "p95": 5649.416,
+        "p99": 7468.096,
+        "max": 7542.301,
+        "min": 242.988
+      }
+    },
+    "failures": 0,
+    "no_cache": true
+  }
+}

@@ -1,0 +1,1347 @@
+{
+  "hardware": {
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_logical_cores": 4,
+    "gpus": [
+      {
+        "name": "Tesla T4",
+        "memory_total": "15360 MiB",
+        "driver": "580.178.04"
+      },
+      {
+        "name": "Tesla T4",
+        "memory_total": "15360 MiB",
+        "driver": "580.178.04"
+      }
+    ],
+    "ram_total_gb": 33.7
+  },
+  "slo_ms": 4000,
+  "duration_s": 60.0,
+  "no_cache": true,
+  "levels": [
+    {
+      "mode": "quick_search",
+      "users": 1,
+      "duration_s": 60.0,
+      "requests": 9213,
+      "throughput_qps": 153.535,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 9213,
+        "avg": 6.506,
+        "p50": 6.685,
+        "p95": 8.878,
+        "p99": 10.019,
+        "max": 34.162,
+        "min": 2.612
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "per_mode": {
+        "quick_search": {
+          "latency_ms": {
+            "n": 9213,
+            "avg": 6.506,
+            "p50": 6.685,
+            "p95": 8.878,
+            "p99": 10.019,
+            "max": 34.162,
+            "min": 2.612
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 9213
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.2,
+        "mean_gb": 25.2,
+        "util_mean_pct": 0.0
+      },
+      "host_memory": {
+        "system_used_gb": 21.1
+      }
+    },
+    {
+      "mode": "quick_search",
+      "users": 2,
+      "duration_s": 60.0,
+      "requests": 11094,
+      "throughput_qps": 184.866,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 11094,
+        "avg": 10.811,
+        "p50": 10.71,
+        "p95": 14.334,
+        "p99": 16.404,
+        "max": 28.914,
+        "min": 4.095
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "per_mode": {
+        "quick_search": {
+          "latency_ms": {
+            "n": 11094,
+            "avg": 10.811,
+            "p50": 10.71,
+            "p95": 14.334,
+            "p99": 16.404,
+            "max": 28.914,
+            "min": 4.095
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 11094
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.2,
+        "mean_gb": 25.2,
+        "util_mean_pct": 0.0
+      },
+      "host_memory": {
+        "system_used_gb": 21.1
+      }
+    },
+    {
+      "mode": "quick_search",
+      "users": 4,
+      "duration_s": 60.0,
+      "requests": 9799,
+      "throughput_qps": 163.279,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 9799,
+        "avg": 24.486,
+        "p50": 24.313,
+        "p95": 30.787,
+        "p99": 34.939,
+        "max": 59.585,
+        "min": 9.402
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "per_mode": {
+        "quick_search": {
+          "latency_ms": {
+            "n": 9799,
+            "avg": 24.486,
+            "p50": 24.313,
+            "p95": 30.787,
+            "p99": 34.939,
+            "max": 59.585,
+            "min": 9.402
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 9799
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.2,
+        "mean_gb": 25.2,
+        "util_mean_pct": 0.0
+      },
+      "host_memory": {
+        "system_used_gb": 21.11
+      }
+    },
+    {
+      "mode": "quick_search",
+      "users": 8,
+      "duration_s": 60.0,
+      "requests": 9665,
+      "throughput_qps": 160.986,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 9665,
+        "avg": 49.67,
+        "p50": 49.278,
+        "p95": 59.745,
+        "p99": 66.215,
+        "max": 89.987,
+        "min": 20.537
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "per_mode": {
+        "quick_search": {
+          "latency_ms": {
+            "n": 9665,
+            "avg": 49.67,
+            "p50": 49.278,
+            "p95": 59.745,
+            "p99": 66.215,
+            "max": 89.987,
+            "min": 20.537
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 9665
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.2,
+        "mean_gb": 25.2,
+        "util_mean_pct": 0.0
+      },
+      "host_memory": {
+        "system_used_gb": 21.11
+      }
+    },
+    {
+      "mode": "quick_search",
+      "users": 16,
+      "duration_s": 60.1,
+      "requests": 9347,
+      "throughput_qps": 155.579,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 9347,
+        "avg": 102.757,
+        "p50": 100.897,
+        "p95": 118.0,
+        "p99": 131.191,
+        "max": 718.673,
+        "min": 18.599
+      },
+      "ttft_ms": {
+        "n": 0
+      },
+      "per_mode": {
+        "quick_search": {
+          "latency_ms": {
+            "n": 9347,
+            "avg": 102.757,
+            "p50": 100.897,
+            "p95": 118.0,
+            "p99": 131.191,
+            "max": 718.673,
+            "min": 18.599
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 9347
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.2,
+        "mean_gb": 25.2,
+        "util_mean_pct": 0.0
+      },
+      "host_memory": {
+        "system_used_gb": 21.12
+      }
+    },
+    {
+      "mode": "smart_ai_search",
+      "users": 1,
+      "duration_s": 61.5,
+      "requests": 34,
+      "throughput_qps": 0.553,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 34,
+        "avg": 1808.399,
+        "p50": 1405.729,
+        "p95": 5040.857,
+        "p99": 5295.873,
+        "max": 5295.873,
+        "min": 124.707
+      },
+      "ttft_ms": {
+        "n": 34,
+        "avg": 354.716,
+        "p50": 362.016,
+        "p95": 502.15,
+        "p99": 527.169,
+        "max": 527.169,
+        "min": 124.368
+      },
+      "per_mode": {
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 34,
+            "avg": 1808.399,
+            "p50": 1405.729,
+            "p95": 5040.857,
+            "p99": 5295.873,
+            "max": 5295.873,
+            "min": 124.707
+          },
+          "ttft_ms": {
+            "n": 34,
+            "avg": 354.716,
+            "p50": 362.016,
+            "p95": 502.15,
+            "p99": 527.169,
+            "max": 527.169,
+            "min": 124.368
+          },
+          "n": 34
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.2,
+        "mean_gb": 25.2,
+        "util_mean_pct": 90.5
+      },
+      "host_memory": {
+        "system_used_gb": 21.12
+      }
+    },
+    {
+      "mode": "smart_ai_search",
+      "users": 2,
+      "duration_s": 60.7,
+      "requests": 61,
+      "throughput_qps": 1.004,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 61,
+        "avg": 1981.546,
+        "p50": 1763.773,
+        "p95": 5426.807,
+        "p99": 6051.549,
+        "max": 6051.549,
+        "min": 91.198
+      },
+      "ttft_ms": {
+        "n": 61,
+        "avg": 406.238,
+        "p50": 427.377,
+        "p95": 586.633,
+        "p99": 738.709,
+        "max": 738.709,
+        "min": 90.856
+      },
+      "per_mode": {
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 61,
+            "avg": 1981.546,
+            "p50": 1763.773,
+            "p95": 5426.807,
+            "p99": 6051.549,
+            "max": 6051.549,
+            "min": 91.198
+          },
+          "ttft_ms": {
+            "n": 61,
+            "avg": 406.238,
+            "p50": 427.377,
+            "p95": 586.633,
+            "p99": 738.709,
+            "max": 738.709,
+            "min": 90.856
+          },
+          "n": 61
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.22,
+        "mean_gb": 25.22,
+        "util_mean_pct": 95.7
+      },
+      "host_memory": {
+        "system_used_gb": 21.12
+      }
+    },
+    {
+      "mode": "smart_ai_search",
+      "users": 4,
+      "duration_s": 61.5,
+      "requests": 91,
+      "throughput_qps": 1.48,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 91,
+        "avg": 2672.549,
+        "p50": 2302.195,
+        "p95": 6824.591,
+        "p99": 10266.445,
+        "max": 10266.445,
+        "min": 83.05
+      },
+      "ttft_ms": {
+        "n": 91,
+        "avg": 495.225,
+        "p50": 447.677,
+        "p95": 895.463,
+        "p99": 1307.05,
+        "max": 1307.05,
+        "min": 82.654
+      },
+      "per_mode": {
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 91,
+            "avg": 2672.549,
+            "p50": 2302.195,
+            "p95": 6824.591,
+            "p99": 10266.445,
+            "max": 10266.445,
+            "min": 83.05
+          },
+          "ttft_ms": {
+            "n": 91,
+            "avg": 495.225,
+            "p50": 447.677,
+            "p95": 895.463,
+            "p99": 1307.05,
+            "max": 1307.05,
+            "min": 82.654
+          },
+          "n": 91
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 25.96,
+        "mean_gb": 25.95,
+        "util_mean_pct": 96.2
+      },
+      "host_memory": {
+        "system_used_gb": 21.13
+      }
+    },
+    {
+      "mode": "smart_ai_search",
+      "users": 8,
+      "duration_s": 63.9,
+      "requests": 119,
+      "throughput_qps": 1.862,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 119,
+        "avg": 4139.094,
+        "p50": 3280.212,
+        "p95": 10972.855,
+        "p99": 13669.223,
+        "max": 14360.021,
+        "min": 82.495
+      },
+      "ttft_ms": {
+        "n": 119,
+        "avg": 617.888,
+        "p50": 524.92,
+        "p95": 1948.125,
+        "p99": 2494.521,
+        "max": 2494.656,
+        "min": 82.007
+      },
+      "per_mode": {
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 119,
+            "avg": 4139.094,
+            "p50": 3280.212,
+            "p95": 10972.855,
+            "p99": 13669.223,
+            "max": 14360.021,
+            "min": 82.495
+          },
+          "ttft_ms": {
+            "n": 119,
+            "avg": 617.888,
+            "p50": 524.92,
+            "p95": 1948.125,
+            "p99": 2494.521,
+            "max": 2494.656,
+            "min": 82.007
+          },
+          "n": 119
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.05,
+        "mean_gb": 26.05,
+        "util_mean_pct": 96.3
+      },
+      "host_memory": {
+        "system_used_gb": 21.13
+      }
+    },
+    {
+      "mode": "smart_ai_search",
+      "users": 16,
+      "duration_s": 62.9,
+      "requests": 148,
+      "throughput_qps": 2.351,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 148,
+        "avg": 6617.684,
+        "p50": 5128.194,
+        "p95": 17124.677,
+        "p99": 22751.56,
+        "max": 23096.689,
+        "min": 115.833
+      },
+      "ttft_ms": {
+        "n": 148,
+        "avg": 1170.13,
+        "p50": 791.491,
+        "p95": 3798.926,
+        "p99": 5055.026,
+        "max": 5113.999,
+        "min": 115.074
+      },
+      "per_mode": {
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 148,
+            "avg": 6617.684,
+            "p50": 5128.194,
+            "p95": 17124.677,
+            "p99": 22751.56,
+            "max": 23096.689,
+            "min": 115.833
+          },
+          "ttft_ms": {
+            "n": 148,
+            "avg": 1170.13,
+            "p50": 791.491,
+            "p95": 3798.926,
+            "p99": 5055.026,
+            "max": 5113.999,
+            "min": 115.074
+          },
+          "n": 148
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.28,
+        "mean_gb": 26.27,
+        "util_mean_pct": 96.2
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "interactive",
+      "users": 1,
+      "duration_s": 63.5,
+      "requests": 25,
+      "throughput_qps": 0.394,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 25,
+        "avg": 2540.849,
+        "p50": 2061.146,
+        "p95": 5832.138,
+        "p99": 7600.491,
+        "max": 7600.491,
+        "min": 359.685
+      },
+      "ttft_ms": {
+        "n": 25,
+        "avg": 540.971,
+        "p50": 550.972,
+        "p95": 726.777,
+        "p99": 733.962,
+        "max": 733.962,
+        "min": 306.202
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 25,
+            "avg": 2540.849,
+            "p50": 2061.146,
+            "p95": 5832.138,
+            "p99": 7600.491,
+            "max": 7600.491,
+            "min": 359.685
+          },
+          "ttft_ms": {
+            "n": 25,
+            "avg": 540.971,
+            "p50": 550.972,
+            "p95": 726.777,
+            "p99": 733.962,
+            "max": 733.962,
+            "min": 306.202
+          },
+          "n": 25
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.28,
+        "mean_gb": 26.28,
+        "util_mean_pct": 92.5
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "interactive",
+      "users": 2,
+      "duration_s": 65.5,
+      "requests": 41,
+      "throughput_qps": 0.626,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 41,
+        "avg": 3125.926,
+        "p50": 2971.555,
+        "p95": 7161.382,
+        "p99": 7671.334,
+        "max": 7671.334,
+        "min": 339.849
+      },
+      "ttft_ms": {
+        "n": 41,
+        "avg": 608.41,
+        "p50": 598.621,
+        "p95": 818.165,
+        "p99": 973.322,
+        "max": 973.322,
+        "min": 329.42
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 41,
+            "avg": 3125.926,
+            "p50": 2971.555,
+            "p95": 7161.382,
+            "p99": 7671.334,
+            "max": 7671.334,
+            "min": 339.849
+          },
+          "ttft_ms": {
+            "n": 41,
+            "avg": 608.41,
+            "p50": 598.621,
+            "p95": 818.165,
+            "p99": 973.322,
+            "max": 973.322,
+            "min": 329.42
+          },
+          "n": 41
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.28,
+        "mean_gb": 26.28,
+        "util_mean_pct": 96.2
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "interactive",
+      "users": 4,
+      "duration_s": 65.3,
+      "requests": 75,
+      "throughput_qps": 1.149,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 75,
+        "avg": 3387.918,
+        "p50": 2678.312,
+        "p95": 7404.819,
+        "p99": 9816.124,
+        "max": 9816.124,
+        "min": 267.719
+      },
+      "ttft_ms": {
+        "n": 75,
+        "avg": 714.752,
+        "p50": 627.446,
+        "p95": 1381.658,
+        "p99": 1508.235,
+        "max": 1508.235,
+        "min": 267.327
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 75,
+            "avg": 3387.918,
+            "p50": 2678.312,
+            "p95": 7404.819,
+            "p99": 9816.124,
+            "max": 9816.124,
+            "min": 267.719
+          },
+          "ttft_ms": {
+            "n": 75,
+            "avg": 714.752,
+            "p50": 627.446,
+            "p95": 1381.658,
+            "p99": 1508.235,
+            "max": 1508.235,
+            "min": 267.327
+          },
+          "n": 75
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.28,
+        "mean_gb": 26.28,
+        "util_mean_pct": 96.4
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "interactive",
+      "users": 8,
+      "duration_s": 63.3,
+      "requests": 112,
+      "throughput_qps": 1.77,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 112,
+        "avg": 4417.568,
+        "p50": 3227.466,
+        "p95": 9302.385,
+        "p99": 13940.85,
+        "max": 15133.139,
+        "min": 308.55
+      },
+      "ttft_ms": {
+        "n": 112,
+        "avg": 960.621,
+        "p50": 801.75,
+        "p95": 2699.568,
+        "p99": 2700.93,
+        "max": 2701.525,
+        "min": 308.207
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 112,
+            "avg": 4417.568,
+            "p50": 3227.466,
+            "p95": 9302.385,
+            "p99": 13940.85,
+            "max": 15133.139,
+            "min": 308.55
+          },
+          "ttft_ms": {
+            "n": 112,
+            "avg": 960.621,
+            "p50": 801.75,
+            "p95": 2699.568,
+            "p99": 2700.93,
+            "max": 2701.525,
+            "min": 308.207
+          },
+          "n": 112
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.28,
+        "mean_gb": 26.28,
+        "util_mean_pct": 96.5
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "interactive",
+      "users": 16,
+      "duration_s": 67.7,
+      "requests": 148,
+      "throughput_qps": 2.187,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 148,
+        "avg": 6880.41,
+        "p50": 5944.414,
+        "p95": 14384.582,
+        "p99": 20753.642,
+        "max": 23853.281,
+        "min": 262.795
+      },
+      "ttft_ms": {
+        "n": 148,
+        "avg": 1514.758,
+        "p50": 1127.01,
+        "p95": 3939.604,
+        "p99": 4856.13,
+        "max": 4856.557,
+        "min": 262.43
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 148,
+            "avg": 6880.41,
+            "p50": 5944.414,
+            "p95": 14384.582,
+            "p99": 20753.642,
+            "max": 23853.281,
+            "min": 262.795
+          },
+          "ttft_ms": {
+            "n": 148,
+            "avg": 1514.758,
+            "p50": 1127.01,
+            "p95": 3939.604,
+            "p99": 4856.13,
+            "max": 4856.557,
+            "min": 262.43
+          },
+          "n": 148
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.46,
+        "mean_gb": 26.42,
+        "util_mean_pct": 97.0
+      },
+      "host_memory": {
+        "system_used_gb": 21.15
+      }
+    },
+    {
+      "mode": "mixed",
+      "users": 1,
+      "duration_s": 62.6,
+      "requests": 77,
+      "throughput_qps": 1.231,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 77,
+        "avg": 812.464,
+        "p50": 8.943,
+        "p95": 5075.854,
+        "p99": 7412.835,
+        "max": 7412.835,
+        "min": 3.249
+      },
+      "ttft_ms": {
+        "n": 29,
+        "avg": 410.856,
+        "p50": 386.555,
+        "p95": 594.667,
+        "p99": 681.042,
+        "max": 681.042,
+        "min": 101.049
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 4,
+            "avg": 1954.098,
+            "p50": 1567.128,
+            "p95": 2739.358,
+            "p99": 2739.358,
+            "max": 2739.358,
+            "min": 1331.268
+          },
+          "ttft_ms": {
+            "n": 4,
+            "avg": 525.796,
+            "p50": 463.571,
+            "p95": 681.042,
+            "p99": 681.042,
+            "max": 681.042,
+            "min": 363.905
+          },
+          "n": 4
+        },
+        "quick_search": {
+          "latency_ms": {
+            "n": 48,
+            "avg": 7.644,
+            "p50": 7.427,
+            "p95": 11.913,
+            "p99": 15.311,
+            "max": 15.311,
+            "min": 3.249
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 48
+        },
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 25,
+            "avg": 2175.056,
+            "p50": 1483.815,
+            "p95": 5627.244,
+            "p99": 7412.835,
+            "max": 7412.835,
+            "min": 101.604
+          },
+          "ttft_ms": {
+            "n": 25,
+            "avg": 392.466,
+            "p50": 384.67,
+            "p95": 532.276,
+            "p99": 571.479,
+            "max": 571.479,
+            "min": 101.049
+          },
+          "n": 25
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.46,
+        "mean_gb": 26.46,
+        "util_mean_pct": 92.2
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "mixed",
+      "users": 2,
+      "duration_s": 63.0,
+      "requests": 143,
+      "throughput_qps": 2.269,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 143,
+        "avg": 874.353,
+        "p50": 10.289,
+        "p95": 4462.11,
+        "p99": 6645.558,
+        "max": 8523.611,
+        "min": 3.549
+      },
+      "ttft_ms": {
+        "n": 54,
+        "avg": 455.767,
+        "p50": 433.144,
+        "p95": 702.473,
+        "p99": 819.866,
+        "max": 819.866,
+        "min": 94.477
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 10,
+            "avg": 2750.856,
+            "p50": 1952.349,
+            "p95": 8523.611,
+            "p99": 8523.611,
+            "max": 8523.611,
+            "min": 256.42
+          },
+          "ttft_ms": {
+            "n": 10,
+            "avg": 547.836,
+            "p50": 499.722,
+            "p95": 819.866,
+            "p99": 819.866,
+            "max": 819.866,
+            "min": 256.031
+          },
+          "n": 10
+        },
+        "quick_search": {
+          "latency_ms": {
+            "n": 89,
+            "avg": 8.345,
+            "p50": 8.075,
+            "p95": 12.848,
+            "p99": 17.663,
+            "max": 17.663,
+            "min": 3.549
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 89
+        },
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 44,
+            "avg": 2199.572,
+            "p50": 1602.223,
+            "p95": 5528.089,
+            "p99": 6645.558,
+            "max": 6645.558,
+            "min": 95.237
+          },
+          "ttft_ms": {
+            "n": 44,
+            "avg": 434.843,
+            "p50": 421.041,
+            "p95": 601.848,
+            "p99": 702.473,
+            "max": 702.473,
+            "min": 94.477
+          },
+          "n": 44
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.46,
+        "mean_gb": 26.46,
+        "util_mean_pct": 96.2
+      },
+      "host_memory": {
+        "system_used_gb": 21.15
+      }
+    },
+    {
+      "mode": "mixed",
+      "users": 4,
+      "duration_s": 62.9,
+      "requests": 226,
+      "throughput_qps": 3.591,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 226,
+        "avg": 1094.347,
+        "p50": 13.992,
+        "p95": 6105.289,
+        "p99": 9049.696,
+        "max": 10250.277,
+        "min": 3.982
+      },
+      "ttft_ms": {
+        "n": 84,
+        "avg": 523.936,
+        "p50": 491.705,
+        "p95": 936.621,
+        "p99": 1391.686,
+        "max": 1391.686,
+        "min": 86.119
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 15,
+            "avg": 3659.254,
+            "p50": 2120.053,
+            "p95": 10250.277,
+            "p99": 10250.277,
+            "max": 10250.277,
+            "min": 573.861
+          },
+          "ttft_ms": {
+            "n": 15,
+            "avg": 599.953,
+            "p50": 597.335,
+            "p95": 1391.686,
+            "p99": 1391.686,
+            "max": 1391.686,
+            "min": 311.111
+          },
+          "n": 15
+        },
+        "quick_search": {
+          "latency_ms": {
+            "n": 142,
+            "avg": 11.296,
+            "p50": 8.702,
+            "p95": 28.06,
+            "p99": 34.621,
+            "max": 37.27,
+            "min": 3.982
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 142
+        },
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 69,
+            "avg": 2765.648,
+            "p50": 2146.359,
+            "p95": 7652.97,
+            "p99": 9049.696,
+            "max": 9049.696,
+            "min": 86.615
+          },
+          "ttft_ms": {
+            "n": 69,
+            "avg": 507.41,
+            "p50": 480.046,
+            "p95": 936.621,
+            "p99": 1081.549,
+            "max": 1081.549,
+            "min": 86.119
+          },
+          "n": 69
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.46,
+        "mean_gb": 26.46,
+        "util_mean_pct": 96.4
+      },
+      "host_memory": {
+        "system_used_gb": 21.15
+      }
+    },
+    {
+      "mode": "mixed",
+      "users": 8,
+      "duration_s": 62.7,
+      "requests": 312,
+      "throughput_qps": 4.973,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 312,
+        "avg": 1581.924,
+        "p50": 17.765,
+        "p95": 7962.839,
+        "p99": 12817.647,
+        "max": 14262.156,
+        "min": 3.727
+      },
+      "ttft_ms": {
+        "n": 119,
+        "avg": 715.009,
+        "p50": 587.874,
+        "p95": 1418.892,
+        "p99": 2333.341,
+        "max": 2376.174,
+        "min": 90.683
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 30,
+            "avg": 4751.249,
+            "p50": 2504.529,
+            "p95": 13880.346,
+            "p99": 14262.156,
+            "max": 14262.156,
+            "min": 308.268
+          },
+          "ttft_ms": {
+            "n": 30,
+            "avg": 790.123,
+            "p50": 618.168,
+            "p95": 1325.975,
+            "p99": 2211.264,
+            "max": 2211.264,
+            "min": 307.748
+          },
+          "n": 30
+        },
+        "quick_search": {
+          "latency_ms": {
+            "n": 193,
+            "avg": 17.769,
+            "p50": 9.813,
+            "p95": 80.767,
+            "p99": 123.415,
+            "max": 124.057,
+            "min": 3.727
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 193
+        },
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 89,
+            "avg": 3905.542,
+            "p50": 3098.546,
+            "p95": 9823.29,
+            "p99": 13494.715,
+            "max": 13494.715,
+            "min": 91.318
+          },
+          "ttft_ms": {
+            "n": 89,
+            "avg": 689.69,
+            "p50": 572.915,
+            "p95": 1418.892,
+            "p99": 2376.174,
+            "max": 2376.174,
+            "min": 90.683
+          },
+          "n": 89
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.46,
+        "mean_gb": 26.46,
+        "util_mean_pct": 96.4
+      },
+      "host_memory": {
+        "system_used_gb": 21.14
+      }
+    },
+    {
+      "mode": "mixed",
+      "users": 16,
+      "duration_s": 65.5,
+      "requests": 389,
+      "throughput_qps": 5.943,
+      "cache_hit_rate": 0.0,
+      "failure_rate": 0.0,
+      "failures": {},
+      "latency_ms": {
+        "n": 389,
+        "avg": 2551.913,
+        "p50": 29.377,
+        "p95": 12566.296,
+        "p99": 19512.729,
+        "max": 22452.035,
+        "min": 3.699
+      },
+      "ttft_ms": {
+        "n": 145,
+        "avg": 1076.948,
+        "p50": 812.415,
+        "p95": 3531.857,
+        "p99": 3940.0,
+        "max": 4522.284,
+        "min": 89.773
+      },
+      "per_mode": {
+        "interactive": {
+          "latency_ms": {
+            "n": 40,
+            "avg": 7534.857,
+            "p50": 6045.228,
+            "p95": 16400.867,
+            "p99": 22452.035,
+            "max": 22452.035,
+            "min": 434.077
+          },
+          "ttft_ms": {
+            "n": 40,
+            "avg": 1279.44,
+            "p50": 989.977,
+            "p95": 2827.556,
+            "p99": 3940.0,
+            "max": 3940.0,
+            "min": 348.765
+          },
+          "n": 40
+        },
+        "quick_search": {
+          "latency_ms": {
+            "n": 244,
+            "avg": 42.173,
+            "p50": 13.026,
+            "p95": 304.88,
+            "p99": 317.604,
+            "max": 332.111,
+            "min": 3.699
+          },
+          "ttft_ms": {
+            "n": 0
+          },
+          "n": 244
+        },
+        "smart_ai_search": {
+          "latency_ms": {
+            "n": 105,
+            "avg": 6485.806,
+            "p50": 5137.259,
+            "p95": 15191.208,
+            "p99": 19938.516,
+            "max": 21282.669,
+            "min": 90.316
+          },
+          "ttft_ms": {
+            "n": 105,
+            "avg": 999.808,
+            "p50": 717.118,
+            "p95": 3531.857,
+            "p99": 3932.949,
+            "max": 4522.284,
+            "min": 89.773
+          },
+          "n": 105
+        }
+      },
+      "gpu_memory": {
+        "available": true,
+        "peak_gb": 26.46,
+        "mean_gb": 26.46,
+        "util_mean_pct": 96.7
+      },
+      "host_memory": {
+        "system_used_gb": 21.15
+      }
+    }
+  ],
+  "knee": null
+}

@@ -1,0 +1,76 @@
+{
+  "task": "generator",
+  "config": {
+    "base_model": "Qwen/Qwen3-4B",
+    "output_dir": "models/hams-qwen3-rag-lora",
+    "hub_model_id": "hams-qwen3-rag-lora",
+    "train_file": "data/sft/generator_train.jsonl",
+    "eval_file": "data/sft/generator_validation.jsonl",
+    "quantization": "4bit",
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "max_length": 3072,
+    "epochs": 2,
+    "batch_size": 1,
+    "grad_accum": 16,
+    "learning_rate": 0.0002,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "eval_steps": 50,
+    "save_steps": 50,
+    "save_total_limit": 2,
+    "optim": "paged_adamw_8bit",
+    "seed": 42,
+    "hf_namespace": "AndrOidBB7",
+    "preset": "t4"
+  },
+  "hardware": {
+    "gpu": "Tesla T4",
+    "vram_gb": 15.6,
+    "count": 1,
+    "bf16": false,
+    "fp16": true
+  },
+  "train_minutes": 95.9,
+  "train_rows": 804,
+  "final_eval": {
+    "eval_loss": 0.5062348246574402,
+    "eval_runtime": 126.9767,
+    "eval_samples_per_second": 0.921,
+    "eval_steps_per_second": 0.921
+  },
+  "samples": [
+    {
+      "target": "NOT_FOUND",
+      "output": "خصم 10% للطلبات من 5000 ريال إلى 10000 ريال، وخصم 15% للطلبات فوق 10000 ريال. [1]"
+    },
+    {
+      "target": "NOT_FOUND",
+      "output": "الطلبات من 5000 ريال إلى 10000 ريال تمنح خصومات من 10% إلى 15%. [1]"
+    },
+    {
+      "target": "Minimum of 200 units of a single product or 5000 SAR. [4]",
+      "output": "Bulk orders start at 200 units of a single product or 5000 SAR as a minimum order value. [4]"
+    },
+    {
+      "target": "Minimum of 200 units of a single product or 5000 SAR. [3]",
+      "output": "Bulk orders start at 200 units of a single product or 5000 SAR. [3]"
+    },
+    {
+      "target": "NOT_FOUND",
+      "output": "خصم 10% للطلبات من 5000 ريالًا إلى 10000 ريالًا، وخصم 15% للطلبات فوق 10000 ريالًا. [1]"
+    }
+  ]
+}
