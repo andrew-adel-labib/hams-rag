@@ -224,30 +224,71 @@ async def http_mode(api, mode, queries, convs, iterations, warmup):
             "no_cache": True}
 
 
+def _settings_md(st: dict) -> list[str]:
+    r = st.get("retrieval", {})
+    ch = st.get("chunking", {})
+    return [
+        f"- Profile `{st.get('profile')}`; answer cache off for in-process runs; HTTP runs send `no_cache`.",
+        f"- Retrieval: BM25 top {r.get('bm25_top_k')} + dense top {r.get('dense_top_k')} per leg, RRF k={r.get('rrf_k')}"
+        f" (weights dense {r.get('dense_weight')} / BM25 {r.get('bm25_weight')}), rerank top {r.get('rerank_top_k')},"
+        f" final top {r.get('final_top_k')} passed to the LLM.",
+        f"- Context budget: {r.get('context_token_budget')} tokens in total, {r.get('per_chunk_token_budget')} per chunk;"
+        f" answer cap {st.get('llm_max_tokens')} tokens.",
+        f"- Batching: one query per request; the reranker scores all {r.get('rerank_top_k')} candidates of a query"
+        f" in one batch; vLLM batches concurrent requests continuously.",
+        f"- Streaming: {st.get('streaming')} (TTFT = first answer token at the client).",
+        f"- Chunking: {ch.get('target_words')} target / {ch.get('max_words')} max words, {ch.get('overlap_words')} overlap.",
+        f"- Maximum input length tested: {st.get('longest_query_chars')} characters"
+        + (f" (\"{st['longest_query']}\")" if st.get("longest_query") else "") + ".",
+        f"- Benchmark process memory (RSS): {st.get('process_rss_mb')} MB.",
+    ]
+
+
 def to_md(report: dict) -> str:
-    lines = ["# Latency report", "", f"Hardware: `{json.dumps(report.get('hardware', {}))}`", ""]
+    """Markdown view of a latency JSON (also: python scripts/benchmark_latency.py --render FILE.json)."""
+    lines = ["# Latency report", "", f"Hardware: `{json.dumps(report.get('hardware', {}))}`", "",
+             "All values in milliseconds; `n` = measured requests (warm-up excluded).", ""]
+    if isinstance(report.get("settings"), dict):
+        lines += ["## Settings", "", *_settings_md(report["settings"]), ""]
     for key, r in report.items():
-        if key in ("hardware",) or not isinstance(r, dict):
+        if key in ("hardware", "settings") or not isinstance(r, dict):
             continue
         lines += [f"## {key}", ""]
-        stages = r.get("stages_ms") or r.get("answered", {}).get("stages_ms") or r.get("server_stages_ms") or {}
+        answered = r.get("answered", {})
+        stages = r.get("stages_ms") or answered.get("stages_ms") or r.get("server_stages_ms") or {}
         if r.get("client_total_ms"):
             ct, tt = r["client_total_ms"], r.get("client_ttft_ms", {})
-            lines.append(f"Client end-to-end: avg {ct.get('avg')} · p50 {ct.get('p50')} · p95 {ct.get('p95')} · max {ct.get('max')} ms"
-                         + (f"; client TTFT p95 {tt.get('p95')} ms" if tt.get("n") else "") + f"; failures {r.get('failures', 0)}")
+            lines.append(f"Client end-to-end (n={ct.get('n')}): avg {ct.get('avg')} · p50 {ct.get('p50')} · "
+                         f"p95 {ct.get('p95')} · p99 {ct.get('p99')} · max {ct.get('max')} ms"
+                         + (f"; client TTFT p95 {tt.get('p95')} ms" if tt.get("n") else "")
+                         + f"; failures {r.get('failures', 0)}")
+            lines.append("")
+        gate = r.get("abstained_at_gate")
+        if isinstance(gate, dict) and gate.get("n"):
+            tot = gate.get("stages_ms", {}).get("total", {})
+            lines.append(f"Answered: n={answered.get('n')}. Abstained at the relevance gate (no LLM call): "
+                         f"n={gate.get('n')}, total p95 {tot.get('p95')} ms.")
             lines.append("")
         if stages:
-            lines += ["| Stage | avg | p50 | p95 | max |", "|---|---|---|---|---|"]
-            for st, s in stages.items():
-                lines.append(f"| {st} | {s.get('avg')} | {s.get('p50')} | {s.get('p95')} | {s.get('max')} |")
+            lines += ["| Stage | n | avg | p50 | p95 | p99 | max |", "|---|---|---|---|---|---|---|"]
+            for st, v in stages.items():
+                lines.append(f"| {st} | {v.get('n')} | {v.get('avg')} | {v.get('p50')} | {v.get('p95')} | "
+                             f"{v.get('p99')} | {v.get('max')} |")
             lines.append("")
-        for sw in r.get("topk_sweep", []):
-            lines.append(f"- retrieve {sw['top_k_retrieved_per_leg']}/leg, rerank {sw['top_k_reranked']}: "
-                         f"p95 {sw['retrieval_plus_rerank_ms']['p95']} ms")
-        for cs in r.get("corpus_scaling", []):
-            lines.append(f"- corpus {cs['corpus_chunks']}: quick p95 {cs['quick_search_ms']['p95']} ms"
-                         + (f", retrieval+rerank p95 {cs['retrieval_plus_rerank_ms']['p95']} ms" if 'retrieval_plus_rerank_ms' in cs else ""))
-        lines.append("")
+        if r.get("topk_sweep"):
+            lines += ["Latency vs top-k (retrieval + rerank, p95 ms):", "",
+                      "| Retrieved per leg | Reranked | p95 ms |", "|---|---|---|"]
+            for sw in r["topk_sweep"]:
+                lines.append(f"| {sw['top_k_retrieved_per_leg']} | {sw['top_k_reranked']} | "
+                             f"{sw['retrieval_plus_rerank_ms']['p95']} |")
+            lines.append("")
+        if r.get("corpus_scaling"):
+            lines += ["Latency vs corpus size (p95 ms):", "",
+                      "| Chunks | Quick Search | Retrieval + rerank |", "|---|---|---|"]
+            for cs in r["corpus_scaling"]:
+                rr = cs.get("retrieval_plus_rerank_ms", {}).get("p95", "-")
+                lines.append(f"| {cs['corpus_chunks']} | {cs['quick_search_ms']['p95']} | {rr} |")
+            lines.append("")
     return "\n".join(lines)
 
 
@@ -264,7 +305,12 @@ def main() -> None:
     ap.add_argument("--distractors", default=None, help="jsonl with 'text' (e.g. data/public/miracl_ar_train.jsonl)")
     ap.add_argument("--api", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--render", default=None, help="only rewrite the .md next to an existing latency JSON")
     args = ap.parse_args()
+    if args.render:
+        src = Path(args.render)
+        src.with_suffix(".md").write_text(to_md(json.loads(src.read_text(encoding="utf-8"))), encoding="utf-8")
+        return
 
     settings = load_settings(profile=args.profile)
     settings.cache.enabled = False

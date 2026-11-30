@@ -67,7 +67,7 @@ class InteractiveService:
             await self.sessions.save(session_id, session)
 
         payload = {"mode": "interactive", "session_id": session_id, "turn": turn_no, "query": query,
-                   "query_rewritten": rewritten, "rewrite_skipped": skipped, **{
+                   "rewritten_query": rewritten, "rewrite_skipped": skipped, **{
                        k: v for k, v in final.items() if k not in ("mode", "query", "latency_ms")},
                    "suggested_followups": followups}
         payload["latency_ms"] = {**final["latency_ms"], "total": timer.finish()["total"]}

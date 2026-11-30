@@ -411,7 +411,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["setup", "up", "api", "down", "judge-up", "judge-down", "status", "env"])
     ap.add_argument("--profile", default=os.environ.get("HAMS_PROFILE", "finetuned"),
-                    choices=["base", "finetuned", "mock"])
+                    choices=["base", "finetuned", "ft_retrieval", "mock"])
     args = ap.parse_args()
     handler = {"setup": cmd_setup, "up": cmd_up, "api": cmd_api, "down": cmd_down, "judge-up": cmd_judge_up,
                "judge-down": cmd_judge_down, "status": cmd_status, "env": cmd_env}[args.command]

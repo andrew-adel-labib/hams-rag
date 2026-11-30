@@ -324,6 +324,24 @@ def test_native_merge_mode_serves_merged_fp16_under_the_adapter_names():
     assert native_stack.native_env("finetuned")["HAMS__REWRITER__MODEL"] == "hams-rewriter"
 
 
+def test_ablation_profile_swaps_only_the_generator():
+    ft, ab = native_stack.serving_plan("finetuned"), native_stack.serving_plan("ft_retrieval")
+    assert ab["gen"]["model"] == "Qwen/Qwen3-4B" and ab["gen"]["adapter"] is None
+    assert ab["rewrite"] == ft["rewrite"]
+    env_ft, env_ab = native_stack.native_env("finetuned"), native_stack.native_env("ft_retrieval")
+    assert env_ab["HAMS__LLM__MODEL"] == "Qwen/Qwen3-4B" and env_ft["HAMS__LLM__MODEL"] == "hams-rag"
+    for key in ("HAMS__EMBEDDER__MODEL", "HAMS__RERANKER__MODEL", "HAMS__REWRITER__MODEL"):
+        assert env_ab[key] == env_ft[key]
+    assert env_ab["HAMS_PROFILE"] == "ft_retrieval"
+
+
+def test_judge_can_be_limited_to_one_profile(capsys, monkeypatch):
+    monkeypatch.setattr(tasks, "RESULTS", ROOT / "results")
+    assert tasks.main(["judge-run", "--judge-profiles", "ft_retrieval", "--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "judge_outputs.py --profiles" in out and " base" not in out.split("judge_outputs.py --profiles", 1)[1]
+
+
 def test_native_runtime_lora_mode_keeps_docker_flags(monkeypatch):
     monkeypatch.setitem(native_stack.LAYOUT, "lora", "runtime")
     ft = native_stack.serving_plan("finetuned")

@@ -2,7 +2,7 @@
 
 Layering (later wins):
   1. ``configs/serving_config.yaml``          (base settings)
-  2. ``configs/profiles/<profile>.yaml``        (model choice: base | finetuned | mock)
+  2. ``configs/profiles/<profile>.yaml``        (model choice: base | finetuned | ft_retrieval | mock)
   3. ``configs/calibration_<profile>.yaml``     (reranker calibration + abstention threshold)
   4. environment overrides ``HAMS__SECTION__KEY=value`` (e.g. HAMS__LLM__URL=http://vllm:8000)
 

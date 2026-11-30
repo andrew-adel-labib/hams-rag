@@ -45,7 +45,7 @@ async def run_local(args) -> None:
                 break
             p = await rt.interactive.answer(q, sid)
             sid = p["session_id"]
-            print(f"[turn {p['turn']}] rewritten: {p['query_rewritten']}\n{p['answer']}")
+            print(f"[turn {p['turn']}] rewritten: {p['rewritten_query']}\n{p['answer']}")
             for c in p["citations"]:
                 print(f"   [{c['id']}] {c['doc_id']} p{c['page']} {c['section']}")
             if p["suggested_followups"]:

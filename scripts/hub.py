@@ -61,7 +61,8 @@ def main() -> None:
     elif args.action == "pull-data":
         repo = f"{args.hf_user}/{args.dataset_repo}"
         print(f"{repo} (dataset) -> data/")
-        snapshot_download(repo, repo_type="dataset", local_dir=ROOT / "data", revision=args.revision, token=token)
+        snapshot_download(repo, repo_type="dataset", local_dir=ROOT / "data", revision=args.revision, token=token,
+                          ignore_patterns=[".gitattributes"])
     elif args.action == "pull-results":
         repo = f"{args.hf_user}/{args.results_repo}"
         api = HfApi(token=token)

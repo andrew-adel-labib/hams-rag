@@ -1,0 +1,12 @@
+embedder:
+  model: AndrOidBB7/hams-bge-m3-ft
+  url: http://localhost:8081
+reranker:
+  model: AndrOidBB7/hams-reranker-ft
+  url: http://localhost:8082
+llm:
+  model: Qwen/Qwen3-4B-AWQ
+rewriter:
+  model: hams-rewriter
+vector_store:
+  collection: kb_chunks_ft

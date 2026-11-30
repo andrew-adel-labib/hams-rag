@@ -65,12 +65,12 @@ async def run_interactive(rt, judge, convs):
             sid = p["session_id"]
             s = score_answer(judge, t["query"], p, t["reference_answer"], True, t["language"])
             s["switch_turn"] = prev_lang is not None and prev_lang != t["language"]
-            s["rewrite_chrf"] = sentence_chrf(p["query_rewritten"], t["gold_rewrite"]) if i > 1 else None
+            s["rewrite_chrf"] = sentence_chrf(p["rewritten_query"], t["gold_rewrite"]) if i > 1 else None
             if judge is not None and i > 1:
-                s["rewrite_equivalent"] = float(judge.same_query(p["query_rewritten"], t["gold_rewrite"]))
+                s["rewrite_equivalent"] = float(judge.same_query(p["rewritten_query"], t["gold_rewrite"]))
             rows.append({"id": f"{c['conversation_id']}#{i}", "mode": "interactive", "bucket": t["language"],
                          "tags": ["followup"] if i > 1 else [], "question": t["query"],
-                         "rewritten": p["query_rewritten"], "gold_rewrite": t["gold_rewrite"],
+                         "rewritten": p["rewritten_query"], "gold_rewrite": t["gold_rewrite"],
                          "rewrite_skipped": p["rewrite_skipped"], "answer": p["answer"],
                          "reference": t["reference_answer"], "citations": p["citations"],
                          "contexts": p.get("contexts", []), "gold_chunk_ids": t["gold_chunk_ids"],

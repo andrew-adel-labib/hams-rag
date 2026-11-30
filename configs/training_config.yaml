@@ -1,6 +1,6 @@
 
 seed: 42
-hf_namespace: <hf-user>
+hf_namespace: AndrOidBB7
 
 embedder:
   base_model: BAAI/bge-m3

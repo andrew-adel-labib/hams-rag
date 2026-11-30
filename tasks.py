@@ -34,9 +34,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
-PROFILES = ("base", "finetuned", "mock")
+PROFILES = ("base", "finetuned", "ft_retrieval", "mock")
+SERVING_PROFILES = ("base", "finetuned", "ft_retrieval")
 HUB_REPOS = ("hams-bge-m3-ft", "hams-reranker-ft", "hams-qwen3-rag-lora", "hams-rewriter-lora")
-PROTECTED_RESULTS = {".gitkeep", "optimization_log.md", "error_analysis.md", "human_eval.json"}
+PROTECTED_RESULTS = {".gitkeep", "optimization_log.md", "error_analysis.md", "human_eval.json",
+                     "blind_eval_rater1.csv"}
 PROTECTED_RESULT_DIRS = {"train_logs"}
 COMPOSE_PROFILES = ("cpu", "full", "judge")
 PROFILE_TASKS = {"serve", "index", "calibrate", "prepare", "bench", "bench-retrieval", "bench-generation",
@@ -118,8 +120,8 @@ class Runner:
         return self.o.profile
 
     def serving_profile(self) -> str:
-        if self.profile not in ("base", "finetuned"):
-            raise TaskError(f"this task needs --profile base or --profile finetuned (got '{self.profile}')")
+        if self.profile not in SERVING_PROFILES:
+            raise TaskError(f"this task needs --profile {'|'.join(SERVING_PROFILES)} (got '{self.profile}')")
         return self.profile
 
     def hf_user(self) -> str:
@@ -401,7 +403,7 @@ def native_setup(r: Runner) -> None:
     r.stack("setup")
 
 
-@task("Serving", "start the full GPU stack for --profile base|finetuned and wait until healthy")
+@task("Serving", "start the full GPU stack for --profile base|finetuned|ft_retrieval and wait until healthy")
 def serve(r: Runner) -> None:
     if r.o.native:
         if r.profile == "mock":
@@ -580,12 +582,13 @@ def judge_up(r: Runner) -> None:
     _up(r, ".env.finetuned", "judge")
 
 
-@task("Judge", "score saved outputs of base + finetuned with the running judge (resumable)")
+@task("Judge", "score the saved outputs of every serving profile with the running judge (resumable)")
 def judge_run(r: Runner) -> None:
-    profiles = [p for p in ("base", "finetuned") if (RESULTS / f"generation_outputs_{p}.jsonl").exists()]
+    profiles = [p for p in (r.o.judge_profiles or SERVING_PROFILES)
+                if (RESULTS / f"generation_outputs_{p}.jsonl").exists()]
     if not profiles and not r.o.dry_run:
         raise TaskError("no results/generation_outputs_<profile>.jsonl yet: run bench-generation first")
-    r.py("scripts/judge_outputs.py", "--profiles", *(profiles or ["base", "finetuned"]),
+    r.py("scripts/judge_outputs.py", "--profiles", *(profiles or r.o.judge_profiles or ["base", "finetuned"]),
          *(["--fresh"] if r.o.force else []))
 
 
@@ -620,10 +623,17 @@ def human_score(r: Runner) -> None:
     r.py("human_eval/score.py", "--sheets", *r.o.sheets)
 
 
-@task("Reports", "error analysis + before/after table (after both profiles are benchmarked and judged)")
+@task("Reports", "error analysis, before/after table and the combined reports (after both profiles are judged)")
 def report(r: Runner) -> None:
     r.py("scripts/error_analysis.py", "--profiles", "base", "finetuned")
     r.py("scripts/compare_before_after.py", "--before", "base", "--after", "finetuned")
+    for p in ("base", "finetuned"):
+        if (RESULTS / f"latency_{p}.json").exists():
+            r.py("scripts/benchmark_latency.py", "--render", f"results/latency_{p}.json")
+    r.py("scripts/combine_reports.py", "--before", "base", "--after", "finetuned")
+    r.py("scripts/dataset_card.py")
+    if (RESULTS / "generation_ft_retrieval.json").exists():
+        r.py("scripts/ablation_report.py")
 
 
 @task("Local", "CPU end-to-end check of every stage with deterministic stand-in models (minutes)")
@@ -684,6 +694,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--teacher-url", default="http://localhost:8000/v1")
     ap.add_argument("--teacher-model", default="Qwen/Qwen3-32B-AWQ")
     ap.add_argument("--sheets", nargs="+", default=None, help="filled rater sheets for human-score")
+    ap.add_argument("--judge-profiles", nargs="+", choices=SERVING_PROFILES, default=None,
+                    help="judge / judge-run: only these profiles (default: every profile with saved outputs)")
     ap.add_argument("--duration", type=int, default=120,
                     help="bench-concurrency: seconds per load level and mode (default 120; 60 halves the run)")
     ap.add_argument("--timeout", type=int, default=2400, help="seconds to wait for containers to be healthy")

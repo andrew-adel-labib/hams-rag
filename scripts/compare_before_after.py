@@ -5,7 +5,7 @@
 
 Inputs (results/): retrieval_<profile>.json, generation_<profile>.json, latency_<profile>.json
 (optional: run benchmark_latency.py with --out results/latency_<profile>.json per profile),
-concurrency_report.json, human_eval.json (optional).
+concurrency_<profile>.json, human_eval.json (optional).
 Retrieval rows get paired bootstrap Δ, 95% CI and p-values on per-query metrics.
 Writes results/before_finetuning_metrics.json, after_finetuning_metrics.json, before_after.md.
 """
@@ -131,6 +131,11 @@ def main() -> None:
     add("Smart AI throughput, 16 users (queries/s)", level(cb, "smart_ai_search", 16, "qps"),
         level(ca, "smart_ai_search", 16, "qps"))
     add("GPU memory peak, both GPUs (GB)", peak(cb), peak(ca), lower_is_better=True)
+
+    def host(c):
+        return max((r.get("host_memory", {}).get("system_used_gb", 0) for r in c.get("levels", [])), default=None)
+
+    add("CPU memory: host RAM used, peak, whole VM (GB)", host(cb), host(ca), lower_is_better=True)
 
     (res / "before_finetuning_metrics.json").write_text(json.dumps({r["metric"]: r["before"] for r in rows},
                                                                   ensure_ascii=False, indent=2), encoding="utf-8")

@@ -53,7 +53,7 @@ def test_interactive_sessions(mock_settings):
         sid = p1["session_id"]
         assert sid.startswith("sess_") and p1["turn"] == 1 and p1["rewrite_skipped"]
         p2 = c.post("/v1/search", json={"mode": "interactive", "query": "وكم رسوم التركيب؟", "session_id": sid}).json()
-        assert p2["turn"] == 2 and not p2["rewrite_skipped"] and p2["query_rewritten"] != p2["query"]
+        assert p2["turn"] == 2 and not p2["rewrite_skipped"] and p2["rewritten_query"] != p2["query"]
         assert "suggested_followups" in p2 and "query_rewrite" in p2["latency_ms"]
         assert len(c.get(f"/v1/sessions/{sid}").json()["turns"]) == 2
         assert c.post("/v1/search", json={"mode": "interactive", "query": "x", "session_id": "sess_missing"}).status_code == 404
