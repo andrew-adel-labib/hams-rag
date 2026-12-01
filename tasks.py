@@ -258,9 +258,8 @@ def install_cpu(r: Runner) -> None:
 @task("Setup", "re-lock after editing dependencies and regenerate the pip mirrors (requirements*.txt)")
 def requirements(r: Runner) -> None:
     r.run(["uv", "lock"])
-    header = "# GENERATED from uv.lock - do not edit. Regenerate: uv run tasks.py requirements\n"
     base = ["uv", "export", "--frozen", "--format", "requirements-txt", "--no-hashes", "--no-dev",
-            "--no-emit-project", "-q"]
+            "--no-emit-project", "--no-annotate", "--no-header", "-q"]
     for target, extra in (("requirements.txt", ["--extra", "ml"]), ("requirements/base.txt", [])):
         print(f"\n  > {_quote(base + extra)}  -> {target}")
         if r.o.dry_run:
@@ -269,7 +268,7 @@ def requirements(r: Runner) -> None:
                              text=True, encoding="utf-8")
         if out.returncode:
             raise TaskError(out.stderr.strip())
-        (ROOT / target).write_text(header + out.stdout, encoding="utf-8")
+        (ROOT / target).write_text(out.stdout, encoding="utf-8")
 
 
 @task("Setup", "write your Hugging Face user name into the configs and README (--hf-user NAME)")
