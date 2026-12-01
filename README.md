@@ -1,12 +1,14 @@
 # Hams RAG — Self-hosted Arabic & English RAG for an enterprise knowledge bank
 
+[![CI](https://github.com/andrew-adel-labib/hams-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-adel-labib/hams-rag/actions/workflows/ci.yml)
+
 A fully self-hosted, open-source retrieval-augmented generation system over a bilingual
 (Arabic / English) knowledge bank, with three search modes behind one API:
 
 | Mode | What it does | Models involved |
 |---|---|---|
 | **Quick Search** | BM25 keyword search with Arabic/English analysis; ranked snippets with page and score | none (CPU only) |
-| **Smart AI Search** | Grounded answer with citations; "not found" instead of guessing | fine-tuned BGE-M3 + fine-tuned reranker + Qwen3 (LoRA) |
+| **Smart AI Search** | Grounded answer with citations; "not found" instead of guessing | fine-tuned BGE-M3 + fine-tuned reranker + Qwen3-4B (base in the recommended configuration; LoRA optional, §12) |
 | **Interactive AI Search** | Multi-turn chat with session memory, query rewriting, follow-ups, language switching | same + fine-tuned Qwen3-1.7B rewriter |
 
 | Deliverable | Link |
@@ -25,6 +27,16 @@ All four models and the dataset are public. Results: [`results/before_after.md`]
 base Qwen3-4B generator. An ablation (§12) showed that the fine-tuned retrieval carries the gains and the
 generator LoRA, in its current form, costs answer relevance, citations and abstention. The trade-off is latency:
 the base generator's longer answers put Smart AI p95 above the 4 s target on the T4 (§14).
+
+**Reviewing in five minutes.**
+1. Results: [`results/before_after.md`](results/before_after.md) (table, confidence intervals, conclusion), then
+   [`results/ablation.md`](results/ablation.md) (why the recommended configuration), then §13 for latency.
+2. Code health: the CI badge above (lint + 214 tests on Linux and Windows), or locally
+   `uv sync --frozen && uv run tasks.py check` (CPU only, about a minute).
+3. Try it without a GPU: `uv run tasks.py demo-cpu`, then open http://localhost:8000. Quick Search is the real
+   BM25 engine; the AI modes use deterministic stand-in models.
+4. The full system: `docker compose --env-file .env.ft_retrieval --profile full up -d` on one L4, or the Kaggle
+   notebook on 2× T4 (§7.1). The demo video shows it running.
 
 ---
 
@@ -91,7 +103,8 @@ Without Docker (Kaggle 2× T4) the same services run as processes; see [§7.1](#
   paraphrase, dialect and cross-lingual queries, where BM25 scores near zero (see `results/retrieval_report_*.md`).
 - **One XLM-R vocabulary for embedder and reranker** (BGE-M3 and bge-reranker-v2-m3), so Arabic tokenizes
   identically at both stages.
-- **Three layers against hallucination:** a calibrated reranker gate, a trained `NOT_FOUND` sentinel, and
+- **Three layers against hallucination:** a calibrated reranker gate, a `NOT_FOUND` sentinel (prompted, and
+  trained into the optional generator LoRA), and
   deterministic post-checks (valid citations, numbers present in the cited sources, language drift).
 
 ## 4. Models, licenses and commercial use
@@ -328,7 +341,8 @@ and `total`.
 
 ## 10. Demo
 
-With the stack running (`uv run tasks.py serve`), open http://localhost:8000: the API container serves the
+With the stack running (`uv run tasks.py serve --profile ft_retrieval`, the recommended configuration), open
+http://localhost:8000: the API container serves the
 web UI. The UI lets you pick a mode, ask in Arabic or English
 (right-to-left text is handled automatically), and see streamed answers with clickable citations, the rewritten
 query, follow-up suggestions, a per-stage latency timeline, and document upload. With no GPU at all,
@@ -526,7 +540,8 @@ configs/         serving_config.yaml, training_config.yaml, profiles/{base,finet
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
 demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
 human_eval/      blinded sheet builder + scorer           results/  generated reports only
-tests/           200 tests (CPU, no network, no Docker)
+tests/           214 tests (CPU, no network, no Docker; a few skip when an optional tool is missing)
+.github/         CI: lint + tests on Linux and Windows, dataset hash check
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors
 RUNBOOK.md       step-by-step implementation guide        model_card.md  DATASHEET.md  LICENSES.md  LICENSE (Apache-2.0)
 ```

@@ -118,7 +118,8 @@ suggested queries are in `demo/sample_queries.txt`).
 **Outputs.** `.venv/`; temporary smoke results (removed by `clean`).
 
 > **Acceptance gate 1.** `doctor` ends with *All required checks passed*; `check` reports
-> `200 passed, 12 skipped`; `smoke` ends with *Smoke passed*; the demo answers in both languages with citations.
+> no failures (`202 passed, 12 skipped` on a clean Linux install); `smoke` ends with *Smoke passed*; the demo
+> answers in both languages with citations.
 
 ---
 
@@ -487,7 +488,7 @@ the report header names the judge checkpoint.
    Hugging Face links, and that the dataset in `data/` is the version the results were measured on
    (`python scripts/dataset_card.py --check`).
 3. Record the demo (5–8 minutes) with the fine-tuned stack running, following
-   [`demo/VIDEO_SCRIPT.md`](demo/VIDEO_SCRIPT.md) (on an L4: `uv run tasks.py serve`, web UI at
+   [`demo/VIDEO_SCRIPT.md`](demo/VIDEO_SCRIPT.md) (on an L4: `uv run tasks.py serve --profile ft_retrieval`, web UI at
    <http://localhost:8000>; on Kaggle: the native stack, as described there). Put the link in the README header.
 4. Commit and push.
 
