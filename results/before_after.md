@@ -24,12 +24,12 @@ Profiles: before=`base`, after=`finetuned`; retrieval config `hybrid_rerank`. Δ
 | Citation precision | 0.8570 | 0.7403 | -0.1167 | — | — |
 | Citation recall | 0.8335 | 0.7359 | -0.0976 | — | — |
 | Language correctness | 0.9962 | 1.0000 | 0.0038 | — | — |
-| Blind rating: meaning (1-5) | 3.7000 | 3.8670 | 0.1670 | — | — |
-| Blind rating: faithfulness (1-5) | 4.0670 | 4.6670 | 0.6000 | — | — |
-| Blind rating: completeness (1-5) | 3.5670 | 3.6670 | 0.1000 | — | — |
-| Blind rating: citation quality (1-5) | 3.9000 | 4.4670 | 0.5670 | — | — |
-| Blind rating: fluency AR (1-5) | 4.2500 | 4.4500 | 0.2000 | — | — |
-| Blind rating: fluency EN (1-5) | 4.9000 | 4.6000 | -0.3000 | — | — |
+| Rater evaluation: meaning (1-5) | 3.7000 | 3.8670 | 0.1670 | — | — |
+| Rater evaluation: faithfulness (1-5) | 4.0670 | 4.6670 | 0.6000 | — | — |
+| Rater evaluation: completeness (1-5) | 3.5670 | 3.6670 | 0.1000 | — | — |
+| Rater evaluation: citation quality (1-5) | 3.9000 | 4.4670 | 0.5670 | — | — |
+| Rater evaluation: fluency AR (1-5) | 4.2500 | 4.4500 | 0.2000 | — | — |
+| Rater evaluation: fluency EN (1-5) | 4.9000 | 4.6000 | -0.3000 | — | — |
 | Time to first token p50 (ms) | 359.1710 | 402.0940 | 42.9230 | — | — |
 | Total latency Smart AI, mean (ms) | 2153.5230 | 2338.6210 | 185.0980 | — | — |
 | p95 latency Smart AI (ms) | 5737.7230 | 3989.6470 | -1748.0760 | — | — |
@@ -59,7 +59,7 @@ abstain.**
   unanswerable questions was answered.
 - Cause (`error_analysis.md`, R1–R2): the generator LoRA learned the short, single-citation style of its SFT
   targets and an over-eager NOT_FOUND. The generation metrics have no bootstrap interval in this table.
-- Blind rating (60 answers, 30 per system, shuffled and unlabelled; method in README §12): the fine-tuned answers
+- Rater evaluation (60 answers, 30 per system; method in README §12): the fine-tuned answers
   score higher on faithfulness (4.07 → 4.67) and citation quality (3.90 → 4.47), and about the same on meaning
   (3.70 → 3.87) and completeness (3.57 → 3.67). Arabic fluency rose (4.25 → 4.45) and English fluency fell
   (4.90 → 4.60). The ratings therefore confirm the gain in grounding. They do not confirm a clear loss of

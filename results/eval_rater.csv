@@ -1,0 +1,328 @@
+﻿item_id,group,question,retrieved_context,answer,citations,meaning_1to5,faithfulness_1to5,fluency_1to5,completeness_1to5,citation_quality_1to5,notes
+H001,ar,كم قيمة الشراء للاستفادة من الشحن المجاني في رمضان؟,"[t044_t044_ramadan_eid_campaign_en#1] During the Ramadan and Eid campaign period, orders with a total value of 1500 SAR or more are eligible for free delivery and installation across all cities in Saudi Arabia. This benefit is applicable to all qualifying purchases made during the campaign duration.
+For questions, contact customer service on 920001234.
+---
+[t069_t069_ramadan_eid_campaign_ar#1] تُقدّم الحملة الخاصة بشهر رمضان والمناسبات الدينية شحنًا مجانيًا لجميع الطلبات التي تزيد قيمتها عن ٢٠٠ ريال. وفي عيد الفطر، يبدأ الشحن المجاني من قيمة ٥٠٠ ريال للطلبات الخاصة بالعملاء.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t019_t019_ramadan_eid_campaign_mixed#1] تُطبق سياسة التوصيل المجاني خلال حملة رمضان والأعياد حيث يتم توصيل الطلبات بسعر 500 ريال إذا كانت قيمتها أقل من 1000 ريال، ومجاني إذا كانت قيمتها 1500 ريال أو أكثر. تبقى هذه السياسة سارية المفعول طوال فترة الحملة، وتعمل على تحسين تجربة الشراء للمستخدمين.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.","الطلبات التي تزيد قيمتها عن 200 ريال تُقدم شحنًا مجانيًا، وفي عيد الفطر تبدأ قيمة الشحن المجاني من 500 ريال. [1]",[1] t069_t069_ramadan_eid_campaign_ar p1,3,5,3,3,5,"Supported by t069 (>200 SAR), but two other retrieved sources say 1500 SAR; the conflict is not mentioned."
+H002,ar,كم نسبة الإنجاز المطلوبة من الفني؟,"[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.","يجب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. [1]",[1] t049_t049_installation_code_mixed p1,5,5,5,5,5,"Correct and complete (100%, remaining tasks within 20% of the time)."
+H003,mixed_xl,What is the discount percentage for Eid al-Fitr?,"[t069_t069_ramadan_eid_campaign_ar#0] في الحملة الخاصة بشهر رمضان، يحصل العملاء على خصم ٢٥% على جميع المنتجات، بينما في عيد الفطر، يحصلون على خصم ٢٠%، ويصل الخصم إلى ١٥% في عيد الأضحى. هذه الخصومات سارية خلال فترة الحملة المحددة من ١٠ أبريل إلى ١٥ يوليو ٢٠٢٥، وتعمل على جميع المنتجات المتوفرة في المتجر والموقع الإلكتروني.
+---
+[t044_t044_ramadan_eid_campaign_en#0] During Ramadan, all furniture items are eligible for a 25% discount. After Ramadan, a 10% discount is available on select items until the end of Eid.
+---
+[t019_t019_ramadan_eid_campaign_mixed#0] تبدأ خصومات الحملة من 10% على المنتجات العادية، و20% على الأثاث الجاهز، و25% على التصميمات المخصصة خلال شهر رمضان. هذه الخصومات سارية المفعول من 1 مارس إلى 30 أبريل 2024، وتشمل جميع فروع الشركة في المملكة العربية السعودية.",20% [1].,[1] t044_t044_ramadan_eid_campaign_en p1,4,4,4,3,1,"20% matches t069, but it cites t044, which says 10% after Ramadan: wrong citation; terse."
+H004,en,How long should I take to unpack the wardrobe?,"[t079_t079_assembly_instructions_en#0] Unpack all components and lay them out on a flat surface. This step usually takes 30 to 45 minutes depending on the size of the wardrobe.
+---
+[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t054_t054_assembly_instructions_ar#0] طرازات معيارية خزائن الملابس تتطلب وقتًا إجماليًا للتركيب يبلغ ٦٠ دقيقة للخزينة المكونة من ٣٠ قطعة، مع توفر توجيهات مكتوبة خطوة بخطوة تغطي مدة ١٥ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع هذه الإرشادات بدقة لضمان تركيب سلس وسريع دون أي أخطاء.","Depending on the size of the wardrobe, unpacking usually takes 30 to 45 minutes [1]. Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components [2].",[1] t079_t079_assembly_instructions_en p1; [2] t029_t029_assembly_instructions_en p1,3,5,5,5,5,Both facts supported (30-45 min to unpack; start within 10 min of delivery); the two are not reconciled.
+H005,mixed_xl,How many pieces are in a premium wardrobe?,"[t054_t054_assembly_instructions_ar#1] يحتاج تركيب طرازات خزائن الملابس المميزة إلى ٩٠ دقيقة للخزينة التي تحتوي على ٤٥ قطعة، ويتم تضمين دليل مصور مع مدة ٢٠ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع الخطوات الموضحة بدقة لضمان التركيب السليم والفعال.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t054_t054_assembly_instructions_ar#0] طرازات معيارية خزائن الملابس تتطلب وقتًا إجماليًا للتركيب يبلغ ٦٠ دقيقة للخزينة المكونة من ٣٠ قطعة، مع توفر توجيهات مكتوبة خطوة بخطوة تغطي مدة ١٥ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع هذه الإرشادات بدقة لضمان تركيب سلس وسريع دون أي أخطاء.","A premium wardrobe takes 90 minutes to assemble, with 45 pieces. [1]",[1] t054_t054_assembly_instructions_ar p1,5,4,4,5,5,Correct: 45 pieces (and 90 min); answers the asked fact second.
+H006,en,How long does it take to attach the base?,"[t079_t079_assembly_instructions_en#1] Attach the base to the floor using the provided screws and wall anchors. This step takes about 10 to 15 minutes.
+For questions, contact customer service on 920001234.
+---
+[t029_t029_assembly_instructions_en#1] Attach the base frame using 4 screws. This step should take no more than 10 minutes. Ensure the frame is level on the floor.
+---
+[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.",About 10 to 15 minutes [1].,[1] t079_t079_assembly_instructions_en p1,4,3,5,4,5,10-15 min per t079; t029 says at most 10 min (conflict not mentioned).
+H007,en,What should I check when unpacking?,"[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t004_t004_assembly_ar#0] الخطوات الأساسية لتركيب الخزينة تبدأ بقراءة التعليمات المرفقة بعناية، وتحديد مكان التركيب المناسب، ثم فك العبوة والتأكد من جميع المكونات. يجب أن تستغرق عملية تركيب الخزينة حوالي 30 دقيقة إلى ساعة، ويُنصح بتخصيص 5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية.",Unpack within 10 minutes of delivery and inspect all parts for damage or missing components. [1],[1] t029_t029_assembly_instructions_en p1,5,5,5,4,5,Correct; omits 'report issues to support'.
+H008,ar,كم يومًا لدي لاستلام طلبي من المتجر؟,"[t005_t005_pickup_ar#0] يمكن للعميل استلام طلبه من المتجر خلال 7 أيام من تاريخ الإتمام، وإذا تم إلغاء الطلب قبل 14 يومًا من تاريخ الاستلام، يُعاد المبلغ بالكامل. يرجى ملاحظة أن فترة الاستلام تبدأ من تاريخ الإتمام وتعتبر مدة الاستلام المحددة للطلب.
+---
+[t001_t001_kitchen_cabinets_ar#1] تُسَلَّم الخزائن المصنعة حسب الطلب خلال ١٥ يومًا عمل، بينما الخزائن الجاهزة تُسَلَّم خلال ٧ أيام عمل، والخزائن المُعدة مسبقًا تُسَلَّم خلال ٥ أيام عمل. تبدأ مدة التسليم من تاريخ تأكيد الطلب النهائي وتوفر جميع التفاصيل المطلوبة من العميل.","يمكن استلام الطلب خلال 7 أيام من تاريخ الإتمام، وإذا كان الإلغاء قبل 14 يومًا يُعاد المبلغ بالكامل. [1]",[1] t005_t005_pickup_ar p1,5,5,3,5,5,Correct (7 days); extra refund condition is supported.
+H009,ar,هل هناك خصم في موسم الذروة؟,"[t076_t076_kitchen_cabinets_ar#0] يُمكن للعميل طلب تخصيص الخزائن وفقًا لمقاسات المطبخ الخاصة به، مع تقديم مقاسات دقيقة تتضمن الأبعاد (الطول، العرض، الارتفاع) لجميع الزوايا. يتم إرسال فريق قياس متخصص في غضون 15 يومًا عمل، ويتطلب الأمر 30 يومًا عمل لتسليم الخزائن بعد التأكيد، مع خصم 5% من قيمة الطلب إذا تم الطلب في موسم الذروة.
+---
+[t044_t044_ramadan_eid_campaign_en#0] During Ramadan, all furniture items are eligible for a 25% discount. After Ramadan, a 10% discount is available on select items until the end of Eid.","لا، لا يوجد خصم في موسم الذروة [1].",[1] t076_t076_kitchen_cabinets_ar p1,1,1,5,1,1,Says there is NO peak-season discount; the cited chunk gives a 5% peak-season discount. Contradiction.
+H010,mixed_xl,كم مسمار مطلوب لتركيب اللوحات الجانبية؟,"[t004_t004_assembly_ar#1] تتضمن أدوات التركيب المطلوبة مفكًا (2)، مطرقة (1)، مقياس (1)، ومسطرة (1)، كما يُنصح بوجود 4 مسامير إضافية.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.",6 مسمار [1].,[1] t029_t029_assembly_instructions_en p2,5,5,4,5,5,Correct (6 screws); grammar: '6 مسمار' should be '6 مسامير'.
+H011,mixed_xl,ما هي الزوايا القابلة للتعديل للكرسي؟,"[t000_t000_ergonomics_guide_ar#1] يجب أن يكون الكرسي مزودًا بدعم للظهر يغطي ١٥ إلى ٣٠% من طول الظهر، مع زوايا قابلة للتعديل بحد أقصى ٥ درجات. يهدف هذا التصميم إلى توزيع الضغط بشكل متجانس على منطقة الظهر، مما يقلل من الإرهاق أثناء العمل لفترات طويلة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t050_t050_ergonomics_guide_en#0] Adjustable height from 100 to 120 cm, recline angle up to 135 degrees, and 4D armrests for personalized comfort.
+---
+[t000_t000_ergonomics_guide_ar#0] يجب أن يكون ارتفاع الكرسي قابلاً للتعديل بين ٥ إلى ١٠ سنتيمترات، مع ارتفاع الحوض من ٣ إلى ٥ سنتيمترات لضمان الوضعية الصحيحة. يُنصح بإجراء التحقق من هذه المعلمات أثناء عملية التركيب أو عند الاستخدام الأول لضمان تطابقها مع معايير علم الحركة. كما يُفضل تعديل الارتفاع حسب احتياجات المستخدم لضمان الراحة والصحة أثناء العمل.
+---
+[t025_t025_ergonomics_guide_mixed#0] الرفع الصحيح لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان مرونة الحركة ودعم الظهر بشكل صحيح. زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 درجة إلى 110 درجة لضمان دعم الظهر بشكل مثالي.
+---
+[t050_t050_ergonomics_guide_en#1] Lumbar support can be adjusted up to 15 cm from the seat, and the headrest provides 5 cm of vertical adjustment for optimal neck support.
+For questions, contact customer service on 920001234.","الدعم للظهر يغطي 15 إلى 30% من طول الظهر، مع زوايا قابلة للتعديل بحد أقصى 5 درجات. [1]",[1] t000_t000_ergonomics_guide_ar p1,3,5,4,3,5,"Supported (max 5 degrees), but ignores the recline (135 degrees) and back-angle (90-110) facts in context."
+H012,mixed_xl,What is the minimum purchase for free delivery during Ramadan?,"[t019_t019_ramadan_eid_campaign_mixed#1] تُطبق سياسة التوصيل المجاني خلال حملة رمضان والأعياد حيث يتم توصيل الطلبات بسعر 500 ريال إذا كانت قيمتها أقل من 1000 ريال، ومجاني إذا كانت قيمتها 1500 ريال أو أكثر. تبقى هذه السياسة سارية المفعول طوال فترة الحملة، وتعمل على تحسين تجربة الشراء للمستخدمين.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t069_t069_ramadan_eid_campaign_ar#1] تُقدّم الحملة الخاصة بشهر رمضان والمناسبات الدينية شحنًا مجانيًا لجميع الطلبات التي تزيد قيمتها عن ٢٠٠ ريال. وفي عيد الفطر، يبدأ الشحن المجاني من قيمة ٥٠٠ ريال للطلبات الخاصة بالعملاء.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t044_t044_ramadan_eid_campaign_en#1] During the Ramadan and Eid campaign period, orders with a total value of 1500 SAR or more are eligible for free delivery and installation across all cities in Saudi Arabia. This benefit is applicable to all qualifying purchases made during the campaign duration.
+For questions, contact customer service on 920001234.",Free delivery and installation for orders over 1500 SAR. [1],[1] t044_t044_ramadan_eid_campaign_en p1,4,5,5,4,5,1500 SAR per t044; t069 in the same context says 200 SAR (conflict not mentioned).
+H013,en,What should I check when unpacking?,[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.,Check all parts for damage or missing components when unpacking [1].,[1] t029_t029_assembly_instructions_en p1,5,5,5,4,5,Correct; omits 'within 10 minutes' and 'report issues'.
+H014,en,How long does it take to install the side panels?,"[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.
+---
+[t064_t064_lighting_faq_en#1] The installation of standard lighting fixtures typically takes up to 24 hours, while custom-designed fixtures may require up to 48 hours for installation. This time frame includes all necessary preparation and setup procedures.
+For questions, contact customer service on 920001234.",It takes no more than 15 minutes to install the side panels [1].,[1] t029_t029_assembly_instructions_en p2,5,5,5,5,5,Correct: at most 15 minutes.
+H015,mixed_xl,How many pieces are in a premium wardrobe?,"[t054_t054_assembly_instructions_ar#1] يحتاج تركيب طرازات خزائن الملابس المميزة إلى ٩٠ دقيقة للخزينة التي تحتوي على ٤٥ قطعة، ويتم تضمين دليل مصور مع مدة ٢٠ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع الخطوات الموضحة بدقة لضمان التركيب السليم والفعال.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t054_t054_assembly_instructions_ar#0] طرازات معيارية خزائن الملابس تتطلب وقتًا إجماليًا للتركيب يبلغ ٦٠ دقيقة للخزينة المكونة من ٣٠ قطعة، مع توفر توجيهات مكتوبة خطوة بخطوة تغطي مدة ١٥ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع هذه الإرشادات بدقة لضمان تركيب سلس وسريع دون أي أخطاء.
+---
+[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t068_t068_gift_registry_en#0] A gift registry can be created for free, with a maximum of 100 items. The registry must be created at least 30 days before the event date.
+---
+[t029_t029_assembly_instructions_en#1] Attach the base frame using 4 screws. This step should take no more than 10 minutes. Ensure the frame is level on the floor.",Not found in the knowledge bank.,,1,2,5,1,1,False 'not found': t054#1 in context states 45 pieces.
+H016,en,What is the maximum recline angle of the chair?,"[t050_t050_ergonomics_guide_en#0] Adjustable height from 100 to 120 cm, recline angle up to 135 degrees, and 4D armrests for personalized comfort.
+---
+[t025_t025_ergonomics_guide_mixed#0] الرفع الصحيح لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان مرونة الحركة ودعم الظهر بشكل صحيح. زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 درجة إلى 110 درجة لضمان دعم الظهر بشكل مثالي.",The maximum recline angle of the chair is up to 135 degrees [1].,[1] t050_t050_ergonomics_guide_en p1,5,5,5,5,5,Correct: up to 135 degrees.
+H017,en,What is the estimated time for unpacking the wardrobe?,"[t079_t079_assembly_instructions_en#0] Unpack all components and lay them out on a flat surface. This step usually takes 30 to 45 minutes depending on the size of the wardrobe.
+---
+[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t054_t054_assembly_instructions_ar#0] طرازات معيارية خزائن الملابس تتطلب وقتًا إجماليًا للتركيب يبلغ ٦٠ دقيقة للخزينة المكونة من ٣٠ قطعة، مع توفر توجيهات مكتوبة خطوة بخطوة تغطي مدة ١٥ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع هذه الإرشادات بدقة لضمان تركيب سلس وسريع دون أي أخطاء.",Unpacking takes 30 to 45 minutes depending on the size of the wardrobe. [1],[1] t079_t079_assembly_instructions_en p1,5,5,5,4,5,Correct (30-45 min).
+H018,mixed_xl,What is the minimum and maximum value for an item in a gift registry?,"[t068_t068_gift_registry_en#0] A gift registry can be created for free, with a maximum of 100 items. The registry must be created at least 30 days before the event date.
+---
+[t068_t068_gift_registry_en#1] Guests can use the gift registry to select items, and if they choose to purchase from the registry, they receive a 15% discount. If they purchase more than $500, they get an additional 5% discount.
+For questions, contact customer service on 920001234.",Not found in the knowledge bank.,,5,5,5,5,5,Correct abstention for the retrieved context (no per-item limits in t068); retrieval missed t018.
+H019,ar,هل هناك رسوم لاستلام المنتج من المتجر؟,"[t005_t005_pickup_ar#1] لا رسوم لاستلام المنتج من المتجر في الرياض وجدة، أما في المدن الأخرى فتُخصم رسوم قدرها 50 ريالًا، وإذا تم استلام المنتج بعد 14 يومًا من الإتمام، تُخصم 75 ريالًا كرسوم إضافية.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t005_t005_pickup_ar#0] يمكن للعميل استلام طلبه من المتجر خلال 7 أيام من تاريخ الإتمام، وإذا تم إلغاء الطلب قبل 14 يومًا من تاريخ الاستلام، يُعاد المبلغ بالكامل. يرجى ملاحظة أن فترة الاستلام تبدأ من تاريخ الإتمام وتعتبر مدة الاستلام المحددة للطلب.","لا رسوم لاستلام المنتج من المتجر في الرياض وجدة، أما في المدن الأخرى فتُخصم رسوم قدرها 50 ريالًا[1].",[1] t005_t005_pickup_ar p1,5,5,5,4,5,Correct; omits the 75 SAR fee after 14 days.
+H020,mixed_xl,What is the minimum and maximum value for an item in a gift registry?,"[t018_t018_gift_registry_ar#1] تتراوح قيمة كل عنصر في قائمة الهدايا بين ٥٠٠ ريال و١٠٠٠ ريال، ويُسمح بوضع ٣ عناصر كحد أقصى لكل عميل. يجب الالتزام بهذه المعايير لضمان توزيع الهدايا بشكل عادل وفقًا لسياسات الشركة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t068_t068_gift_registry_en#0] A gift registry can be created for free, with a maximum of 100 items. The registry must be created at least 30 days before the event date.","Each item in a gift registry must be between 500 SAR and 1000 SAR, with a maximum of 3 items per customer. [1]",[1] t018_t018_gift_registry_ar p1,5,5,5,5,5,"Correct and complete (500-1000 SAR, max 3 items)."
+H021,ar,الفني يقدر يترك جزء من العمل؟,"[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t074_t074_installation_code_mixed#1] إذا تصرف الفني بشكل غير محترم أو غير لائق مع العميل، سيتم خصم 50 ريالًا من راتبه، وإذا تكرر الموقف لنفس الفني سيتم إيقافه عن العمل لمدة 3 أيام.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t074_t074_installation_code_mixed#0] الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد، وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+---
+[t049_t049_installation_code_mixed#0] Installation technicians must arrive at the customer's location within 15 minutes of the scheduled time, and must not delay the installation for more than 20 minutes unless unforeseen circumstances arise.
+---
+[t024_t024_installation_code_en#1] Technicians are responsible for any damage caused during installation. If damage occurs, the technician must report it immediately and replace or repair it within 24 hours. If the damage cannot be resolved within 3 business days, the customer is entitled to a 100% refund.
+For questions, contact customer service on 920001234.",لم أجد إجابة لهذا السؤال في قاعدة المعرفة.,,1,2,5,1,1,False 'not found': t049#1 says technicians must complete 100% and may not postpone.
+H022,ar,كم يومًا يستغرق التركيب؟,"[t004_t004_assembly_ar#0] الخطوات الأساسية لتركيب الخزينة تبدأ بقراءة التعليمات المرفقة بعناية، وتحديد مكان التركيب المناسب، ثم فك العبوة والتأكد من جميع المكونات. يجب أن تستغرق عملية تركيب الخزينة حوالي 30 دقيقة إلى ساعة، ويُنصح بتخصيص 5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية.
+---
+[t014_t014_lighting_ar#1] تبلغ تكلفة تركيب الإضاءة العادية ٥٠٠ ريال، بينما تكلفة تركيب الإضاءة الكهربائية ١٠٠ ريال. تأخذ التركيبات الخاصة وقتًا لا يقل عن ٧ أيام لإكمالها.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t076_t076_kitchen_cabinets_ar#1] يتم توصيل الخزائن مجانًا داخل الرياض وجدة والدمام. في باقي المدن، تُحتسب رسوم التوصيل بقيمة 100 ريال، ويتم التركيب من قبل فريق مختص في غضون 3 أيام عمل من تاريخ التسليم.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t015_t015_safety_ar#1] يجب على العميل إكمال تركيب الأثاث في غضون ٤٨ ساعة من الاستلام، ويمكنه طلب دعم فني مجانًا إذا لم يتم الانتهاء من التركيب خلال ٢٤ ساعة. في حالة عدم الانتهاء من التركيب خلال ٦ ساعات، تتم إرسال فريق مختص مجانًا.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t054_t054_assembly_instructions_ar#0] طرازات معيارية خزائن الملابس تتطلب وقتًا إجماليًا للتركيب يبلغ ٦٠ دقيقة للخزينة المكونة من ٣٠ قطعة، مع توفر توجيهات مكتوبة خطوة بخطوة تغطي مدة ١٥ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع هذه الإرشادات بدقة لضمان تركيب سلس وسريع دون أي أخطاء.","يتم التركيب من قبل فريق مختص في غضون 3 أيام عمل من تاريخ التسليم [1]. يجب على العميل إكمال تركيب الأثاث في غضون ٤٨ ساعة من الاستلام [2]. تبلغ تكلفة تركيب الإضاءة العادية ٥٠٠ ريال، بينما تكلفة تركيب الإضاءة الكهربائية ١٠٠ ريال [3]. يُنصح بتخصيص 5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية [4].",[1] t076_t076_kitchen_cabinets_ar p1; [2] t015_t015_safety_ar p1; [3] t014_t014_lighting_ar p1; [4] t004_t004_assembly_ar p1,3,4,3,3,4,"Four stitched facts, two irrelevant (lighting prices, reading time); the 3-day figure is from kitchen cabinets, given as general."
+H023,mixed_xl,How many minutes can a technician be late?,"[t049_t049_installation_code_mixed#0] Installation technicians must arrive at the customer's location within 15 minutes of the scheduled time, and must not delay the installation for more than 20 minutes unless unforeseen circumstances arise.
+---
+[t074_t074_installation_code_mixed#0] الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد، وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+---
+[t024_t024_installation_code_en#0] Technicians must arrive at the customer's location within 5 minutes of the scheduled time, and must be fully dressed in company-branded uniforms, including safety gear, within 10 minutes of arrival. They must be ready to start the installation within 15 minutes of arrival.",15 minutes [1][2].,[1] t049_t049_installation_code_mixed p1; [2] t024_t024_installation_code_en p1,3,4,4,3,2,"15 min per t049, but [2] (t024) says 5 min; KB conflict (5/15/30 min) not mentioned."
+H024,mixed_xl,"I need to know the exact discount percentages and dates for the Ramadan and Eid campaigns, as I'm planning to make a purchase during this period. Can you provide all the details?","[t069_t069_ramadan_eid_campaign_ar#0] في الحملة الخاصة بشهر رمضان، يحصل العملاء على خصم ٢٥% على جميع المنتجات، بينما في عيد الفطر، يحصلون على خصم ٢٠%، ويصل الخصم إلى ١٥% في عيد الأضحى. هذه الخصومات سارية خلال فترة الحملة المحددة من ١٠ أبريل إلى ١٥ يوليو ٢٠٢٥، وتعمل على جميع المنتجات المتوفرة في المتجر والموقع الإلكتروني.
+---
+[t019_t019_ramadan_eid_campaign_mixed#0] تبدأ خصومات الحملة من 10% على المنتجات العادية، و20% على الأثاث الجاهز، و25% على التصميمات المخصصة خلال شهر رمضان. هذه الخصومات سارية المفعول من 1 مارس إلى 30 أبريل 2024، وتشمل جميع فروع الشركة في المملكة العربية السعودية.
+---
+[t044_t044_ramadan_eid_campaign_en#0] During Ramadan, all furniture items are eligible for a 25% discount. After Ramadan, a 10% discount is available on select items until the end of Eid.","Ramadan offers a 25% discount, Eid offers 20%, and Eid al-Adha offers 15%. [1]",[1] t069_t069_ramadan_eid_campaign_ar p1,4,5,5,2,5,"Percentages correct per t069, but the explicitly requested dates (10 Apr-15 Jul 2025) are missing."
+H025,ar,كم قيمة الشراء للاستفادة من الشحن المجاني في رمضان؟,"[t069_t069_ramadan_eid_campaign_ar#1] تُقدّم الحملة الخاصة بشهر رمضان والمناسبات الدينية شحنًا مجانيًا لجميع الطلبات التي تزيد قيمتها عن ٢٠٠ ريال. وفي عيد الفطر، يبدأ الشحن المجاني من قيمة ٥٠٠ ريال للطلبات الخاصة بالعملاء.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t019_t019_ramadan_eid_campaign_mixed#1] تُطبق سياسة التوصيل المجاني خلال حملة رمضان والأعياد حيث يتم توصيل الطلبات بسعر 500 ريال إذا كانت قيمتها أقل من 1000 ريال، ومجاني إذا كانت قيمتها 1500 ريال أو أكثر. تبقى هذه السياسة سارية المفعول طوال فترة الحملة، وتعمل على تحسين تجربة الشراء للمستخدمين.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t044_t044_ramadan_eid_campaign_en#1] During the Ramadan and Eid campaign period, orders with a total value of 1500 SAR or more are eligible for free delivery and installation across all cities in Saudi Arabia. This benefit is applicable to all qualifying purchases made during the campaign duration.
+For questions, contact customer service on 920001234.",٢٠٠ ريال [1] و٥٠٠ ريال [1][2].,[1] t069_t069_ramadan_eid_campaign_ar p1; [2] t019_t019_ramadan_eid_campaign_mixed p1,2,3,2,2,2,"Telegraphic '200 [1] and 500 [1][2]'; unclear what 500 refers to; [2] uses 500 as a delivery fee, not a threshold."
+H026,mixed_xl,كم مسمار مطلوب لتركيب اللوحات الجانبية؟,"[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.
+---
+[t004_t004_assembly_ar#1] تتضمن أدوات التركيب المطلوبة مفكًا (2)، مطرقة (1)، مقياس (1)، ومسطرة (1)، كما يُنصح بوجود 4 مسامير إضافية.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.",تثبيت اللوحات الجانبية باستخدام 6 مسامير. [1],[1] t029_t029_assembly_instructions_en p2,5,5,4,5,5,"Correct (6 screws); phrased as an instruction, not an answer."
+H027,en,What is the vertical adjustment range of the headrest?,"[t050_t050_ergonomics_guide_en#1] Lumbar support can be adjusted up to 15 cm from the seat, and the headrest provides 5 cm of vertical adjustment for optimal neck support.
+For questions, contact customer service on 920001234.",The headrest provides 5 cm of vertical adjustment for optimal neck support [1].,[1] t050_t050_ergonomics_guide_en p1,5,5,5,5,5,Correct: 5 cm.
+H028,ar,طلب بـ 5000 ريال مسموح من الضريبة؟,"[t003_t003_bulk_orders_ar#0] تبدأ الطلبات الجماعية للشركات من 200 وحدة من أي منتج واحد أو 5000 ريال سعودي كحد أدنى لقيمة الطلب. يُعد هذا الحد الأدنى شرطًا ضروريًا لقبول أي طلب جماعي من قبل الشركة، سواء تم تجاوزه من خلال عدد الوحدات أو قيمة الطلب المُقدمة.",لم أجد إجابة لهذا السؤال في قاعدة المعرفة.,,5,5,5,5,5,Correct abstention for the retrieved context (no VAT rule retrieved).
+H029,ar,هل يحق للفني أن يترك جزء من العمل؟,"[t074_t074_installation_code_mixed#1] إذا تصرف الفني بشكل غير محترم أو غير لائق مع العميل، سيتم خصم 50 ريالًا من راتبه، وإذا تكرر الموقف لنفس الفني سيتم إيقافه عن العمل لمدة 3 أيام.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t074_t074_installation_code_mixed#0] الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد، وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+---
+[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[returns_ar#1] في حالة تأخر توصيل الطلب أكثر من ١٠ أيام عمل عن الموعد المؤكد، يحق للعميل إلغاء الطلب واسترجاع كامل المبلغ حتى لو كان المنتج مفصلًا حسب الطلب، ويعاد المبلغ خلال ٥ أيام عمل. يُعتبر يوم التسليم المحدد في رسالة التأكيد هو المرجع الوحيد لحساب مدة التأخير.
+---
+[t011_t011_discounts_ar#0] يحق للعاملين الجدد الحصول على خصم 20% على جميع المنتجات بعد 6 أشهر من التوظيف، بينما يحق للعاملين الذين تزيد مدة عملهم عن 12 شهرًا الحصول على خصم 25%. هذه الأهلية تُمنح فقط للموظفين الذين يتوفر لديهم عقد عمل ساري المفعول مع الشركة، ولا يشمل هذا التخفيض المنتجات المُصنَّفة كمنتجات خاصة أو مُستوردة من الخارج.",لم أجد إجابة لهذا السؤال في قاعدة المعرفة.,,1,2,5,1,1,False 'not found': t049#1 in context answers it.
+H030,mixed_xl,What is the required completion percentage for a technician?,"[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.",Technicians must complete 100% of installation tasks within the specified time frame. [1],[1] t049_t049_installation_code_mixed p1,5,5,5,4,5,Correct; omits the 20% remediation window.
+H031,mixed_xl,What is the minimum purchase for free delivery during Ramadan?,"[t044_t044_ramadan_eid_campaign_en#1] During the Ramadan and Eid campaign period, orders with a total value of 1500 SAR or more are eligible for free delivery and installation across all cities in Saudi Arabia. This benefit is applicable to all qualifying purchases made during the campaign duration.
+For questions, contact customer service on 920001234.
+---
+[t019_t019_ramadan_eid_campaign_mixed#1] تُطبق سياسة التوصيل المجاني خلال حملة رمضان والأعياد حيث يتم توصيل الطلبات بسعر 500 ريال إذا كانت قيمتها أقل من 1000 ريال، ومجاني إذا كانت قيمتها 1500 ريال أو أكثر. تبقى هذه السياسة سارية المفعول طوال فترة الحملة، وتعمل على تحسين تجربة الشراء للمستخدمين.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.",The minimum purchase for free delivery during Ramadan is 1500 SAR [1][2].,[1] t044_t044_ramadan_eid_campaign_en p1; [2] t019_t019_ramadan_eid_campaign_mixed p1,5,5,5,5,5,"Correct: 1500 SAR, both sources agree."
+H032,en,How long should I take to unpack the wardrobe?,"[t079_t079_assembly_instructions_en#0] Unpack all components and lay them out on a flat surface. This step usually takes 30 to 45 minutes depending on the size of the wardrobe.
+---
+[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t054_t054_assembly_instructions_ar#0] طرازات معيارية خزائن الملابس تتطلب وقتًا إجماليًا للتركيب يبلغ ٦٠ دقيقة للخزينة المكونة من ٣٠ قطعة، مع توفر توجيهات مكتوبة خطوة بخطوة تغطي مدة ١٥ دقيقة لشرح الأدوات المطلوبة. يُنصح باتباع هذه الإرشادات بدقة لضمان تركيب سلس وسريع دون أي أخطاء.
+---
+[t004_t004_assembly_ar#0] الخطوات الأساسية لتركيب الخزينة تبدأ بقراءة التعليمات المرفقة بعناية، وتحديد مكان التركيب المناسب، ثم فك العبوة والتأكد من جميع المكونات. يجب أن تستغرق عملية تركيب الخزينة حوالي 30 دقيقة إلى ساعة، ويُنصح بتخصيص 5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية.",Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. [1],[1] t029_t029_assembly_instructions_en p1,2,4,5,2,4,Asked how long it takes; the answer gives when to start (within 10 min of delivery) and misses the 30-45 min in t079.
+H033,en,What is the vertical adjustment range of the headrest?,"[t050_t050_ergonomics_guide_en#1] Lumbar support can be adjusted up to 15 cm from the seat, and the headrest provides 5 cm of vertical adjustment for optimal neck support.
+For questions, contact customer service on 920001234.
+---
+[t025_t025_ergonomics_guide_mixed#0] الرفع الصحيح لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان مرونة الحركة ودعم الظهر بشكل صحيح. زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 درجة إلى 110 درجة لضمان دعم الظهر بشكل مثالي.
+---
+[t075_t075_ergonomics_guide_ar#0] في قسم الإعدادات الأساسية للكراسي المكتبية، يجب أن يكون ارتفاع الكرسي بين 105 و115 سم لضمان امتداد الساقين بشكل طبيعي على الأرض. كما يجب أن تكون زاوية الظهر بين 90 إلى 110 درجات لدعم العمود الفقري بشكل صحيح.","Lumbar support can be adjusted up to 15 cm from the seat, and the headrest provides 5 cm of vertical adjustment. [1]",[1] t050_t050_ergonomics_guide_en p1,5,5,5,5,5,"Correct (5 cm), with a relevant extra fact."
+H034,ar,كم خطوة عشان أنشأ قائمة هدايا؟,"[t018_t018_gift_registry_ar#0] يمكن للعملاء إنشاء قائمة هدايا لهم عبر الموقع أو التطبيق، وتحتاج إلى إكمال ١٠ خطوات لتقديم طلب مبدئي، ويتم مراجعة الطلب خلال ٥ أيام عمل. يجب على العملاء ملء جميع البيانات المطلوبة بدقة لضمان سرعة مراجعة الطلب وتقديم الخدمة بشكل فعّال.","يحتاج العملاء إلى إكمال 10 خطوات لتقديم طلب مبدئي، ويتم مراجعته خلال 5 أيام عمل. [1]",[1] t018_t018_gift_registry_ar p1,5,5,5,5,5,"Correct: 10 steps, reviewed within 5 business days."
+H035,mixed_xl,How many minutes can a technician be late?,"[t049_t049_installation_code_mixed#0] Installation technicians must arrive at the customer's location within 15 minutes of the scheduled time, and must not delay the installation for more than 20 minutes unless unforeseen circumstances arise.
+---
+[t074_t074_installation_code_mixed#0] الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد، وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.",Technicians must arrive within 15 minutes of the scheduled time and not delay installation for more than 20 minutes unless unforeseen circumstances arise. [1],[1] t049_t049_installation_code_mixed p1,4,5,5,4,5,"15/20 min per t049; t074 (30 min) conflicts, not mentioned."
+H036,mixed_xl,I recently purchased a premium wardrobe cabinet and need help with the assembly process. Can you guide me through the steps and confirm the time required for installation?,"[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.
+---
+[t079_t079_assembly_instructions_en#0] Unpack all components and lay them out on a flat surface. This step usually takes 30 to 45 minutes depending on the size of the wardrobe.
+---
+[t079_t079_assembly_instructions_en#1] Attach the base to the floor using the provided screws and wall anchors. This step takes about 10 to 15 minutes.
+For questions, contact customer service on 920001234.
+---
+[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t029_t029_assembly_instructions_en#1] Attach the base frame using 4 screws. This step should take no more than 10 minutes. Ensure the frame is level on the floor.","Install the side panels using 6 screws. This step should take no more than 15 minutes [1]. Attach the base to the floor using the provided screws and wall anchors. This step takes about 10 to 15 minutes [2]. Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components [3]. For questions, contact customer service on 920001234 [1].",[1] t029_t029_assembly_instructions_en p2; [2] t079_t079_assembly_instructions_en p1; [3] t029_t029_assembly_instructions_en p1,3,5,3,1,4,"Chunks pasted in the wrong order (panels before unpacking), no total time, phone number cited as a step."
+H037,mixed_xl,"I need to know the exact discount percentages and dates for the Ramadan and Eid campaigns, as I'm planning to make a purchase during this period. Can you provide all the details?","[t044_t044_ramadan_eid_campaign_en#0] During Ramadan, all furniture items are eligible for a 25% discount. After Ramadan, a 10% discount is available on select items until the end of Eid.
+---
+[t069_t069_ramadan_eid_campaign_ar#0] في الحملة الخاصة بشهر رمضان، يحصل العملاء على خصم ٢٥% على جميع المنتجات، بينما في عيد الفطر، يحصلون على خصم ٢٠%، ويصل الخصم إلى ١٥% في عيد الأضحى. هذه الخصومات سارية خلال فترة الحملة المحددة من ١٠ أبريل إلى ١٥ يوليو ٢٠٢٥، وتعمل على جميع المنتجات المتوفرة في المتجر والموقع الإلكتروني.
+---
+[t019_t019_ramadan_eid_campaign_mixed#0] تبدأ خصومات الحملة من 10% على المنتجات العادية، و20% على الأثاث الجاهز، و25% على التصميمات المخصصة خلال شهر رمضان. هذه الخصومات سارية المفعول من 1 مارس إلى 30 أبريل 2024، وتشمل جميع فروع الشركة في المملكة العربية السعودية.
+---
+[t044_t044_ramadan_eid_campaign_en#1] During the Ramadan and Eid campaign period, orders with a total value of 1500 SAR or more are eligible for free delivery and installation across all cities in Saudi Arabia. This benefit is applicable to all qualifying purchases made during the campaign duration.
+For questions, contact customer service on 920001234.","During Ramadan, all furniture items are eligible for a 25% discount [1]. The discount starts from 10% on regular products, 20% on ready furniture, and 25% on customized designs during Ramadan [2]. The campaign dates are from 10 April to 15 July 2025 [3]. The discount percentages vary for Eid and Eid al-Adha, reaching 15% [3].",[1] t044_t044_ramadan_eid_campaign_en p1; [2] t019_t019_ramadan_eid_campaign_mixed p1; [3] t069_t069_ramadan_eid_campaign_ar p1,3,4,4,3,4,Mixes conflicting sources without reconciling; Eid al-Fitr 20% not stated clearly; 2024 dates of t019 omitted.
+H038,en,How long is each appointment?,"[t062_t062_showroom_appointment_en#0] Customers can book a showroom appointment up to 7 days in advance. Each appointment lasts 30 minutes, and must be scheduled at least 2 hours before closing time.",Each appointment lasts 30 minutes [1].,[1] t062_t062_showroom_appointment_en p1,5,5,5,5,5,Correct: 30 minutes.
+H039,en,How long does it take to attach the base?,"[t079_t079_assembly_instructions_en#1] Attach the base to the floor using the provided screws and wall anchors. This step takes about 10 to 15 minutes.
+For questions, contact customer service on 920001234.
+---
+[t029_t029_assembly_instructions_en#1] Attach the base frame using 4 screws. This step should take no more than 10 minutes. Ensure the frame is level on the floor.
+---
+[t004_t004_assembly_ar#0] الخطوات الأساسية لتركيب الخزينة تبدأ بقراءة التعليمات المرفقة بعناية، وتحديد مكان التركيب المناسب، ثم فك العبوة والتأكد من جميع المكونات. يجب أن تستغرق عملية تركيب الخزينة حوالي 30 دقيقة إلى ساعة، ويُنصح بتخصيص 5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية.",It takes 10 to 15 minutes to attach the base. [1],[1] t079_t079_assembly_instructions_en p1,4,5,5,4,5,10-15 min per t079; t029 says at most 10 min.
+H040,mixed_xl,What is the discount percentage for Eid al-Fitr?,"[t069_t069_ramadan_eid_campaign_ar#0] في الحملة الخاصة بشهر رمضان، يحصل العملاء على خصم ٢٥% على جميع المنتجات، بينما في عيد الفطر، يحصلون على خصم ٢٠%، ويصل الخصم إلى ١٥% في عيد الأضحى. هذه الخصومات سارية خلال فترة الحملة المحددة من ١٠ أبريل إلى ١٥ يوليو ٢٠٢٥، وتعمل على جميع المنتجات المتوفرة في المتجر والموقع الإلكتروني.
+---
+[t019_t019_ramadan_eid_campaign_mixed#0] تبدأ خصومات الحملة من 10% على المنتجات العادية، و20% على الأثاث الجاهز، و25% على التصميمات المخصصة خلال شهر رمضان. هذه الخصومات سارية المفعول من 1 مارس إلى 30 أبريل 2024، وتشمل جميع فروع الشركة في المملكة العربية السعودية.
+---
+[t044_t044_ramadan_eid_campaign_en#0] During Ramadan, all furniture items are eligible for a 25% discount. After Ramadan, a 10% discount is available on select items until the end of Eid.","20% discount during Eid al-Fitr, 15% during Eid al-Adha. [1]",[1] t069_t069_ramadan_eid_campaign_ar p1,4,5,4,5,5,20% per t069; t044 (10% after Ramadan) conflicts; fragment answer.
+H041,ar,كم خطوة عشان أنشأ قائمة هدايا؟,"[t018_t018_gift_registry_ar#0] يمكن للعملاء إنشاء قائمة هدايا لهم عبر الموقع أو التطبيق، وتحتاج إلى إكمال ١٠ خطوات لتقديم طلب مبدئي، ويتم مراجعة الطلب خلال ٥ أيام عمل. يجب على العملاء ملء جميع البيانات المطلوبة بدقة لضمان سرعة مراجعة الطلب وتقديم الخدمة بشكل فعّال.",تحتاج إلى إكمال ١٠ خطوات لتقديم طلب مبدئي [1].,[1] t018_t018_gift_registry_ar p1,5,5,5,5,5,Correct: 10 steps.
+H042,ar,هل يحق للفني أن يترك جزء من العمل؟,"[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t074_t074_installation_code_mixed#1] إذا تصرف الفني بشكل غير محترم أو غير لائق مع العميل، سيتم خصم 50 ريالًا من راتبه، وإذا تكرر الموقف لنفس الفني سيتم إيقافه عن العمل لمدة 3 أيام.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t074_t074_installation_code_mixed#0] الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد، وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+---
+[returns_ar#1] في حالة تأخر توصيل الطلب أكثر من ١٠ أيام عمل عن الموعد المؤكد، يحق للعميل إلغاء الطلب واسترجاع كامل المبلغ حتى لو كان المنتج مفصلًا حسب الطلب، ويعاد المبلغ خلال ٥ أيام عمل. يُعتبر يوم التسليم المحدد في رسالة التأكيد هو المرجع الوحيد لحساب مدة التأخير.
+---
+[t036_t036_discounts_ar#0] يبدأ العامل بالحصول على خصومات الموظفين بعد 6 أشهر من تاريخ التوظيف، ويتطلب التأمين على العمل ودفع الرسوم الإدارية.",لم أجد إجابة لهذا السؤال في قاعدة المعرفة.,,1,2,4,1,1,False 'not found': t049#1 in context answers it.
+H043,en,What safety standards must children's furniture meet?,"[t040_t040_children_safety_en#0] All children's furniture sold by our company must meet the ASTM F1404 safety standard, which ensures the product is safe for children aged 18 months to 24 months. This standard covers critical aspects such as structural integrity, sharp edges, and stability to prevent tipping or collapsing. Compliance with ASTM F1404 is mandatory for all products in our children's furniture line, and suppliers are required to provide certification of compliance with this standard.
+---
+[t065_t065_children_furniture_safety_en#1] All children's furniture must have rounded edges, use non-toxic paint, and pass a stability test with a weight of 50 kg applied to the top of the furniture. These requirements are mandatory to ensure the safety and well-being of young users in compliance with national safety standards.
+For questions, contact customer service on 920001234.
+---
+[t065_t065_children_furniture_safety_en#0] Furniture labeled for children under 3 years old must not be used by children under 18 months. All furniture intended for children under 5 years old must include safety straps and non-toxic materials.
+---
+[t040_t040_children_safety_en#1] All children's furniture that is 50 cm or taller must be anchored to the wall using our free anchoring kit, which is provided within 30 days of purchase. This requirement applies to all products in the children's furniture category, regardless of the material or design, to ensure stability and safety for young users.
+For questions, contact customer service on 920001234.
+---
+[t015_t015_safety_ar#0] جميع منتجات الأثاث للأطفال معتمدة وفقًا للمعايير الدولية مثل BS EN ٧١ وASTM F٩٦٣، ويتم فحصها سنويًا اعتبارًا من عام ٢٠٢٣.","All children's furniture sold by our company must meet the ASTM F1404 safety standard [1]. All children's furniture must have rounded edges, use non-toxic paint, and pass a stability test with a weight of 50 kg applied to the top of the furniture [2]. Furniture labeled for children under 3 years old must not be used by children under 18 months [3]. All children's furniture that is 50 cm or taller must be anchored to the wall using our free anchoring kit [4].",[1] t040_t040_children_safety_en p1; [2] t065_t065_children_furniture_safety_en p1; [3] t065_t065_children_furniture_safety_en p1; [4] t040_t040_children_safety_en p1,5,5,4,5,5,Complete and well cited; reads like concatenated chunks.
+H044,ar,هل هناك خصم في موسم الذروة؟,"[t076_t076_kitchen_cabinets_ar#0] يُمكن للعميل طلب تخصيص الخزائن وفقًا لمقاسات المطبخ الخاصة به، مع تقديم مقاسات دقيقة تتضمن الأبعاد (الطول، العرض، الارتفاع) لجميع الزوايا. يتم إرسال فريق قياس متخصص في غضون 15 يومًا عمل، ويتطلب الأمر 30 يومًا عمل لتسليم الخزائن بعد التأكيد، مع خصم 5% من قيمة الطلب إذا تم الطلب في موسم الذروة.","يتم إرسال فريق القياس خلال 15 يوم عمل، ويستغرق التسليم 30 يوم عمل مع خصم 5% في موسم الذروة. [1]",[1] t076_t076_kitchen_cabinets_ar p1,5,5,4,5,5,"Correct (5% in peak season), with supported extra details; no explicit 'yes'."
+H045,mixed_xl,ما هي الزوايا القابلة للتعديل للكرسي؟,"[t000_t000_ergonomics_guide_ar#1] يجب أن يكون الكرسي مزودًا بدعم للظهر يغطي ١٥ إلى ٣٠% من طول الظهر، مع زوايا قابلة للتعديل بحد أقصى ٥ درجات. يهدف هذا التصميم إلى توزيع الضغط بشكل متجانس على منطقة الظهر، مما يقلل من الإرهاق أثناء العمل لفترات طويلة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t000_t000_ergonomics_guide_ar#0] يجب أن يكون ارتفاع الكرسي قابلاً للتعديل بين ٥ إلى ١٠ سنتيمترات، مع ارتفاع الحوض من ٣ إلى ٥ سنتيمترات لضمان الوضعية الصحيحة. يُنصح بإجراء التحقق من هذه المعلمات أثناء عملية التركيب أو عند الاستخدام الأول لضمان تطابقها مع معايير علم الحركة. كما يُفضل تعديل الارتفاع حسب احتياجات المستخدم لضمان الراحة والصحة أثناء العمل.
+---
+[t025_t025_ergonomics_guide_mixed#0] الرفع الصحيح لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان مرونة الحركة ودعم الظهر بشكل صحيح. زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 درجة إلى 110 درجة لضمان دعم الظهر بشكل مثالي.
+---
+[t050_t050_ergonomics_guide_en#0] Adjustable height from 100 to 120 cm, recline angle up to 135 degrees, and 4D armrests for personalized comfort.
+---
+[t075_t075_ergonomics_guide_ar#0] في قسم الإعدادات الأساسية للكراسي المكتبية، يجب أن يكون ارتفاع الكرسي بين 105 و115 سم لضمان امتداد الساقين بشكل طبيعي على الأرض. كما يجب أن تكون زاوية الظهر بين 90 إلى 110 درجات لدعم العمود الفقري بشكل صحيح.",الزاوية القابلة للتعديل للكرسي يجب أن تكون بين 90 درجة إلى 110 درجات [1][2].,[1] t025_t025_ergonomics_guide_mixed p1; [2] t075_t075_ergonomics_guide_ar p1,3,4,5,3,5,Gives the recommended back angle (90-110) as the adjustable range; ignores 135 degrees and 5 degrees.
+H046,ar,كم يومًا لدي لاستلام طلبي من المتجر؟,"[t005_t005_pickup_ar#0] يمكن للعميل استلام طلبه من المتجر خلال 7 أيام من تاريخ الإتمام، وإذا تم إلغاء الطلب قبل 14 يومًا من تاريخ الاستلام، يُعاد المبلغ بالكامل. يرجى ملاحظة أن فترة الاستلام تبدأ من تاريخ الإتمام وتعتبر مدة الاستلام المحددة للطلب.
+---
+[t005_t005_pickup_ar#1] لا رسوم لاستلام المنتج من المتجر في الرياض وجدة، أما في المدن الأخرى فتُخصم رسوم قدرها 50 ريالًا، وإذا تم استلام المنتج بعد 14 يومًا من الإتمام، تُخصم 75 ريالًا كرسوم إضافية.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[returns_ar#0] يحق للعميل استرجاع المنتج خلال ١٤ يومًا من تاريخ الاستلام بشرط أن يكون في حالته الأصلية، أما الاستبدال فمتاح خلال ٣٠ يومًا. يُرجى التواصل مع قسم خدمة العملاء خلال المدة المحددة لتقديم طلب الاسترجاع أو الاستبدال وفقًا للإجراءات المتبعة.
+---
+[t001_t001_kitchen_cabinets_ar#1] تُسَلَّم الخزائن المصنعة حسب الطلب خلال ١٥ يومًا عمل، بينما الخزائن الجاهزة تُسَلَّم خلال ٧ أيام عمل، والخزائن المُعدة مسبقًا تُسَلَّم خلال ٥ أيام عمل. تبدأ مدة التسليم من تاريخ تأكيد الطلب النهائي وتوفر جميع التفاصيل المطلوبة من العميل.
+---
+[t032_t032_damaged_ar#0] يجب على العميل تقديم مطالبة على البضائع التالفة خلال 72 ساعة من الاستلام، مع إرفاق صور توضح التلف. يُعاد المبلغ المدفوع خلال 24 ساعة من تأكيد المطالبة، أو 15 يومًا في حالة الحاجة إلى فحص إضافي.",يمكن للعميل استلام طلبه من المتجر خلال 7 أيام من تاريخ الإتمام [1].,[1] t005_t005_pickup_ar p1,5,5,5,5,5,Correct: 7 days.
+H047,en,How long is each appointment?,"[t062_t062_showroom_appointment_en#0] Customers can book a showroom appointment up to 7 days in advance. Each appointment lasts 30 minutes, and must be scheduled at least 2 hours before closing time.",Each appointment lasts 30 minutes. [1],[1] t062_t062_showroom_appointment_en p1,5,5,5,5,5,Correct: 30 minutes.
+H048,ar,كم نسبة الإنجاز المطلوبة من الفني؟,"[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.",100% [1].,[1] t049_t049_installation_code_mixed p1,5,5,2,4,5,Correct but a bare fragment ('100% [1].').
+H049,ar,كم يومًا يستغرق التركيب؟,"[t014_t014_lighting_ar#1] تبلغ تكلفة تركيب الإضاءة العادية ٥٠٠ ريال، بينما تكلفة تركيب الإضاءة الكهربائية ١٠٠ ريال. تأخذ التركيبات الخاصة وقتًا لا يقل عن ٧ أيام لإكمالها.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.
+---
+[t076_t076_kitchen_cabinets_ar#1] يتم توصيل الخزائن مجانًا داخل الرياض وجدة والدمام. في باقي المدن، تُحتسب رسوم التوصيل بقيمة 100 ريال، ويتم التركيب من قبل فريق مختص في غضون 3 أيام عمل من تاريخ التسليم.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t004_t004_assembly_ar#0] الخطوات الأساسية لتركيب الخزينة تبدأ بقراءة التعليمات المرفقة بعناية، وتحديد مكان التركيب المناسب، ثم فك العبوة والتأكد من جميع المكونات. يجب أن تستغرق عملية تركيب الخزينة حوالي 30 دقيقة إلى ساعة، ويُنصح بتخصيص 5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية.","تبدأ الخطوات الأساسية لتركيب الخزينة بقراءة التعليمات بعناية، وتحديد مكان التركيب، ثم فك العبوة وتأكيد جميع المكونات. [1]",[1] t004_t004_assembly_ar p1,1,5,4,1,3,Does not answer 'how many days': describes the first assembly steps; 3 business days is in the context.
+H050,en,What is the maximum recline angle of the chair?,"[t050_t050_ergonomics_guide_en#0] Adjustable height from 100 to 120 cm, recline angle up to 135 degrees, and 4D armrests for personalized comfort.
+---
+[t025_t025_ergonomics_guide_mixed#1] الجلوس بزاوية 90 إلى 100 درجة بين الركبة والورك يساعد على تقليل الضغط على العمود الفقري. المرفقان يجب أن يكونا في زاوية 90 إلى 100 درجة عند استخدام لوحة المفاتيح لتجنب الإجهاد العضلي.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t025_t025_ergonomics_guide_mixed#0] الرفع الصحيح لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان مرونة الحركة ودعم الظهر بشكل صحيح. زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 درجة إلى 110 درجة لضمان دعم الظهر بشكل مثالي.
+---
+[t000_t000_ergonomics_guide_ar#1] يجب أن يكون الكرسي مزودًا بدعم للظهر يغطي ١٥ إلى ٣٠% من طول الظهر، مع زوايا قابلة للتعديل بحد أقصى ٥ درجات. يهدف هذا التصميم إلى توزيع الضغط بشكل متجانس على منطقة الظهر، مما يقلل من الإرهاق أثناء العمل لفترات طويلة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد ٩٢٠٠٠١٢٣٤.","Adjustable height from 100 to 120 cm, recline angle up to 135 degrees, and 4D armrests for personalized comfort. [1]",[1] t050_t050_ergonomics_guide_en p1,5,5,3,5,5,"Correct (135 degrees), but copies the whole chunk instead of answering."
+H051,en,How long does it take to install the side panels?,"[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.",Install the side panels using 6 screws. [1],[1] t029_t029_assembly_instructions_en p2,1,5,3,1,4,Asked how long; answers with the number of screws; the 15 min is in the cited chunk.
+H052,ar,طلب بـ 5000 ريال مسموح من الضريبة؟,"[t003_t003_bulk_orders_ar#0] تبدأ الطلبات الجماعية للشركات من 200 وحدة من أي منتج واحد أو 5000 ريال سعودي كحد أدنى لقيمة الطلب. يُعد هذا الحد الأدنى شرطًا ضروريًا لقبول أي طلب جماعي من قبل الشركة، سواء تم تجاوزه من خلال عدد الوحدات أو قيمة الطلب المُقدمة.
+---
+[t003_t003_bulk_orders_ar#1] تبدأ الخصومات على الطلبات الجماعية من 10% للطلبات التي تصل إلى 5000 ريال سعودي، وتصل إلى 15% للطلبات التي تتجاوز 10,000 ريال سعودي. تُطبق هذه الخصومات فقط على الطلبات المقدمة من قبل الشركات المؤهلة وفقًا لشروط سياسة الطلبات الجماعية.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t060_t060_invoicing_vat_ar#1] يتم تطبيق الضريبة المضافة بنسبة 15% على جميع المبيعات، باستثناء الطلبات التي تقل قيمتها عن 10,000 ريال، أو الطلبات التي تم إرجاعها خلال 30 يومًا من الاستلام. تُحسب الضريبة المضافة على أساس سعر البيع المُعلَن للمنتج، وتشمل جميع الفواتير الصادرة للعملاء المؤسسيين.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.","نعم، الطلبات التي تبلغ 5000 ريال سعودي تُطبق الضريبة المضافة بنسبة 15% [1].",[1] t060_t060_invoicing_vat_ar p1,1,1,4,2,2,"Wrong and self-contradictory: 'yes' + 'VAT applies'; per t060 orders under 10,000 SAR are exempt."
+H053,ar,الفني يقدر يترك جزء من العمل؟,"[t074_t074_installation_code_mixed#1] إذا تصرف الفني بشكل غير محترم أو غير لائق مع العميل، سيتم خصم 50 ريالًا من راتبه، وإذا تكرر الموقف لنفس الفني سيتم إيقافه عن العمل لمدة 3 أيام.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t074_t074_installation_code_mixed#0] الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد، وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+---
+[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.
+---
+[t024_t024_installation_code_en#1] Technicians are responsible for any damage caused during installation. If damage occurs, the technician must report it immediately and replace or repair it within 24 hours. If the damage cannot be resolved within 3 business days, the customer is entitled to a 100% refund.
+For questions, contact customer service on 920001234.
+---
+[t072_t072_it_helpdesk_mixed#0] الدعم الفني للموظفين لديه وقت استجابة أولي لا يتجاوز 2 ساعات عمل، ووقت حل المشكلة لا يتجاوز 24 ساعة عمل، وذلك عبر البريد الإلكتروني والتطبيق فقط.",لم أجد إجابة لهذا السؤال في قاعدة المعرفة.,,1,3,5,1,1,False 'not found': t049#1 in context answers it.
+H054,en,Does tall children's furniture require anchoring?,"[t040_t040_children_safety_en#1] All children's furniture that is 50 cm or taller must be anchored to the wall using our free anchoring kit, which is provided within 30 days of purchase. This requirement applies to all products in the children's furniture category, regardless of the material or design, to ensure stability and safety for young users.
+For questions, contact customer service on 920001234.",All children's furniture 50 cm or taller must be anchored to the wall using our free anchoring kit. [1],[1] t040_t040_children_safety_en p1,5,5,5,5,5,Correct.
+H055,ar,هل هناك رسوم لاستلام المنتج من المتجر؟,"[t005_t005_pickup_ar#1] لا رسوم لاستلام المنتج من المتجر في الرياض وجدة، أما في المدن الأخرى فتُخصم رسوم قدرها 50 ريالًا، وإذا تم استلام المنتج بعد 14 يومًا من الإتمام، تُخصم 75 ريالًا كرسوم إضافية.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.",لم أجد إجابة لهذا السؤال في قاعدة المعرفة.,,1,3,5,1,1,False 'not found': t005#1 (the only context) answers it.
+H056,en,What safety standards must children's furniture meet?,"[t040_t040_children_safety_en#0] All children's furniture sold by our company must meet the ASTM F1404 safety standard, which ensures the product is safe for children aged 18 months to 24 months. This standard covers critical aspects such as structural integrity, sharp edges, and stability to prevent tipping or collapsing. Compliance with ASTM F1404 is mandatory for all products in our children's furniture line, and suppliers are required to provide certification of compliance with this standard.
+---
+[t065_t065_children_furniture_safety_en#1] All children's furniture must have rounded edges, use non-toxic paint, and pass a stability test with a weight of 50 kg applied to the top of the furniture. These requirements are mandatory to ensure the safety and well-being of young users in compliance with national safety standards.
+For questions, contact customer service on 920001234.
+---
+[t015_t015_safety_ar#0] جميع منتجات الأثاث للأطفال معتمدة وفقًا للمعايير الدولية مثل BS EN ٧١ وASTM F٩٦٣، ويتم فحصها سنويًا اعتبارًا من عام ٢٠٢٣.
+---
+[t065_t065_children_furniture_safety_en#0] Furniture labeled for children under 3 years old must not be used by children under 18 months. All furniture intended for children under 5 years old must include safety straps and non-toxic materials.
+---
+[t040_t040_children_safety_en#1] All children's furniture that is 50 cm or taller must be anchored to the wall using our free anchoring kit, which is provided within 30 days of purchase. This requirement applies to all products in the children's furniture category, regardless of the material or design, to ensure stability and safety for young users.
+For questions, contact customer service on 920001234.",All children's furniture must meet the ASTM F1404 safety standard. [1],[1] t040_t040_children_safety_en p1,5,5,5,4,5,Correct (ASTM F1404) but omits the other mandatory requirements in context.
+H057,mixed_xl,What is the required completion percentage for a technician?,"[t049_t049_installation_code_mixed#1] يجب على فنيي التركيب إكمال 100% من مهام التركيب في الوقت المحدد، وفي حال وجود مهام غير مكتملة، يجب معالجتها خلال 20% من فترة الوقت الأصلية. يُمنع على الفنيين التأجيل أو تجاوز المواعيد المقررة دون إشعار مسبق للعميل أو الإدارة. يجب التعامل مع العملاء بلطف واحترام، والالتزام بمعايير الخدمة المحددة من قبل شركة كودي، وتقديم تقارير مفصلة عن حالة التركيب عند الانتهاء من كل مهمة.
+للاستفسار يمكن التواصل مع خدمة العملاء على الرقم الموحد 920001234.",The required completion percentage for a technician is 100% [1].,[1] t049_t049_installation_code_mixed p1,5,5,5,3,5,Correct: 100%.
+H058,mixed_xl,I recently purchased a premium wardrobe cabinet and need help with the assembly process. Can you guide me through the steps and confirm the time required for installation?,"[t029_t029_assembly_instructions_en#2] Install the side panels using 6 screws. This step should take no more than 15 minutes. Ensure the panels are aligned with the base frame.
+For questions, contact customer service on 920001234.
+---
+[t079_t079_assembly_instructions_en#1] Attach the base to the floor using the provided screws and wall anchors. This step takes about 10 to 15 minutes.
+For questions, contact customer service on 920001234.",The side panels are installed using 6 screws and take no more than 15 minutes. [1],[1] t029_t029_assembly_instructions_en p2,3,5,5,2,5,Only the side-panel step; no guidance through the steps and no installation time.
+H059,en,What is the estimated time for unpacking the wardrobe?,"[t029_t029_assembly_instructions_en#0] Unpack the wardrobe within 10 minutes of delivery and inspect all parts for damage or missing components. Report any issues immediately to customer support.
+---
+[t079_t079_assembly_instructions_en#0] Unpack all components and lay them out on a flat surface. This step usually takes 30 to 45 minutes depending on the size of the wardrobe.",The estimated time for unpacking the wardrobe is 10 minutes [1]. Another source mentions 30 to 45 minutes depending on the size [2].,[1] t029_t029_assembly_instructions_en p1; [2] t079_t079_assembly_instructions_en p1,3,2,5,4,4,Reads 'within 10 min of delivery' as the duration; flags the 30-45 min source.
+H060,en,Does tall children's furniture require anchoring?,"[t040_t040_children_safety_en#1] All children's furniture that is 50 cm or taller must be anchored to the wall using our free anchoring kit, which is provided within 30 days of purchase. This requirement applies to all products in the children's furniture category, regardless of the material or design, to ensure stability and safety for young users.
+For questions, contact customer service on 920001234.","Yes, all children's furniture that is 50 cm or taller must be anchored to the wall [1].",[1] t040_t040_children_safety_en p1,5,5,5,5,5,"Correct: yes, 50 cm or taller."

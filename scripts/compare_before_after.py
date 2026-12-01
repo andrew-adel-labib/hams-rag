@@ -95,10 +95,10 @@ def main() -> None:
     add("Citation precision", gen(gb, "citation_precision"), gen(ga, "citation_precision"))
     add("Citation recall", gen(gb, "citation_recall"), gen(ga, "citation_recall"))
     add("Language correctness", gen(gb, "language_correct"), gen(ga, "language_correct"))
-    for key, label in (("meaning", "Blind rating: meaning (1-5)"), ("faithfulness", "Blind rating: faithfulness (1-5)"),
-                       ("completeness", "Blind rating: completeness (1-5)"),
-                       ("citation_quality", "Blind rating: citation quality (1-5)"),
-                       ("fluency_ar", "Blind rating: fluency AR (1-5)"), ("fluency_en", "Blind rating: fluency EN (1-5)")):
+    for key, label in (("meaning", "Rater evaluation: meaning (1-5)"), ("faithfulness", "Rater evaluation: faithfulness (1-5)"),
+                       ("completeness", "Rater evaluation: completeness (1-5)"),
+                       ("citation_quality", "Rater evaluation: citation quality (1-5)"),
+                       ("fluency_ar", "Rater evaluation: fluency AR (1-5)"), ("fluency_en", "Rater evaluation: fluency EN (1-5)")):
         add(label, human.get(args.before, {}).get(key), human.get(args.after, {}).get(key))
 
     def lat(l, mode, stage, stat):

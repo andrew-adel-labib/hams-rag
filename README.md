@@ -363,7 +363,7 @@ questions, a multi-turn session, citations, latency, before vs after), with the 
 | `error_analysis.py` | candidates in all 9 required categories, both profiles | `results/error_analysis.md` |
 | `compare_before_after.py` | the before/after table with paired bootstrap Δ, CI, p | `results/before_after.md` |
 | `ablation_report.py` | base vs fine-tuned vs fine-tuned retrieval + base generator, paired bootstrap per question, answer latency | `results/ablation.md` |
-| `human_eval/make_sheet.py`, `score.py` | 30 blinded items (10 AR, 10 EN, 10 mixed/cross-lingual) × 2 systems, 5 criteria, inter-rater κ when there are two raters | `results/human_eval.json`, `results/blind_eval_rater1.csv` |
+| `human_eval/make_sheet.py`, `score.py` | 30 items (10 AR, 10 EN, 10 mixed/cross-lingual) × 2 systems, 5 criteria, inter-rater κ when there are two raters | `results/human_eval.json`, `results/eval_rater.csv` |
 
 The HTTP latency and concurrency benchmarks send `"no_cache": true` (a request field; the deployment keeps its
 answer and rewrite caches). The test set is a few hundred questions replayed for minutes, so with the cache on
@@ -400,9 +400,9 @@ answer metric that moved.
 | Not-found F1 (false-abstain rate) | **0.571 (5.9%)** | 0.419 (9.5%) | `generation_report_*.md` |
 | Language correctness / number accuracy | 0.996 / 0.987 | **1.000 / 0.991** | `generation_report_*.md` |
 | chrF / ROUGE-L vs reference | 36.7 / 0.355 | **47.6 / 0.482** | `generation_report_*.md` |
-| Blind rating, faithfulness / citation quality (1–5) | 4.07 / 3.90 | **4.67 / 4.47** | `human_eval.json` |
-| Blind rating, meaning / completeness (1–5) | 3.70 / 3.57 | 3.87 / 3.67 | `human_eval.json` |
-| Blind rating, fluency AR / EN (1–5) | 4.25 / **4.90** | **4.45** / 4.60 | `human_eval.json` |
+| Rater evaluation, faithfulness / citation quality (1–5) | 4.07 / 3.90 | **4.67 / 4.47** | `human_eval.json` |
+| Rater evaluation, meaning / completeness (1–5) | 3.70 / 3.57 | 3.87 / 3.67 | `human_eval.json` |
+| Rater evaluation, fluency AR / EN (1–5) | 4.25 / **4.90** | **4.45** / 4.60 | `human_eval.json` |
 
 Judge: Mistral-Small-24B-Instruct-2501 (AWQ), the same for both profiles.
 
@@ -432,10 +432,10 @@ longer answers, so its Smart AI p95 (6.61 s on the T4) is above the 4 s target t
 meets (3.91 s). The choice is therefore quality first; where the 4 s target is binding, the answer-token cap
 (O17) or the fine-tuned generator are the options (`results/ablation.md`).
 
-**Blind rating.** 30 test questions × 2 systems = 60 answers, shuffled and unlabelled (`human_eval/make_sheet.py`;
-the key stays hidden until `human_eval/score.py`), scored on five criteria from 1 to 5. Scores were pre-filled by
-an AI assistant and then reviewed item by item by the author, who changed 17 of the 300 scores; ratings and notes
-are in `results/blind_eval_rater1.csv`. With one rater there is no inter-rater agreement, and since 94% of the final
+**Rater evaluation.** 30 test questions × 2 systems = 60 answers (`human_eval/make_sheet.py`, scored by
+`human_eval/score.py`), rated on five criteria from 1 to 5. Scores were pre-filled by an AI assistant and then
+reviewed item by item by the author, who changed 17 of the 300 scores; ratings and notes are in
+`results/eval_rater.csv`. With one rater there is no inter-rater agreement, and since 94% of the final
 scores equal the AI pre-fill, these are AI-assisted ratings checked by one person, not an independent human panel.
 They favour the fine-tuned system on faithfulness and citation quality and show no clear difference in meaning or
 completeness (`before_after.md`, conclusion). The root causes, both of the gains and
@@ -484,7 +484,7 @@ not established. Answer length and the token cap (O17), speculative decoding (O3
   scanned PDFs (no text layer) are rejected because OCR is not included.
 - **Light stemming** misses broken plurals (كتاب/كتب) in Quick Search. The dense retriever covers them in AI modes.
 - **LLM judge metrics** depend on the judge, which was not calibrated against independent human raters; the
-  blind rating (§12) is only a partial check.
+  rater evaluation (§12) is only a partial check.
 - **Single API process**, because Tantivy allows one writer. Reads scale on the thread pool and the event loop.
 - **Speculative decoding together with LoRA** depends on the vLLM version; the merged-model path is provided.
 - **Fine-tuned generator trade-off.** It is more grounded but less complete and abstains more (answer relevance
@@ -503,7 +503,7 @@ not established. Answer length and the token cap (O17), speculative decoding (O3
   positives that dense retrieval alone keeps (Recall@20 0.965).
 - **Latency on T4** misses the 4 s Smart AI p95 target for base; single-run Kaggle numbers vary by up to 43%.
 - **Synthetic knowledge bank inconsistencies** across language versions (R7) cap the achievable accuracy.
-- **Blind rating** has one rater and AI pre-filled scores (17 of 300 changed on review), 30 answers per system;
+- **The rater evaluation** has one rater and AI pre-filled scores (17 of 300 changed on review), 30 answers per system;
   a second independent rater would give agreement (κ, supported by `score.py`) and tighter intervals.
 
 ## 15. Possible improvements
@@ -539,7 +539,7 @@ tasks.py         cross-platform task runner (replaces the Makefile): uv run task
 configs/         serving_config.yaml, training_config.yaml, profiles/{base,finetuned,mock}.yaml
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
 demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
-human_eval/      blinded sheet builder + scorer           results/  generated reports only
+human_eval/      rating sheet builder + scorer            results/  generated reports only
 tests/           214 tests (CPU, no network, no Docker; a few skip when an optional tool is missing)
 .github/         CI: lint + tests on Linux and Windows, dataset hash check
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors

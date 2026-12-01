@@ -424,16 +424,16 @@ the report header names the judge checkpoint.
 
 ## Phase 9 — Human evaluation (2–3 h of rater time)
 
-**Objective.** A blinded human comparison of base and fine-tuned answers, which also validates the LLM judge.
+**Objective.** A human comparison of base and fine-tuned answers, which also validates the LLM judge.
 
 **Procedure.**
 
-1. Build the blinded sheet (30 items × 2 systems, order randomised):
+1. Build the rating sheet (30 items × 2 systems, order randomised):
 
    ```text
    uv run tasks.py human-sheet
    ```
-2. Send `human_eval/sheets/sheet.csv` to two raters. Keep `key.json` private: it maps the blinded columns back to
+2. Send `human_eval/sheets/sheet.csv` to two raters. Keep `key.json` private: it maps the sheet's items back to
    the systems.
 3. When both sheets return, score them:
 
@@ -558,7 +558,7 @@ Path K), `--dry-run`. Several tasks run in order:
 | | `evaluate` | `serve` + `prepare` + `bench` for one profile |
 | Judge | `judge` | Stop stack → start judge → score both profiles → stop judge |
 | | `judge-up`, `judge-run`, `judge-down` | The same, step by step |
-| Reports | `human-sheet`, `human-score` | Blinded human evaluation |
+| Reports | `human-sheet`, `human-score` | Human evaluation (rater sheet and scoring) |
 | | `report` | Error analysis + before/after table |
 | Local | `smoke` | Every stage on CPU with stand-in models |
 | | `clean` | Index, caches and smoke artefacts (`--all-results`: generated reports too). Never deletes `optimization_log.md`, `error_analysis.md`, `human_eval.json` or `train_logs/` |

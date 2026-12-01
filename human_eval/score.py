@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Un-blind and score the human evaluation (supports two raters).
+"""Score the human evaluation against key.json (supports two raters).
 
     python human_eval/score.py --sheets human_eval/sheets/rater1.csv human_eval/sheets/rater2.csv
 

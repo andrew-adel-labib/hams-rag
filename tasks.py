@@ -38,7 +38,7 @@ PROFILES = ("base", "finetuned", "ft_retrieval", "mock")
 SERVING_PROFILES = ("base", "finetuned", "ft_retrieval")
 HUB_REPOS = ("hams-bge-m3-ft", "hams-reranker-ft", "hams-qwen3-rag-lora", "hams-rewriter-lora")
 PROTECTED_RESULTS = {".gitkeep", "optimization_log.md", "error_analysis.md", "human_eval.json",
-                     "blind_eval_rater1.csv"}
+                     "eval_rater.csv"}
 PROTECTED_RESULT_DIRS = {"train_logs"}
 COMPOSE_PROFILES = ("cpu", "full", "judge")
 PROFILE_TASKS = {"serve", "index", "calibrate", "prepare", "bench", "bench-retrieval", "bench-generation",
@@ -612,7 +612,7 @@ def judge(r: Runner) -> None:
             judge_down(r)
 
 
-@task("Reports", "blinded human-evaluation sheet (base vs finetuned) in human_eval/sheets/")
+@task("Reports", "human-evaluation rating sheet (base vs finetuned) in human_eval/sheets/")
 def human_sheet(r: Runner) -> None:
     r.py("human_eval/make_sheet.py", "--before", "base", "--after", "finetuned")
 

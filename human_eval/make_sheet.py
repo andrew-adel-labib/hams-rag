@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Build the BLINDED human-evaluation sheet: 30 questions (10 AR, 10 EN, 10 mixed/cross-lingual),
+"""Build the human-evaluation rating sheet: 30 questions (10 AR, 10 EN, 10 mixed/cross-lingual),
 each answered by the base and the fine-tuned system, shuffled, system label hidden.
 
     python human_eval/make_sheet.py --before base --after finetuned --n-per-group 10
