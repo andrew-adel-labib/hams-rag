@@ -1,0 +1,610 @@
+{
+  "profiles": {
+    "base": "base",
+    "finetuned": "fine-tuned (all)",
+    "ft_retrieval": "fine-tuned retrieval + base generator"
+  },
+  "modes": {
+    "smart_ai_search": {
+      "n": 264,
+      "summary": {
+        "base": {
+          "n": 264,
+          "faithfulness": 0.9118,
+          "faithfulness_ci95": [
+            0.8856,
+            0.9377
+          ],
+          "answer_relevance": 0.8745,
+          "answer_relevance_ci95": [
+            0.8452,
+            0.9017
+          ],
+          "context_precision": 0.8412,
+          "context_recall": 0.8842,
+          "citation_recall": 0.8335,
+          "citation_precision": 0.857,
+          "citation_validity": 1.0,
+          "number_accuracy": 0.9874,
+          "rouge_l": 0.3551,
+          "chrf_sent": 35.3077,
+          "language_correct": 0.9962,
+          "untranslated": 0.0076,
+          "hallucination_rate_answerable": 0.1841,
+          "hallucination_rate_unanswerable": 0.0,
+          "not_found": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714,
+            "false_abstain_rate": 0.0591
+          },
+          "bleu": 13.34,
+          "chrf": 36.72
+        },
+        "finetuned": {
+          "n": 264,
+          "faithfulness": 0.9146,
+          "faithfulness_ci95": [
+            0.8859,
+            0.9427
+          ],
+          "answer_relevance": 0.7662,
+          "answer_relevance_ci95": [
+            0.7294,
+            0.8074
+          ],
+          "context_precision": 0.8949,
+          "context_recall": 0.9045,
+          "citation_recall": 0.7359,
+          "citation_precision": 0.7403,
+          "citation_validity": 1.0,
+          "number_accuracy": 0.9913,
+          "rouge_l": 0.482,
+          "chrf_sent": 48.1817,
+          "language_correct": 1.0,
+          "untranslated": 0.0,
+          "hallucination_rate_answerable": 0.1522,
+          "hallucination_rate_unanswerable": 0.1,
+          "not_found": {
+            "precision": 0.2727,
+            "recall": 0.9,
+            "f1": 0.4186,
+            "false_abstain_rate": 0.0945
+          },
+          "bleu": 25.62,
+          "chrf": 47.61
+        },
+        "ft_retrieval": {
+          "n": 264,
+          "faithfulness": 0.9163,
+          "faithfulness_ci95": [
+            0.8884,
+            0.942
+          ],
+          "answer_relevance": 0.8866,
+          "answer_relevance_ci95": [
+            0.8603,
+            0.913
+          ],
+          "context_precision": 0.8837,
+          "context_recall": 0.8938,
+          "citation_recall": 0.8269,
+          "citation_precision": 0.8352,
+          "citation_validity": 1.0,
+          "number_accuracy": 0.9757,
+          "rouge_l": 0.356,
+          "chrf_sent": 35.0052,
+          "language_correct": 0.9924,
+          "untranslated": 0.0038,
+          "hallucination_rate_answerable": 0.1667,
+          "hallucination_rate_unanswerable": 0.1,
+          "not_found": {
+            "precision": 0.5294,
+            "recall": 0.9,
+            "f1": 0.6667,
+            "false_abstain_rate": 0.0315
+          },
+          "bleu": 14.27,
+          "chrf": 35.56
+        }
+      },
+      "paired": {
+        "faithfulness": {
+          "means": {
+            "base": 0.9118,
+            "finetuned": 0.9146,
+            "ft_retrieval": 0.9163
+          },
+          "ft_retrieval_minus_base": {
+            "n": 237,
+            "delta": 0.015,
+            "ci95": [
+              -0.0144,
+              0.0455
+            ],
+            "p": 0.2939
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 231,
+            "delta": -0.0067,
+            "ci95": [
+              -0.0465,
+              0.0316
+            ],
+            "p": 0.7176
+          }
+        },
+        "answer_relevance": {
+          "means": {
+            "base": 0.8745,
+            "finetuned": 0.7662,
+            "ft_retrieval": 0.8866
+          },
+          "ft_retrieval_minus_base": {
+            "n": 237,
+            "delta": 0.0127,
+            "ci95": [
+              -0.0063,
+              0.0338
+            ],
+            "p": 0.2404
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 231,
+            "delta": -0.1169,
+            "ci95": [
+              -0.1623,
+              -0.0736
+            ],
+            "p": 0.0005
+          }
+        },
+        "citation_precision": {
+          "means": {
+            "base": 0.857,
+            "finetuned": 0.7403,
+            "ft_retrieval": 0.8352
+          },
+          "ft_retrieval_minus_base": {
+            "n": 237,
+            "delta": -0.0096,
+            "ci95": [
+              -0.0428,
+              0.0233
+            ],
+            "p": 0.5787
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 231,
+            "delta": -0.1052,
+            "ci95": [
+              -0.1701,
+              -0.0405
+            ],
+            "p": 0.0015
+          }
+        },
+        "citation_recall": {
+          "means": {
+            "base": 0.8335,
+            "finetuned": 0.7359,
+            "ft_retrieval": 0.8269
+          },
+          "ft_retrieval_minus_base": {
+            "n": 237,
+            "delta": 0.004,
+            "ci95": [
+              -0.0303,
+              0.0391
+            ],
+            "p": 0.8296
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 231,
+            "delta": -0.1006,
+            "ci95": [
+              -0.1684,
+              -0.0335
+            ],
+            "p": 0.003
+          }
+        },
+        "chrf_sent": {
+          "means": {
+            "base": 35.3077,
+            "finetuned": 48.1817,
+            "ft_retrieval": 35.0052
+          },
+          "ft_retrieval_minus_base": {
+            "n": 237,
+            "delta": -0.2709,
+            "ci95": [
+              -1.441,
+              0.9481
+            ],
+            "p": 0.6592
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 230,
+            "delta": 12.9301,
+            "ci95": [
+              10.183,
+              15.4268
+            ],
+            "p": 0.0005
+          }
+        },
+        "language_correct": {
+          "means": {
+            "base": 0.9962,
+            "finetuned": 1.0,
+            "ft_retrieval": 0.9924
+          },
+          "ft_retrieval_minus_base": {
+            "n": 264,
+            "delta": -0.0038,
+            "ci95": [
+              -0.0114,
+              0.0
+            ],
+            "p": 0.6237
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 264,
+            "delta": 0.0076,
+            "ci95": [
+              0.0,
+              0.0189
+            ],
+            "p": 0.2689
+          }
+        },
+        "false_abstain": {
+          "means": {
+            "base": 0.0591,
+            "finetuned": 0.0945,
+            "ft_retrieval": 0.0315
+          },
+          "ft_retrieval_minus_base": {
+            "n": 254,
+            "delta": -0.0276,
+            "ci95": [
+              -0.0551,
+              -0.0039
+            ],
+            "p": 0.033
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 254,
+            "delta": 0.063,
+            "ci95": [
+              0.0354,
+              0.0945
+            ],
+            "p": 0.0005
+          }
+        }
+      }
+    },
+    "interactive": {
+      "n": 66,
+      "summary": {
+        "base": {
+          "n": 66,
+          "faithfulness": 0.8287,
+          "faithfulness_ci95": [
+            0.7485,
+            0.902
+          ],
+          "answer_relevance": 0.8448,
+          "answer_relevance_ci95": [
+            0.7759,
+            0.9052
+          ],
+          "context_precision": 0.7198,
+          "context_recall": 0.7106,
+          "citation_recall": 0.7184,
+          "citation_precision": 0.8055,
+          "citation_validity": 1.0,
+          "number_accuracy": 0.9138,
+          "rouge_l": 0.3403,
+          "chrf_sent": 37.095,
+          "language_correct": 0.9545,
+          "untranslated": 0.0606,
+          "hallucination_rate_answerable": 0.3276,
+          "not_found": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_abstain_rate": 0.1212
+          },
+          "bleu": 11.5,
+          "chrf": 37.44
+        },
+        "finetuned": {
+          "n": 66,
+          "faithfulness": 0.9082,
+          "faithfulness_ci95": [
+            0.8425,
+            0.9608
+          ],
+          "answer_relevance": 0.7549,
+          "answer_relevance_ci95": [
+            0.6765,
+            0.8431
+          ],
+          "context_precision": 0.8261,
+          "context_recall": 0.8366,
+          "citation_recall": 0.7941,
+          "citation_precision": 0.8039,
+          "citation_validity": 1.0,
+          "number_accuracy": 0.9608,
+          "rouge_l": 0.4732,
+          "chrf_sent": 47.3096,
+          "language_correct": 0.9545,
+          "untranslated": 0.0455,
+          "hallucination_rate_answerable": 0.1765,
+          "not_found": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_abstain_rate": 0.2273
+          },
+          "bleu": 26.59,
+          "chrf": 46.21
+        },
+        "ft_retrieval": {
+          "n": 66,
+          "faithfulness": 0.8584,
+          "faithfulness_ci95": [
+            0.7885,
+            0.9191
+          ],
+          "answer_relevance": 0.8361,
+          "answer_relevance_ci95": [
+            0.7623,
+            0.9016
+          ],
+          "context_precision": 0.7308,
+          "context_recall": 0.7609,
+          "citation_recall": 0.6814,
+          "citation_precision": 0.7596,
+          "citation_validity": 1.0,
+          "number_accuracy": 0.918,
+          "rouge_l": 0.373,
+          "chrf_sent": 40.6497,
+          "language_correct": 0.9545,
+          "untranslated": 0.0606,
+          "hallucination_rate_answerable": 0.2951,
+          "not_found": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "false_abstain_rate": 0.0758
+          },
+          "bleu": 13.89,
+          "chrf": 41.51
+        }
+      },
+      "paired": {
+        "faithfulness": {
+          "means": {
+            "base": 0.8287,
+            "finetuned": 0.9082,
+            "ft_retrieval": 0.8584
+          },
+          "ft_retrieval_minus_base": {
+            "n": 55,
+            "delta": 0.0575,
+            "ci95": [
+              -0.0263,
+              0.1476
+            ],
+            "p": 0.1919
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 50,
+            "delta": 0.0268,
+            "ci95": [
+              -0.0641,
+              0.1113
+            ],
+            "p": 0.5492
+          }
+        },
+        "answer_relevance": {
+          "means": {
+            "base": 0.8448,
+            "finetuned": 0.7549,
+            "ft_retrieval": 0.8361
+          },
+          "ft_retrieval_minus_base": {
+            "n": 55,
+            "delta": 0.0273,
+            "ci95": [
+              -0.0455,
+              0.1
+            ],
+            "p": 0.4568
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 50,
+            "delta": -0.1,
+            "ci95": [
+              -0.2,
+              -0.01
+            ],
+            "p": 0.048
+          }
+        },
+        "citation_precision": {
+          "means": {
+            "base": 0.8055,
+            "finetuned": 0.8039,
+            "ft_retrieval": 0.7596
+          },
+          "ft_retrieval_minus_base": {
+            "n": 55,
+            "delta": 0.0036,
+            "ci95": [
+              -0.1161,
+              0.1188
+            ],
+            "p": 0.956
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 50,
+            "delta": -0.0067,
+            "ci95": [
+              -0.135,
+              0.1117
+            ],
+            "p": 0.93
+          }
+        },
+        "citation_recall": {
+          "means": {
+            "base": 0.7184,
+            "finetuned": 0.7941,
+            "ft_retrieval": 0.6814
+          },
+          "ft_retrieval_minus_base": {
+            "n": 55,
+            "delta": 0.0015,
+            "ci95": [
+              -0.1121,
+              0.1167
+            ],
+            "p": 0.982
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 50,
+            "delta": 0.062,
+            "ci95": [
+              -0.0767,
+              0.19
+            ],
+            "p": 0.3778
+          }
+        },
+        "chrf_sent": {
+          "means": {
+            "base": 37.095,
+            "finetuned": 47.3096,
+            "ft_retrieval": 40.6497
+          },
+          "ft_retrieval_minus_base": {
+            "n": 55,
+            "delta": 2.9969,
+            "ci95": [
+              -1.6811,
+              8.1902
+            ],
+            "p": 0.2384
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 50,
+            "delta": 5.3978,
+            "ci95": [
+              -0.7792,
+              11.1462
+            ],
+            "p": 0.077
+          }
+        },
+        "language_correct": {
+          "means": {
+            "base": 0.9545,
+            "finetuned": 0.9545,
+            "ft_retrieval": 0.9545
+          },
+          "ft_retrieval_minus_base": {
+            "n": 66,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 66,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "p": 1.0
+          }
+        },
+        "false_abstain": {
+          "means": {
+            "base": 0.1212,
+            "finetuned": 0.2273,
+            "ft_retrieval": 0.0758
+          },
+          "ft_retrieval_minus_base": {
+            "n": 66,
+            "delta": -0.0455,
+            "ci95": [
+              -0.1364,
+              0.0455
+            ],
+            "p": 0.3483
+          },
+          "finetuned_minus_ft_retrieval": {
+            "n": 66,
+            "delta": 0.1515,
+            "ci95": [
+              0.0606,
+              0.2576
+            ],
+            "p": 0.0035
+          }
+        }
+      }
+    }
+  },
+  "latency": {
+    "smart_ai_search": {
+      "base": {
+        "n": 264,
+        "total_p50": 1553.2,
+        "total_p95": 5266.8,
+        "ttft_p50": 367.3
+      },
+      "finetuned": {
+        "n": 264,
+        "total_p50": 2344.6,
+        "total_p95": 3913.4,
+        "ttft_p50": 417.7
+      },
+      "ft_retrieval": {
+        "n": 264,
+        "total_p50": 1778.7,
+        "total_p95": 6614.3,
+        "ttft_p50": 394.8
+      }
+    },
+    "interactive": {
+      "base": {
+        "n": 66,
+        "total_p50": 1899.2,
+        "total_p95": 4959.3,
+        "ttft_p50": 505.6
+      },
+      "finetuned": {
+        "n": 66,
+        "total_p50": 2443.8,
+        "total_p95": 3891.3,
+        "ttft_p50": 590.2
+      },
+      "ft_retrieval": {
+        "n": 66,
+        "total_p50": 3070.1,
+        "total_p95": 6732.8,
+        "ttft_p50": 595.6
+      }
+    }
+  }
+}

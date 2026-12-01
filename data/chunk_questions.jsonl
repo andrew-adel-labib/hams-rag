@@ -78,3 +78,1163 @@
 {"chunk_id": "showrooms_ar#0", "language": "en", "question": "Where is the Riyadh showroom?"}
 {"chunk_id": "showrooms_ar#1", "language": "ar", "question": "ما هي أوقات عمل معرض جدة؟"}
 {"chunk_id": "showrooms_ar#1", "language": "en", "question": "What are the opening hours of the Jeddah showroom?"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#0", "language": "ar", "question": "كم يجب أن يكون مدى تعديل ارتفاع الكرسي؟"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#0", "language": "ar", "question": "ما مدى تعديل ارتفاع الحوض؟"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#0", "language": "en", "question": "What is the recommended height adjustment range for the chair?"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#0", "language": "en", "question": "What is the recommended seat height range?"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#0", "language": "ar", "question": "كم ارتفاع الكرسي يقدر يتحسّن؟"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#1", "language": "ar", "question": "ما النسبة الموصى بها لدعم الظهر؟"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#1", "language": "ar", "question": "كم درجة يمكن تعديل زوايا الظهر؟"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#1", "language": "en", "question": "What is the recommended back support coverage percentage?"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#1", "language": "en", "question": "How many degrees can the backrest be adjusted?"}
+{"chunk_id": "t000_t000_ergonomics_guide_ar#1", "language": "ar", "question": "كم نسبة الدعم اللي يقدر يغطي ظهري؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#0", "language": "ar", "question": "ما هي الحدود الدنيا للقياسات؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#0", "language": "ar", "question": "كم يجب أن يكون ارتفاع الخزائن الصغيرة؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#0", "language": "en", "question": "What are the minimum measurements required?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#0", "language": "en", "question": "How tall should small cabinets be?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#0", "language": "ar", "question": "أي قياسات مطلوبة؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "ar", "question": "كم يوم عمل لتسليم الخزائن المصنعة حسب الطلب؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "ar", "question": "ما الفرق بين تسليم الخزائن الجاهزة والمصنعة حسب الطلب؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "en", "question": "How long does it take to deliver custom-made cabinets?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "en", "question": "What is the difference between delivery times for ready and custom cabinets?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "كم تكلفة تصميم خزانة مطبخ؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "هل التركيب مجاني؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "en", "question": "What is the design cost for a kitchen cabinet?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "en", "question": "Is installation free?"}
+{"chunk_id": "t002_t002_custom_curtains_en#0", "language": "ar", "question": "كم الوقت المطلوب لقياس الستائر المخصصة؟"}
+{"chunk_id": "t002_t002_custom_curtains_en#0", "language": "ar", "question": "هل خدمة القياس مجانية؟"}
+{"chunk_id": "t002_t002_custom_curtains_en#0", "language": "en", "question": "How long does the measurement process take?"}
+{"chunk_id": "t002_t002_custom_curtains_en#0", "language": "en", "question": "Is the measurement service free?"}
+{"chunk_id": "t002_t002_custom_curtains_en#0", "language": "ar", "question": "كم دقيقه يأخذ قياس الستائر؟"}
+{"chunk_id": "t002_t002_custom_curtains_en#1", "language": "ar", "question": "هل هناك رسوم على إلغاء طلب الستائر المخصصة بعد القياس؟"}
+{"chunk_id": "t002_t002_custom_curtains_en#1", "language": "ar", "question": "ما هي التخفيضات المتاحة عند شراء الستائر مع الأثاث؟"}
+{"chunk_id": "t002_t002_custom_curtains_en#1", "language": "en", "question": "Is there a fee for canceling a custom curtain order after measurement?"}
+{"chunk_id": "t002_t002_custom_curtains_en#1", "language": "en", "question": "What discounts are available when ordering curtains with furniture?"}
+{"chunk_id": "t002_t002_custom_curtains_en#1", "language": "ar", "question": "أقدر ألغى طلبي بعد القياس؟"}
+{"chunk_id": "t003_t003_bulk_orders_ar#0", "language": "ar", "question": "ما هو الحد الأدنى لقيمة طلب الشركات الجماعية؟"}
+{"chunk_id": "t003_t003_bulk_orders_ar#0", "language": "ar", "question": "كم وحدة يجب أن أطلب لكي تُعتبر طلبًا جماعيًا؟"}
+{"chunk_id": "t003_t003_bulk_orders_ar#0", "language": "en", "question": "What is the minimum value for corporate bulk orders?"}
+{"chunk_id": "t003_t003_bulk_orders_ar#0", "language": "en", "question": "How many units must I order for it to be considered a bulk order?"}
+{"chunk_id": "t003_t003_bulk_orders_ar#0", "language": "ar", "question": "كم الحد الأدنى لطلب الشركات؟"}
+{"chunk_id": "t003_t003_bulk_orders_ar#1", "language": "ar", "question": "ما هي نسبة الخصم على الطلبات الجماعية؟"}
+{"chunk_id": "t003_t003_bulk_orders_ar#1", "language": "ar", "question": "كم نسبة الخصم للطلبات التي تتجاوز 10,000 ريال؟"}
+{"chunk_id": "t003_t003_bulk_orders_ar#1", "language": "en", "question": "What discount is available for bulk orders?"}
+{"chunk_id": "t003_t003_bulk_orders_ar#1", "language": "en", "question": "What is the discount for orders over 10,000 SAR?"}
+{"chunk_id": "t003_t003_bulk_orders_ar#1", "language": "ar", "question": "كم خصم على الطلبات الكبيرة؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "كم دقيقة تستغرق عملية تركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "كم الوقت الموصى به لتركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "en", "question": "How long does wardrobe assembly take?"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "en", "question": "What is the recommended time for wardrobe assembly?"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "ما الأدوات المطلوبة لتركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "كم عدد المسامير الموصى بها؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "en", "question": "What tools are needed for wardrobe assembly?"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "en", "question": "How many extra screws are recommended?"}
+{"chunk_id": "t005_t005_pickup_ar#0", "language": "ar", "question": "كم يومًا لدي لاستلام طلبي من المتجر؟"}
+{"chunk_id": "t005_t005_pickup_ar#0", "language": "ar", "question": "ما هي مدة استلام الطلبات من المتجر؟"}
+{"chunk_id": "t005_t005_pickup_ar#0", "language": "en", "question": "How many days do I have to pick up my order from the store?"}
+{"chunk_id": "t005_t005_pickup_ar#0", "language": "en", "question": "What is the store pickup window?"}
+{"chunk_id": "t005_t005_pickup_ar#0", "language": "ar", "question": "كم يوم عندي عشان أستلم طلبي من المتجر؟"}
+{"chunk_id": "t005_t005_pickup_ar#1", "language": "ar", "question": "هل هناك رسوم لاستلام المنتج من المتجر؟"}
+{"chunk_id": "t005_t005_pickup_ar#1", "language": "ar", "question": "كم رسوم الاستلام من المتجر خارج الرياض؟"}
+{"chunk_id": "t005_t005_pickup_ar#1", "language": "en", "question": "Are there any fees for store pickup?"}
+{"chunk_id": "t005_t005_pickup_ar#1", "language": "en", "question": "How much is the store pickup fee outside Riyadh?"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "كم يومًا ينطبق ضمان مطابقة الأسعار؟"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "هل يمكنني المطالبة بمطابقة الأسعار بعد 30 يومًا؟"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "en", "question": "How long does the price match guarantee last?"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "en", "question": "Can I claim a price match after 30 days?"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "ضمان الأسعار كم يوم؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "ar", "question": "ما هي شروط ضمان مطابقة الأسعار؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "ar", "question": "كم يجب أن يكون الفرق في السعر لتتمكن من المطالبة؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "en", "question": "What are the terms of the price match guarantee?"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "en", "question": "How much of a price difference is needed to claim it?"}
+{"chunk_id": "t007_t007_damaged_mixed#0", "language": "ar", "question": "كم يومًا لدي لتقديم مطالبة العنصر التالف؟"}
+{"chunk_id": "t007_t007_damaged_mixed#0", "language": "ar", "question": "هل يمكنني تقديم مطالبة بعد 7 أيام إذا لم ألاحظ الأضرار؟"}
+{"chunk_id": "t007_t007_damaged_mixed#0", "language": "en", "question": "How many days do I have to submit a damaged item claim?"}
+{"chunk_id": "t007_t007_damaged_mixed#0", "language": "en", "question": "Can I submit a claim after 7 days if I didn't notice the damage immediately?"}
+{"chunk_id": "t007_t007_damaged_mixed#0", "language": "ar", "question": "كم يوم عندي عشان أرفع مطالبة؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "كم تكلفة مطالبة بسبب خطأ في التوصيل؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "ما الفرق بين رسوم الأخطاء في التوصيل والضرر الميكانيكي؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "en", "question": "What is the cost of a claim due to delivery error?"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "en", "question": "What's the difference in fees between delivery errors and mechanical damage?"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "كم يخصم مني إذا طلبت بسبب خطأ في التوصيل؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "كم مسافة يجب أن تكون بين الأسرّة والراوتر؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "ما هي الخطوات إذا لم تتمكن من الاتصال بالواي فاي؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "en", "question": "How far should the smart bed be from the router?"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "en", "question": "What steps should I take if I can't connect to Wi-Fi?"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "أي بعد بين السرير والراوتر؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#1", "language": "ar", "question": "كم ساعة تدوم البطارية في وضع الاستخدام؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#1", "language": "ar", "question": "كم يوم تدوم البطارية في وضع الانتظار؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#1", "language": "en", "question": "How long does the battery last in use mode?"}
+{"chunk_id": "t008_t008_smart_beds_ar#1", "language": "en", "question": "How long does the battery last in standby mode?"}
+{"chunk_id": "t008_t008_smart_beds_ar#1", "language": "ar", "question": "كم ساعة تدوم البطارية؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#0", "language": "ar", "question": "كم مرة يجب تنظيف الأثاث الخارجي؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#0", "language": "ar", "question": "ما نوع المنظفات المناسبة لتنظيف الأثاث الخارجي؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#0", "language": "en", "question": "How often should outdoor furniture be cleaned?"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#0", "language": "en", "question": "What type of detergents are suitable for cleaning outdoor furniture?"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#0", "language": "ar", "question": "كم مرة ينصح بتنظيف الأثاث الخارجي؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "ما هي أسعار وسادات حماية الأثاث من الأشعة الشمسية؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "كم يومًا يُسمح للأثاث بالبقاء دون تغطية؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "What is the price of UV protection covers for outdoor furniture?"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "How many days can outdoor furniture stay uncovered?"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "كم تكلفة وسادة حماية الأثاث الخارجي؟"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "ar", "question": "كم يومًا لدي لدفع الفاتورة؟"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "ar", "question": "ما هي شروط السداد للفواتير؟"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "en", "question": "How many days do I have to pay the invoice?"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "en", "question": "What are the payment terms for invoices?"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "ar", "question": "كم يوم عندي عشان أدفع الفاتورة؟"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "ar", "question": "ما هي نسبة ضريبة القيمة المضافة؟"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "ar", "question": "هل تشمل ضريبة القيمة المضافة جميع المعاملات؟"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "en", "question": "What is the VAT rate?"}
+{"chunk_id": "t010_t010_invoicing_en#0", "language": "en", "question": "Does VAT apply to all B2B transactions?"}
+{"chunk_id": "t010_t010_invoicing_en#2", "language": "ar", "question": "ما هي وسائل الدفع المقبولة؟"}
+{"chunk_id": "t010_t010_invoicing_en#2", "language": "ar", "question": "هل هناك خصومات على الدفع المبكر؟"}
+{"chunk_id": "t010_t010_invoicing_en#2", "language": "en", "question": "What payment methods are accepted?"}
+{"chunk_id": "t010_t010_invoicing_en#2", "language": "en", "question": "Is there a discount for early payment?"}
+{"chunk_id": "t010_t010_invoicing_en#2", "language": "ar", "question": "هل يجوز أدفع بالبطاقة الائتمانية؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "كم مدة العمل المطلوبة للحصول على خصم 20%؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "هل الخصم متاح للعاملين الجدد؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "en", "question": "How long must an employee work to get a 20% discount?"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "en", "question": "Are new employees eligible for discounts?"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "كم شهور عندي عشان أحصل على خصم 20%؟"}
+{"chunk_id": "t011_t011_discounts_ar#1", "language": "ar", "question": "هل الخصم يشمل المنتجات المخصصة؟"}
+{"chunk_id": "t011_t011_discounts_ar#1", "language": "ar", "question": "ما هي المنتجات التي لا تشملها الخصومات؟"}
+{"chunk_id": "t011_t011_discounts_ar#1", "language": "en", "question": "Does the discount include custom-made products?"}
+{"chunk_id": "t011_t011_discounts_ar#1", "language": "en", "question": "What products are excluded from discounts?"}
+{"chunk_id": "t011_t011_discounts_ar#1", "language": "ar", "question": "المنتجات المخصصة، هل الخصم يشملها؟"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#0", "language": "ar", "question": "كم يومًا لدي لحجز موعد في المعرض؟"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#0", "language": "ar", "question": "هل يمكنني حجز موعد بعد تسجيلي؟"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#0", "language": "en", "question": "How many days do I have to book a showroom appointment?"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#0", "language": "en", "question": "Can I book an appointment after registration?"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#0", "language": "ar", "question": "كم يوم عندي عشان أحجز موعد في المعرض؟"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#1", "language": "ar", "question": "ما الغرامة على إلغاء الموعد؟"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#1", "language": "ar", "question": "هل هناك غرامة عند إلغاء الموعد؟"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#1", "language": "en", "question": "What is the cancellation fee?"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#1", "language": "en", "question": "Is there a fee for cancelling an appointment?"}
+{"chunk_id": "t012_t012_showroom_appointment_ar#1", "language": "ar", "question": "لو ألغيت موعدي، هل أدفع غرامة؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "كم مدة فترة تجربة الوسادة؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "هل تختلف فترة التجربة حسب نوع المنتج؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "en", "question": "How long is the mattress trial period?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "en", "question": "Does the trial period vary by product type?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "كم يوم تجربة الوسادة؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#1", "language": "ar", "question": "ما هي شروط استرجاع الوسادة؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#1", "language": "ar", "question": "هل يتم استرجاع المبلغ بالكامل خلال فترة التجربة؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#1", "language": "en", "question": "What are the return conditions for the mattress?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#1", "language": "en", "question": "Is the full amount refunded during the trial period?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#1", "language": "ar", "question": "أقدر أرجع الوسادة واحصل على فلوسي؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "كم مدة ضمان منتجات الإضاءة؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "هل الضمان يشمل الأجزاء المكسورة؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "en", "question": "How long is the warranty for lighting products?"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "en", "question": "Does the warranty cover broken parts?"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "ضمان الإضاءة كم سنة؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "كم تكلفة تركيب الإضاءة العادية؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "كم يوم يستغرق تركيب الإضاءة الخاصة؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "en", "question": "What is the cost of installing regular lighting?"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "en", "question": "How many days does it take to install custom lighting?"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "تركيب الإضاءة الخاصة كم يوم؟"}
+{"chunk_id": "t015_t015_safety_ar#0", "language": "ar", "question": "ما هي المعايير التي يخضع لها الأثاث للأطفال؟"}
+{"chunk_id": "t015_t015_safety_ar#0", "language": "ar", "question": "هل منتجاتكم معتمدة دوليًا؟"}
+{"chunk_id": "t015_t015_safety_ar#0", "language": "en", "question": "What international standards does children's furniture comply with?"}
+{"chunk_id": "t015_t015_safety_ar#0", "language": "en", "question": "Are your products internationally certified?"}
+{"chunk_id": "t015_t015_safety_ar#1", "language": "ar", "question": "كم يومًا لدي لإكمال تركيب الأثاث؟"}
+{"chunk_id": "t015_t015_safety_ar#1", "language": "ar", "question": "هل يمكنني طلب مساعدة في التركيب؟"}
+{"chunk_id": "t015_t015_safety_ar#1", "language": "en", "question": "How many days do I have to assemble the furniture?"}
+{"chunk_id": "t015_t015_safety_ar#1", "language": "en", "question": "Can I request assembly assistance?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "كم يستغرق تنظيف السجاد؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "هل هناك خصومات على عمليات التنظيف المبكرة؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "How long does rug cleaning take?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "Are there discounts for early cleaning?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "كم ساعة تنظيف السجاد؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "كم تكلفة خدمة تنظيف السجاد؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "هل هناك رسوم إضافية إذا كان السجاد ملوثًا؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "What is the cost of rug cleaning?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "Are there additional fees if the rug is contaminated?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "كم تكلفة تنظيف السجاد؟"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "ar", "question": "كم يومًا يمكنني إيجار الأثاث؟"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "ar", "question": "هل هناك رسوم إضافية بعد 7 أيام؟"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "How many days can I rent furniture?"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "Are there extra charges after 7 days?"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "ar", "question": "أقدر أؤجر الأثاث كم يوم؟"}
+{"chunk_id": "t017_t017_rental_mixed#1", "language": "ar", "question": "كم نسبة الضمان ضد الأضرار؟"}
+{"chunk_id": "t017_t017_rental_mixed#1", "language": "ar", "question": "ما هي التكاليف في حالة تلف الأثاث؟"}
+{"chunk_id": "t017_t017_rental_mixed#1", "language": "en", "question": "What is the damage deposit percentage?"}
+{"chunk_id": "t017_t017_rental_mixed#1", "language": "en", "question": "What are the costs if the furniture is damaged?"}
+{"chunk_id": "t017_t017_rental_mixed#1", "language": "ar", "question": "كم الضمان ضد الأضرار؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "كم خطوة مطلوبة لإنشاء قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "كم يومًا يستغرق مراجعة طلب إنشاء قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "How many steps are required to create a gift registry?"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "How many days does it take to review a gift registry request?"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "كم خطوة عشان أنشأ قائمة هدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "ما الحد الأدنى والحد الأقصى لقيمة عنصر في قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "كم عدد العناصر المسموح بها في قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "en", "question": "What is the minimum and maximum value for an item in a gift registry?"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "en", "question": "How many items are allowed in a gift registry?"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "ما أقل وأعلى قيمة لعنصر في قائمة الهدايا؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "ar", "question": "كم نسبة الخصم على الأثاث الجاهز؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "ar", "question": "هل هناك خصومات على التصميمات المخصصة؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "en", "question": "What is the discount on ready-made furniture?"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "en", "question": "Are there discounts on custom designs?"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "ar", "question": "أي نسبة خصم على الأثاث الجاهز؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#1", "language": "ar", "question": "هل التوصيل مجاني في حملة رمضان؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#1", "language": "ar", "question": "كم تكلفة التوصيل إذا كانت القيمة أقل من 1000 ريال؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#1", "language": "en", "question": "Is delivery free during Ramadan campaign?"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#1", "language": "en", "question": "What is delivery cost if order value is less than 1000 SAR?"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#1", "language": "ar", "question": "أقدر أطلب وتوصل مجانا في رمضان؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "ar", "question": "كم يومًا يستمر مزاد المخزن؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "ar", "question": "هل يمكن تمديد فترة المزاد؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "en", "question": "How long does the warehouse sale last?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "en", "question": "Can the sale period be extended?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "ar", "question": "كم يوم مدة المزاد؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "ما هي أعلى خصم ممكن في مزاد المخزن؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "كم خصم على العروض الخاصة؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "en", "question": "What is the maximum discount available?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "en", "question": "How much discount is offered on special items?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "أي خصم أعلى في المزاد؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "كم يومًا يستغرق فتح الحساب المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "هل هناك مدة أقصى لفتح الحساب؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "en", "question": "How long does it take to open a corporate account?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "en", "question": "Is there a maximum time to open a corporate account?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "كم يوم عندي عشان أفتح حسابي المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "كم مستندًا مطلوبًا لفتح الحساب المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "ما هي المستندات الرئيسية؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "en", "question": "How many documents are required for a corporate account?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "en", "question": "What are the main documents needed?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "كم وثيقة أحتاج عشان أفتح حسابي؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#0", "language": "ar", "question": "كم مدة الاستجابة الأولى لمشكلة حاسوبية حرجة؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#0", "language": "ar", "question": "هل الدعم متاح على مدار الساعة؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#0", "language": "en", "question": "What is the first response time for critical IT issues?"}
+{"chunk_id": "t022_t022_it_helpdesk_en#0", "language": "en", "question": "Is IT support available 24/7?"}
+{"chunk_id": "t022_t022_it_helpdesk_en#0", "language": "ar", "question": "كم وقت عشان يجيبوا على مشكلة حاسوبية؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#1", "language": "ar", "question": "كم مدة حل مشكلة حاسوبية غير حرجة؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#1", "language": "ar", "question": "كم مدة حل المشكلات الحرجة؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#1", "language": "en", "question": "How long does it take to resolve non-critical IT issues?"}
+{"chunk_id": "t022_t022_it_helpdesk_en#1", "language": "en", "question": "What is the resolution time for critical IT issues?"}
+{"chunk_id": "t022_t022_it_helpdesk_en#1", "language": "ar", "question": "كم مدة حل المشكلات الحاسوبية؟"}
+{"chunk_id": "t022_t022_it_helpdesk_en#2", "language": "en", "question": "What compensation is available if the SLA is not met?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "ما هي البيانات التي تجمعها الشركة؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "هل تجمع الشركة معلومات شخصية؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "en", "question": "What data does the company collect?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "en", "question": "Does the company collect personal information?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "الشركة تجمع أي بيانات؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "ar", "question": "كم مدة احتفاظ الشركة بالبيانات الشخصية؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "ar", "question": "هل تُحْفَظ السجلات المالية لفترة أطول؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "en", "question": "How long does the company retain personal data?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "en", "question": "Are financial records retained for a longer period?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "ar", "question": "السجلات المالية تُحْفَظ كم سنة؟"}
+{"chunk_id": "t024_t024_installation_code_en#0", "language": "ar", "question": "كم دقيقة يحق للعميل أن ينتظر الفني؟"}
+{"chunk_id": "t024_t024_installation_code_en#0", "language": "ar", "question": "ما هي مدة الوصول المسموح بها للتقني؟"}
+{"chunk_id": "t024_t024_installation_code_en#0", "language": "en", "question": "How long can a customer wait for the technician?"}
+{"chunk_id": "t024_t024_installation_code_en#0", "language": "en", "question": "What is the allowed arrival time for technicians?"}
+{"chunk_id": "t024_t024_installation_code_en#0", "language": "ar", "question": "كم دقيقة أقدر أنتظر الفني؟"}
+{"chunk_id": "t024_t024_installation_code_en#1", "language": "ar", "question": "ما هي مدة استبدال الأضرار؟"}
+{"chunk_id": "t024_t024_installation_code_en#1", "language": "ar", "question": "هل يمكن للعميل استرجاع المبلغ إذا لم يتم إصلاح الأضرار؟"}
+{"chunk_id": "t024_t024_installation_code_en#1", "language": "en", "question": "What is the replacement time for damages?"}
+{"chunk_id": "t024_t024_installation_code_en#1", "language": "en", "question": "Can a customer get a refund if damage is not fixed?"}
+{"chunk_id": "t024_t024_installation_code_en#1", "language": "ar", "question": "لو ما عرفوا يبدلون الأضرار، أقدر أرجع فلوسي؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#0", "language": "ar", "question": "ما هي الارتفاعات الموصى بها لكرسي المكتب؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#0", "language": "en", "question": "What are the recommended height ranges for office chairs?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#0", "language": "ar", "question": "كم الارتفاع الأعلى لكرسي المكتب؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#0", "language": "ar", "question": "ما الزاوية المثالية لظهر كرسي المكتب؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#0", "language": "en", "question": "What is the ideal backrest angle for office chairs?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#0", "language": "ar", "question": "زاوية الظهر كم تكون في كرسي المكتب؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "ما الزاوية المثالية للجلوس؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "What is the ideal sitting angle?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "كم زاوية الجلوس الأفضل؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "ما الزاوية المثالية للمرفق أثناء العمل؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "What is the ideal elbow angle while working?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "كم زاوية المرفق الأفضل أثناء الكتابة؟"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#0", "language": "ar", "question": "كم يوم يستغرق القياس والتصميم؟"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#0", "language": "ar", "question": "هل يشمل القياس زيارة ميدانية؟"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#0", "language": "en", "question": "How long does the measurement and design process take?"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#0", "language": "en", "question": "Does the measurement include a site visit?"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#0", "language": "ar", "question": "كم يوم يأخذ القياس والتصميم؟"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#1", "language": "ar", "question": "كم يوم يستغرق إنتاج الخزائن المخصصة؟"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#1", "language": "ar", "question": "ما الفرق بين الإنتاج العادي والخزائن المخصصة؟"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#1", "language": "en", "question": "How long does it take to produce custom cabinets?"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#1", "language": "en", "question": "What is the difference between standard and custom cabinet production times?"}
+{"chunk_id": "t026_t026_kitchen_cabinet_ordering_en#1", "language": "ar", "question": "كم يوم يأخذ إنتاج الخزائن المخصصة؟"}
+{"chunk_id": "t027_t027_custom_curtains_ar#0", "language": "ar", "question": "كيف أقوم بقياس النافذة للحصول على ستارة مخصصة؟"}
+{"chunk_id": "t027_t027_custom_curtains_ar#0", "language": "ar", "question": "ما هي المعايير المطلوبة لقياس الستائر المخصصة؟"}
+{"chunk_id": "t027_t027_custom_curtains_ar#0", "language": "en", "question": "How do I measure for a custom curtain?"}
+{"chunk_id": "t027_t027_custom_curtains_ar#0", "language": "en", "question": "What are the requirements for measuring custom curtains?"}
+{"chunk_id": "t027_t027_custom_curtains_ar#0", "language": "ar", "question": "أيش المعايير المطلوبة عشان أقاس ستارة مخصصة؟"}
+{"chunk_id": "t027_t027_custom_curtains_ar#1", "language": "ar", "question": "كم يوم يستغرق إرسال الستارة بعد قياسها؟"}
+{"chunk_id": "t027_t027_custom_curtains_ar#1", "language": "ar", "question": "ما هو وقت تسليم الستائر المخصصة؟"}
+{"chunk_id": "t027_t027_custom_curtains_ar#1", "language": "en", "question": "How many days does it take to deliver the curtain after measurement?"}
+{"chunk_id": "t027_t027_custom_curtains_ar#1", "language": "en", "question": "What is the delivery time for custom curtains?"}
+{"chunk_id": "t027_t027_custom_curtains_ar#1", "language": "ar", "question": "كم يوم عندي عشان أتلقى ستاري بعد القياس؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#0", "language": "ar", "question": "كم دقيقة يجب أن أستغرق في فتح العبوة؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#0", "language": "ar", "question": "ما الذي يجب أن أتحقق منه عند فتح العبوة؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#0", "language": "en", "question": "How long should I take to unpack the wardrobe?"}
+{"chunk_id": "t029_t029_assembly_instructions_en#0", "language": "en", "question": "What should I check when unpacking?"}
+{"chunk_id": "t029_t029_assembly_instructions_en#0", "language": "ar", "question": "كم دقيقة يقدر أفتح العبوة؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#1", "language": "ar", "question": "كم مسمار مطلوب لتركيب الإطار الأساسي؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#1", "language": "ar", "question": "كم دقيقة يستغرق تركيب الإطار الأساسي؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#1", "language": "en", "question": "How many screws are needed for the base frame?"}
+{"chunk_id": "t029_t029_assembly_instructions_en#1", "language": "en", "question": "How long does it take to attach the base frame?"}
+{"chunk_id": "t029_t029_assembly_instructions_en#1", "language": "ar", "question": "كم مسمار لتركيب الإطار الأساسي؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#2", "language": "ar", "question": "كم مسمار مطلوب لتركيب اللوحات الجانبية؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#2", "language": "ar", "question": "كم دقيقة يستغرق تركيب اللوحات الجانبية؟"}
+{"chunk_id": "t029_t029_assembly_instructions_en#2", "language": "en", "question": "How many screws are needed for the side panels?"}
+{"chunk_id": "t029_t029_assembly_instructions_en#2", "language": "en", "question": "How long does it take to install the side panels?"}
+{"chunk_id": "t029_t029_assembly_instructions_en#2", "language": "ar", "question": "كم مسمار للوحات الجانبية؟"}
+{"chunk_id": "t031_t031_price_match_en#0", "language": "ar", "question": "كم يومًا لدي لمقارنة السعر؟"}
+{"chunk_id": "t031_t031_price_match_en#0", "language": "ar", "question": "ما هو نسبة التعويض عند مطابقة الأسعار؟"}
+{"chunk_id": "t031_t031_price_match_en#0", "language": "en", "question": "How many days do I have to compare the price?"}
+{"chunk_id": "t031_t031_price_match_en#0", "language": "en", "question": "What is the refund percentage for price matching?"}
+{"chunk_id": "t031_t031_price_match_en#0", "language": "ar", "question": "كم يوم عندي عشان أقارن السعر؟"}
+{"chunk_id": "t031_t031_price_match_en#1", "language": "ar", "question": "ما هي مدة الضمان في سياسة المطابقة المميزة؟"}
+{"chunk_id": "t031_t031_price_match_en#1", "language": "ar", "question": "ما نسبة التعويض في سياسة المطابقة المميزة؟"}
+{"chunk_id": "t031_t031_price_match_en#1", "language": "en", "question": "What is the guarantee period in the premium price match policy?"}
+{"chunk_id": "t031_t031_price_match_en#1", "language": "en", "question": "What is the refund percentage in the premium price match policy?"}
+{"chunk_id": "t031_t031_price_match_en#1", "language": "ar", "question": "ما المدة في سياسة المطابقة المميزة؟"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "كم يومًا لدي لتقديم مطالبة على البضائع التالفة؟"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "متى يُعاد المبلغ المدفوع في حالة البضائع التالفة؟"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "en", "question": "When is the money refunded for damaged items?"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "كم يوم عندي عشان أقدّم مطالبة على الشي تالفة؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "كم يومًا يستغرق استبدال البضائع التالفة؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "هل هناك رسوم معالجة على المطالبات؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "en", "question": "How long does it take to replace damaged items?"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "en", "question": "Are there processing fees for claims?"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "كم يوم يأخذو عشان يبدلون الشي تالفة؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "كيف أصلح مشاكل الاتصال بالسرير الذكي؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "ما مسافة الواي فاي الموصى بها من السرير الذكي؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "en", "question": "How do I fix connectivity issues with the smart bed?"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "en", "question": "What is the recommended Wi-Fi distance from the smart bed?"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "أيهما أعمل علشان أصلح الاتصال بالسرير الذكي؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "كم ساعة يحتاج السرير الذكي للشحن؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "أيضاً، كم يوم للاتصال بدعم العملاء إذا استمرت المشكلة؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "en", "question": "How many hours does the smart bed require for charging?"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "en", "question": "Also, how many days to contact customer support if the issue persists?"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "كم ساعة الشحن متاع السرير الذكي؟"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#0", "language": "ar", "question": "ما هي نسبة الضريبة المضافة المطبقة؟"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#0", "language": "ar", "question": "هل جميع المنتجات تخضع للضريبة المضافة؟"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#0", "language": "en", "question": "What is the VAT rate applied?"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#0", "language": "en", "question": "Are all products subject to VAT?"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#0", "language": "ar", "question": "شو نسبة الضريبة المضافة؟"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#1", "language": "ar", "question": "كم يومًا يستغرق إرسال الفاتورة؟"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#1", "language": "ar", "question": "كم مدة دفع الفاتورة؟"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#1", "language": "en", "question": "How many days does it take to send the invoice?"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#1", "language": "en", "question": "What is the payment period for the invoice?"}
+{"chunk_id": "t035_t035_invoicing_vat_ar#1", "language": "ar", "question": "كم يوم يتأخر إرسال الفاتورة؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "كم عدد الأشهر التي يجب أن أعملها قبل الحصول على الخصومات؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "en", "question": "How many months must I work before getting employee discounts?"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "en", "question": "Are employee discounts available immediately after employment?"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "كم شهر عشان أحق بخصم الموظف؟"}
+{"chunk_id": "t036_t036_discounts_ar#1", "language": "ar", "question": "كم نسبة الخصم على الأثاث الخفيف؟"}
+{"chunk_id": "t036_t036_discounts_ar#1", "language": "ar", "question": "هل الخصم مختلف حسب نوع المنتج؟"}
+{"chunk_id": "t036_t036_discounts_ar#1", "language": "en", "question": "What is the discount rate for light furniture?"}
+{"chunk_id": "t036_t036_discounts_ar#1", "language": "en", "question": "Does the discount vary by product type?"}
+{"chunk_id": "t036_t036_discounts_ar#1", "language": "ar", "question": "أي نسبة خصم للأثاث الخفيف؟"}
+{"chunk_id": "t039_t039_lighting_faq_en#0", "language": "ar", "question": "كم مدة الضمان لمنتجات المصباح؟"}
+{"chunk_id": "t039_t039_lighting_faq_en#0", "language": "ar", "question": "هل المصباح الذكي يملك ضمان أطول؟"}
+{"chunk_id": "t039_t039_lighting_faq_en#0", "language": "en", "question": "What is the warranty period for light bulbs?"}
+{"chunk_id": "t039_t039_lighting_faq_en#0", "language": "en", "question": "Do smart bulbs have a longer warranty?"}
+{"chunk_id": "t039_t039_lighting_faq_en#0", "language": "ar", "question": "ضمان المصباح كم سنة؟"}
+{"chunk_id": "t039_t039_lighting_faq_en#1", "language": "ar", "question": "هل تقدمون تركيب مجاني؟"}
+{"chunk_id": "t039_t039_lighting_faq_en#1", "language": "ar", "question": "كم تكلفة التركيب خارج الرياض؟"}
+{"chunk_id": "t039_t039_lighting_faq_en#1", "language": "en", "question": "Do you offer free installation?"}
+{"chunk_id": "t039_t039_lighting_faq_en#1", "language": "en", "question": "What is the installation cost in other cities?"}
+{"chunk_id": "t039_t039_lighting_faq_en#1", "language": "ar", "question": "تركيب المصباح كم تكلف؟"}
+{"chunk_id": "t040_t040_children_safety_en#0", "language": "ar", "question": "ما المعايير السلامة التي يجب أن تلتزم بها الأثاث للأطفال؟"}
+{"chunk_id": "t040_t040_children_safety_en#0", "language": "ar", "question": "هل الأثاث للأطفال يلبي معايير السلامة؟"}
+{"chunk_id": "t040_t040_children_safety_en#0", "language": "en", "question": "What safety standards must children's furniture meet?"}
+{"chunk_id": "t040_t040_children_safety_en#0", "language": "en", "question": "Does your children's furniture comply with safety standards?"}
+{"chunk_id": "t040_t040_children_safety_en#0", "language": "ar", "question": "الأثاث للأطفال متبع معايير السلامة؟"}
+{"chunk_id": "t040_t040_children_safety_en#1", "language": "ar", "question": "هل الأثاث المرتفع للأطفال يحتاج إلى تثبيت؟"}
+{"chunk_id": "t040_t040_children_safety_en#1", "language": "ar", "question": "كم يومًا يُمنح للعملاء لاستلام مجموعات التثبيت المجانية؟"}
+{"chunk_id": "t040_t040_children_safety_en#1", "language": "en", "question": "Does tall children's furniture require anchoring?"}
+{"chunk_id": "t040_t040_children_safety_en#1", "language": "en", "question": "How many days do customers have to receive the free anchoring kits?"}
+{"chunk_id": "t040_t040_children_safety_en#1", "language": "ar", "question": "الأثاث المرتفع للأطفال بيحطّ على الجدار؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "كم تدوم عملية تنظيف السجاد؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "كم يومًا يستغرق إعادته بعد التنظيف؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "en", "question": "How long does the rug cleaning process take?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "en", "question": "How many days does it take to return the rug after cleaning?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "كم وقت يخلّي السجادة تنظّف؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#1", "language": "ar", "question": "ما هي أسعار تنظيف السجاد؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#1", "language": "ar", "question": "هل هناك خصومات عند شراء أكثر من سجادة؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#1", "language": "en", "question": "What is the price for rug cleaning?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#1", "language": "en", "question": "Are there discounts for buying more than one rug?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#1", "language": "ar", "question": "أيّه السعر لتنظيف السجادة؟"}
+{"chunk_id": "t042_t042_rental_en#0", "language": "ar", "question": "كم مدة الإيجار المسموح بها للفعاليات؟"}
+{"chunk_id": "t042_t042_rental_en#0", "language": "ar", "question": "هل يمكن إيجار الأثاث لفترة أطول من 3 أيام؟"}
+{"chunk_id": "t042_t042_rental_en#0", "language": "en", "question": "What is the minimum rental duration for events?"}
+{"chunk_id": "t042_t042_rental_en#0", "language": "en", "question": "Can I rent furniture for more than 3 days?"}
+{"chunk_id": "t042_t042_rental_en#0", "language": "ar", "question": "أقدر أؤجر الأثاث لفترة أطول من 3 أيام؟"}
+{"chunk_id": "t042_t042_rental_en#1", "language": "ar", "question": "كم قيمة الضمانة المطلوبة لإيجار الأثاث للفعاليات؟"}
+{"chunk_id": "t042_t042_rental_en#1", "language": "ar", "question": "هل هناك رسوم إضافية لإرجاع الأثاث في حالة سيئة؟"}
+{"chunk_id": "t042_t042_rental_en#1", "language": "en", "question": "What is the deposit required for event rentals?"}
+{"chunk_id": "t042_t042_rental_en#1", "language": "en", "question": "Is there an extra fee for returning furniture in poor condition?"}
+{"chunk_id": "t042_t042_rental_en#1", "language": "ar", "question": "شو قيمة الضمانة لتأجير الأثاث للفعاليات؟"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#0", "language": "ar", "question": "كم نسبة الخصم في رمضان؟"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#0", "language": "ar", "question": "هل هناك خصومات بعد رمضان؟"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#0", "language": "en", "question": "What is the discount during Ramadan?"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#0", "language": "en", "question": "Are there discounts after Ramadan?"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#0", "language": "ar", "question": "ما نسبة الخصم في رمضان؟"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#1", "language": "ar", "question": "كم يجب أن يكون طلبي للحصول على الشحن المجاني؟"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#1", "language": "ar", "question": "هل يشمل الشحن المجاني تركيب الأثاث؟"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#1", "language": "en", "question": "How much should my order be for free delivery?"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#1", "language": "en", "question": "Does free delivery include installation?"}
+{"chunk_id": "t044_t044_ramadan_eid_campaign_en#1", "language": "ar", "question": "كم طلبي كي يكون شحنه مجاني؟"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#0", "language": "ar", "question": "ما هي أعلى نسبة خصم متاحة في مبيعات المخزن؟"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#0", "language": "ar", "question": "هل هناك خصومات تصل إلى 50%؟"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#0", "language": "en", "question": "What is the highest discount available in the warehouse sale?"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#0", "language": "en", "question": "Are there discounts up to 50%?"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#0", "language": "ar", "question": "ما أقصى نسبة خصم في مبيعات المخزن؟"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#1", "language": "ar", "question": "متى تبدأ مبيعات المخزن؟"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#1", "language": "ar", "question": "ما هي مدة مبيعات المخزن؟"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#1", "language": "en", "question": "When does the warehouse sale start?"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#1", "language": "en", "question": "What is the duration of the warehouse sale?"}
+{"chunk_id": "t045_t045_warehouse_sale_mixed#1", "language": "ar", "question": "متى يبدأ مبيعات المخزن؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#0", "language": "ar", "question": "كم يوم يستغرق معالجة طلب الحساب؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#0", "language": "ar", "question": "ما مدة معالجة طلبات الشركات؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#0", "language": "en", "question": "How many days does it take to process an account request?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#0", "language": "en", "question": "What is the processing time for corporate accounts?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#0", "language": "ar", "question": "كم يوم لمعالجة طلبي؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "كم مستندًا مطلوبًا لفتح حساب الشركات؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "ما هي المستندات الأساسية لفتح الحساب؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "en", "question": "How many documents are required for corporate account opening?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "en", "question": "What are the essential documents for opening a corporate account?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "كم وثيقة محتاجة عشان أفتح حساب؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#0", "language": "ar", "question": "ما هي مدة الاستجابة لتذاكر الدعم الفني؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#0", "language": "en", "question": "What is the response time for IT helpdesk tickets?"}
+{"chunk_id": "t047_t047_it_helpdesk_en#0", "language": "ar", "question": "كم دقيقة يستغرق الدعم عشان يجيبني؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#1", "language": "ar", "question": "كم مدة حل مشكلة حاسوبية حرجة؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#1", "language": "ar", "question": "كم مدة حل تذاكر الدعم الفني؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#1", "language": "en", "question": "How long does it take to resolve IT helpdesk tickets?"}
+{"chunk_id": "t047_t047_it_helpdesk_en#2", "language": "ar", "question": "هل يمكنني طلب الدعم الفني في أي وقت؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#2", "language": "ar", "question": "ما هو البريد الإلكتروني لطلب الدعم الفني؟"}
+{"chunk_id": "t047_t047_it_helpdesk_en#2", "language": "en", "question": "Can I request IT support at any time?"}
+{"chunk_id": "t047_t047_it_helpdesk_en#2", "language": "en", "question": "What is the email address for IT helpdesk?"}
+{"chunk_id": "t047_t047_it_helpdesk_en#2", "language": "ar", "question": "هل يمكنني أطلب الدعم عشان شغلت الكومبيوتر؟"}
+{"chunk_id": "t048_t048_privacy_ar#0", "language": "ar", "question": "ما نوع البيانات الشخصية التي تجمعها الشركة؟"}
+{"chunk_id": "t048_t048_privacy_ar#0", "language": "en", "question": "What types of personal data does the company collect?"}
+{"chunk_id": "t048_t048_privacy_ar#0", "language": "ar", "question": "الشركة تجمع بياناتي منو؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "ما الغرض من استخدام بياناتي الشخصية؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "en", "question": "What is the purpose of using my personal data?"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "لما تستخدم بياناتي الشخصية؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#0", "language": "ar", "question": "كم دقيقة يحق للفني التأخير؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#0", "language": "ar", "question": "ما هي مدة الوصول المسموح لها؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#0", "language": "en", "question": "How many minutes can a technician be late?"}
+{"chunk_id": "t049_t049_installation_code_mixed#0", "language": "en", "question": "What is the allowed arrival time window?"}
+{"chunk_id": "t049_t049_installation_code_mixed#0", "language": "ar", "question": "الفني يقدر يتأخر كم دقيقة؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "كم نسبة الإنجاز المطلوبة من الفني؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "هل يحق للفني أن يترك جزء من العمل؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "What is the required completion percentage for a technician?"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "Can a technician leave part of the job unfinished?"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "الفني يقدر يترك جزء من العمل؟"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#0", "language": "ar", "question": "كم ارتفاع الكرسي القابل للتعديل؟"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#0", "language": "ar", "question": "ما هي الزوايا القابلة للتعديل للكرسي؟"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#0", "language": "en", "question": "What is the adjustable height range of the chair?"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#0", "language": "en", "question": "What is the maximum recline angle of the chair?"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#0", "language": "ar", "question": "كم ارتفاع الكرسي؟"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#1", "language": "ar", "question": "كم ارتفاع دعم الظهر القابل للتعديل؟"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#1", "language": "ar", "question": "ما هو مدى تعديل راحة الرقبة؟"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#1", "language": "en", "question": "How much can the lumbar support be adjusted?"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#1", "language": "en", "question": "What is the vertical adjustment range of the headrest?"}
+{"chunk_id": "t050_t050_ergonomics_guide_en#1", "language": "ar", "question": "كم دعم الظهر يمكن تعديله؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#0", "language": "ar", "question": "كم عدد خيارات الألوان والأنماط المتاحة؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#0", "language": "ar", "question": "كم نوعًا من الأسطح يمكن اختيارها؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#0", "language": "en", "question": "How many color and style options are available?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#0", "language": "en", "question": "How many surface types can be chosen?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#0", "language": "ar", "question": "كم نوع سطح يمكن أخذه؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "كم يومًا يستغرق إرسال تأكيد الطلب؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "كم نسبة المبلغ المدفوع مسبقًا؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "en", "question": "How long does it take to send the order confirmation?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "en", "question": "What percentage of the amount is paid upfront?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "كم نسبة الدفعة المقدمة؟"}
+{"chunk_id": "t052_t052_custom_curtains_en#0", "language": "ar", "question": "هل يتم القياس في الموقع؟"}
+{"chunk_id": "t052_t052_custom_curtains_en#0", "language": "en", "question": "How long does the custom curtain measurement take?"}
+{"chunk_id": "t052_t052_custom_curtains_en#0", "language": "en", "question": "Is the measurement done on-site?"}
+{"chunk_id": "t052_t052_custom_curtains_en#0", "language": "ar", "question": "كم يوم القياس يكون في الموقع؟"}
+{"chunk_id": "t052_t052_custom_curtains_en#1", "language": "ar", "question": "هل قياس الستائر مجاني خارج الرياض؟"}
+{"chunk_id": "t052_t052_custom_curtains_en#1", "language": "ar", "question": "كم رسوم القياس في المدن الأخرى؟"}
+{"chunk_id": "t052_t052_custom_curtains_en#1", "language": "en", "question": "Is the measurement free outside Riyadh?"}
+{"chunk_id": "t052_t052_custom_curtains_en#1", "language": "en", "question": "How much is the on-site measurement fee in other cities?"}
+{"chunk_id": "t052_t052_custom_curtains_en#1", "language": "ar", "question": "كم تكلفة قياس الستائر خارج الرياض؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "ar", "question": "كم دقيقة يستغرق تركيب الخزينة المعيارية؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "ar", "question": "كم عدد القطع في خزينة معيارية؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "en", "question": "How long does it take to assemble a standard wardrobe?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "en", "question": "How many pieces are in a standard wardrobe?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "ar", "question": "كم دقيقة لتركيب خزينة معيارية؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "كم دقيقة يستغرق تركيب الخزينة المميزة؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "كم عدد القطع في خزينة مميزة؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "en", "question": "How long does it take to assemble a premium wardrobe?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "en", "question": "How many pieces are in a premium wardrobe?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "كم دقيقة لتركيب خزينة مميزة؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "كم يومًا يُسمح لي بمطابقة السعر؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "هل يمكن مطابقة الأسعار بعد 14 يومًا؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "en", "question": "How many days do I have to match the price?"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "en", "question": "Can I match the price after 14 days?"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "كم يوم عندي عشان أقارن الأسعار؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "كم يومًا يستغرق معالجة طلب مطابقة الأسعار؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "هل يتم رد الفرق في السعر فور الموافقة؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "en", "question": "How long does it take to process a price match request?"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "en", "question": "Is the price difference refunded immediately after approval?"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "كم يوم يستغرق رد الفرق في السعر؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "كم يومًا لدي لتقديم مطالبة عن منتج تالف؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "هل يختلف الوقت إذا كان التلف أثناء الشحن؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "en", "question": "How many days do I have to submit a claim for a damaged item?"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "en", "question": "Does the time change if the damage happened during shipping?"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "كم يوم عندي عشان أطلب على منتج تالف؟"}
+{"chunk_id": "t057_t057_damaged_ar#1", "language": "ar", "question": "كم يومًا يستغرق إرجاع المبلغ؟"}
+{"chunk_id": "t057_t057_damaged_ar#1", "language": "ar", "question": "هل هناك استثناءات لاسترجاع المبلغ؟"}
+{"chunk_id": "t057_t057_damaged_ar#1", "language": "en", "question": "How long does the refund take?"}
+{"chunk_id": "t057_t057_damaged_ar#1", "language": "en", "question": "Are there exceptions for refund timelines?"}
+{"chunk_id": "t057_t057_damaged_ar#1", "language": "ar", "question": "كم يوم يستغرق استرجاع فلوسي؟"}
+{"chunk_id": "t058_t058_smartbeds_en#0", "language": "ar", "question": "كيف أعيد تشغيل سرير الذكاء الاصطناعي إذا لم يبدأ العمل؟"}
+{"chunk_id": "t058_t058_smartbeds_en#0", "language": "en", "question": "How do I reset my smart bed if it won't power on?"}
+{"chunk_id": "t058_t058_smartbeds_en#0", "language": "ar", "question": "سريري ما يشتغل، كيف أعيد تشغيله؟"}
+{"chunk_id": "t058_t058_smartbeds_en#1", "language": "ar", "question": "سريري ما يوصل بشبكة الواي فاي، ما الحل؟"}
+{"chunk_id": "t058_t058_smartbeds_en#1", "language": "en", "question": "My smart bed is not connecting to Wi-Fi, what can I do?"}
+{"chunk_id": "t058_t058_smartbeds_en#1", "language": "ar", "question": "سريري ما يوصل بالواي فاي، ايه الحل؟"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#0", "language": "ar", "question": "ما هو المحلول المناسب لتنظيف الأثاث الخارجي؟"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#0", "language": "en", "question": "What is the recommended cleaning solution for outdoor furniture?"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#1", "language": "ar", "question": "كم مرة يُمكن استخدام رذاذ حماية الأثاث الخارجي؟"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#1", "language": "ar", "question": "ما هو الفاصل الزمني بين استخدام رذاذ الحماية؟"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#1", "language": "en", "question": "How often can weather protection spray be used?"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#1", "language": "en", "question": "What is the interval between applications of weather protection spray?"}
+{"chunk_id": "t059_t059_outdoor_furniture_care_ar#1", "language": "ar", "question": "كم مرة أقدر أستخدم رذاذ الحماية؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#0", "language": "ar", "question": "كم يومًا يستغرق إصدار الفاتورة؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#0", "language": "ar", "question": "هل هناك رسوم مقدمة للفواتير الخاصة بالطلبات المخصصة؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#0", "language": "en", "question": "How long does it take to issue an invoice?"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#0", "language": "en", "question": "Is there a deposit for custom order invoices?"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#0", "language": "ar", "question": "كم يوم للفاتورة؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#0", "language": "ar", "question": "أقدر أدفع مقدمة للفاتورة الخاصة بالطلب المخصص؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#1", "language": "ar", "question": "ما هي نسبة الضريبة المضافة؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#1", "language": "ar", "question": "هل يُعفى طلب بقيمة أقل من 10,000 ريال من الضريبة؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#1", "language": "en", "question": "Are orders below 10,000 SAR exempt from VAT?"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#1", "language": "ar", "question": "نسبة الضريبة كم؟"}
+{"chunk_id": "t060_t060_invoicing_vat_ar#1", "language": "ar", "question": "طلب بـ 5000 ريال مسموح من الضريبة؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "كم نسبة الخصم للموظفين الجدد؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "ما هو الخصم للموظف المخضرم؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "en", "question": "What discount do new employees get?"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "en", "question": "What discount do experienced employees get?"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "كم الخصم للموظف الجديد؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#1", "language": "ar", "question": "كم مدة صلاحية الخصم للموظف الجديد؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#1", "language": "en", "question": "How long is the discount valid for new employees?"}
+{"chunk_id": "t061_t061_employee_discounts_ar#1", "language": "ar", "question": "كم مدة الخصم للموظف الجديد؟"}
+{"chunk_id": "t062_t062_showroom_appointment_en#0", "language": "ar", "question": "كم يومًا يمكنني حجز موعد مسبقًا؟"}
+{"chunk_id": "t062_t062_showroom_appointment_en#0", "language": "ar", "question": "كم مدة كل موعد؟"}
+{"chunk_id": "t062_t062_showroom_appointment_en#0", "language": "en", "question": "How many days in advance can I book an appointment?"}
+{"chunk_id": "t062_t062_showroom_appointment_en#0", "language": "en", "question": "How long is each appointment?"}
+{"chunk_id": "t062_t062_showroom_appointment_en#0", "language": "ar", "question": "كم يوم يمكنني حجز موعد؟"}
+{"chunk_id": "t062_t062_showroom_appointment_en#1", "language": "ar", "question": "كم مدة الإلغاء المسموح بها؟"}
+{"chunk_id": "t062_t062_showroom_appointment_en#1", "language": "ar", "question": "ما هي رسوم الإلغاء المتأخر؟"}
+{"chunk_id": "t062_t062_showroom_appointment_en#1", "language": "en", "question": "How much notice is required to cancel an appointment?"}
+{"chunk_id": "t062_t062_showroom_appointment_en#1", "language": "ar", "question": "لو ألغيت موعد بعد 24 ساعة، كم رسوم؟"}
+{"chunk_id": "t064_t064_lighting_faq_en#0", "language": "ar", "question": "كم مدة الضمان للبُلبوت؟"}
+{"chunk_id": "t064_t064_lighting_faq_en#0", "language": "ar", "question": "ما الفرق بين ضمان البُلبوت اللي إلكترونية واللي عادية؟"}
+{"chunk_id": "t064_t064_lighting_faq_en#0", "language": "en", "question": "What is the difference in warranty for LED and traditional bulbs?"}
+{"chunk_id": "t064_t064_lighting_faq_en#0", "language": "ar", "question": "ضمان البُلبوت كم سنة؟"}
+{"chunk_id": "t064_t064_lighting_faq_en#1", "language": "ar", "question": "كم وقت ي 걸ل تركيب مصابيح الإضاءة؟"}
+{"chunk_id": "t064_t064_lighting_faq_en#1", "language": "ar", "question": "هل تختلف مدة التركيب حسب التصميم؟"}
+{"chunk_id": "t064_t064_lighting_faq_en#1", "language": "en", "question": "How long does it take to install lighting fixtures?"}
+{"chunk_id": "t064_t064_lighting_faq_en#1", "language": "en", "question": "Does installation time vary based on the design?"}
+{"chunk_id": "t064_t064_lighting_faq_en#1", "language": "ar", "question": "كم ساعة تركيب مصباح الإضاءة؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#0", "language": "ar", "question": "ما هي قيود العمر للأثاث المخصص للأطفال؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#0", "language": "ar", "question": "هل يمكن استخدام الأثاث المخصص للأطفال تحت 3 سنوات لأطفال أصغر من 18 شهرًا؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#0", "language": "en", "question": "What are the age restrictions for children's furniture?"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#0", "language": "en", "question": "Can furniture labeled for under 3 years old be used by children under 18 months?"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#0", "language": "ar", "question": "هل أقدر أستخدم الأثاث المخصص للأطفال تحت 3 سنوات لأطفالي اللي مفيش 18 شهر؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "ما هي الميزات الأمنية المطلوبة للأثاث للأطفال؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "هل يُسمح باستخدام الأثاث الذي لا يحتوي على طلاء غير سام؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "en", "question": "What are the mandatory safety features for children's furniture?"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "en", "question": "Is it allowed to use furniture without non-toxic paint?"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "هل الأثاث المخصص للأطفال بيتعمل بطلاء غير سام؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#0", "language": "ar", "question": "كم يوم يستغرق تنظيف السجاد؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#0", "language": "ar", "question": "ما مدة تسليم السجاد بعد التنظيف؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#0", "language": "en", "question": "How long until the rug is delivered after cleaning?"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#0", "language": "ar", "question": "كم يوم يبقى السجاد في التنظيف؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "ar", "question": "كم رسوم تنظيف السجاد؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "ar", "question": "هل هناك خصم على السجاد الطويل؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "en", "question": "What is the rug cleaning fee?"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "en", "question": "Is there a discount for long rugs?"}
+{"chunk_id": "t067_t067_rental_en#0", "language": "ar", "question": "كم يومًا مطلوبًا للإيجار مسبقًا؟"}
+{"chunk_id": "t067_t067_rental_en#0", "language": "ar", "question": "ما هي مدة الإيجار المطلوبة للفعاليات؟"}
+{"chunk_id": "t067_t067_rental_en#0", "language": "en", "question": "How many days in advance is rental required?"}
+{"chunk_id": "t067_t067_rental_en#0", "language": "en", "question": "What is the minimum rental period for events?"}
+{"chunk_id": "t067_t067_rental_en#0", "language": "ar", "question": "كم يوم محتاج أطلب الإيجار مسبقًا؟"}
+{"chunk_id": "t067_t067_rental_en#1", "language": "ar", "question": "هل يتم تسليم الأثاث مجانًا خارج الرياض؟"}
+{"chunk_id": "t067_t067_rental_en#1", "language": "ar", "question": "كم تكلفة تسليم الأثاث في المدن الأخرى؟"}
+{"chunk_id": "t067_t067_rental_en#1", "language": "ar", "question": "أقدر أطلب الأثاث مجانًا في جدة؟"}
+{"chunk_id": "t068_t068_gift_registry_en#0", "language": "ar", "question": "كم عدد العناصر القصوى في سجل الهدايا؟"}
+{"chunk_id": "t068_t068_gift_registry_en#0", "language": "ar", "question": "هل إنشاء سجل الهدايا مجاني؟"}
+{"chunk_id": "t068_t068_gift_registry_en#0", "language": "en", "question": "What is the maximum number of items in a gift registry?"}
+{"chunk_id": "t068_t068_gift_registry_en#0", "language": "en", "question": "Is creating a gift registry free?"}
+{"chunk_id": "t068_t068_gift_registry_en#0", "language": "ar", "question": "عدد العناصر في السجل كم؟"}
+{"chunk_id": "t068_t068_gift_registry_en#1", "language": "ar", "question": "كم نسبة الخصم على المشتريات من سجل الهدايا؟"}
+{"chunk_id": "t068_t068_gift_registry_en#1", "language": "ar", "question": "هل هناك خصم إضافي عند الشراء أكثر من 500 دولار؟"}
+{"chunk_id": "t068_t068_gift_registry_en#1", "language": "en", "question": "What discount is available on purchases from the gift registry?"}
+{"chunk_id": "t068_t068_gift_registry_en#1", "language": "en", "question": "Is there an additional discount for purchases over $500?"}
+{"chunk_id": "t068_t068_gift_registry_en#1", "language": "ar", "question": "كم نسبة الخصم في السجل؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "ar", "question": "ما هي الخصومات المقدمة في رمضان؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "ar", "question": "كم نسبة الخصم في عيد الفطر؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "en", "question": "What are the discounts offered during Ramadan?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "en", "question": "What is the discount percentage for Eid al-Fitr?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "ar", "question": "كم خصم رمضان؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "ar", "question": "كم قيمة الشراء للاستفادة من الشحن المجاني في رمضان؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "ar", "question": "هل الشحن المجاني متاح في عيد الفطر؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "en", "question": "What is the minimum purchase for free delivery during Ramadan?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "en", "question": "Is free delivery available during Eid al-Fitr?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "ar", "question": "كم يجب أن أشتري عشان أحصل على شحن مجاني؟"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#0", "language": "ar", "question": "كم يومًا يستمر عرض المخزون؟"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#0", "language": "ar", "question": "متى ينتهي عرض المخزون؟"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#0", "language": "en", "question": "When does the warehouse clearance end?"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#0", "language": "ar", "question": "عرض المخزون كم يوم؟"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#1", "language": "ar", "question": "ما هي نسبة الخصومات المتاحة؟"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#1", "language": "ar", "question": "هل هناك خصومات على الإضاءة؟"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#1", "language": "en", "question": "What discount percentages are available?"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#1", "language": "en", "question": "Are there discounts on lighting products?"}
+{"chunk_id": "t070_t070_warehouse_clearance_en#1", "language": "ar", "question": "ما الأعلى خصم؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "ar", "question": "كم يومًا يستغرق معالجة الحساب؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "ar", "question": "هل يمكن تأجيل معالجة الحساب؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "en", "question": "How many days does it take to process a corporate account?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "en", "question": "Can processing be delayed?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "ar", "question": "كم يوم معالجة الحساب المؤسسي؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "كم مدة الاستجابة الأولى لتذاكر الدعم الفني؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "كم مدة حل مشكلة الدعم الفني؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "en", "question": "What is the first response time for IT helpdesk tickets?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "en", "question": "How long does it take to resolve an IT helpdesk ticket?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "كم ساعة عندي عشان أحصل على رد من الدعم؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "هل تتعامل مع القضايا الحرجة على مدار الساعة؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "كم مدة معالجة القضايا الحرجة؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "en", "question": "Do you handle critical issues 24/7?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "en", "question": "How quickly are critical issues resolved?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "ما هي مدة معالجة المشكلة في حالة تعطل أنظمة البيع؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#0", "language": "ar", "question": "كم دقيقة يجب أن ي reach الفني إلى موقع العمل؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#0", "language": "ar", "question": "هل يُعاقب الفني إذا تأخر أكثر من 48 ساعة؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#0", "language": "en", "question": "How many minutes should the technician reach the site?"}
+{"chunk_id": "t074_t074_installation_code_mixed#0", "language": "ar", "question": "كم دقيقة الفني يوصل للي موقع؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "كم مبلغ خصم إذا تصرف الفني بشكل غير محترم؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "هل يتم إيقاف الفني إذا تكرر السلوك؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "en", "question": "How much is the penalty if the technician behaves unprofessionally?"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "en", "question": "Is the technician suspended if the behavior repeats?"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "كم خصم إذا تصرف الفني بشكل سيء؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "ar", "question": "ما هو الارتفاع المثالي لكرسي المكتب؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "ar", "question": "كم يجب أن يكون ارتفاع الكرسي؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "en", "question": "What is the ideal height for an office chair?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "en", "question": "How high should an office chair be?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "ar", "question": "كم ارتفاع الكرسي المكتبية الأفضل؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "ar", "question": "ما الزاوية المثلى لظهر الكرسي؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "ar", "question": "كم يجب أن تكون زاوية الظهر؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "en", "question": "What is the ideal backrest angle for an office chair?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "en", "question": "How much should the backrest angle be?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#0", "language": "ar", "question": "كم زاوية الظهر الأفضل في كرسي المكتب؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "كم يتحمل كرسي المكتب من الوزن؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "ما هو الحد الأقصى لوزن كرسي المكتب؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "How much weight can an office chair hold?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "What is the maximum weight capacity of an office chair?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "كرسي المكتب يتحمل كم؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "كم مرة يجب أخذ استراحة عند الجلوس؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "متى يجب أن أستريح من الجلوس؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "How often should you take a break when sitting?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "When should you take a break from sitting?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "كم مرة أحتاج أستريح من الجلوس؟"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#0", "language": "ar", "question": "كم يومًا يستغرق فريق القياس في القدوم؟"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#0", "language": "ar", "question": "هل هناك خصم في موسم الذروة؟"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#0", "language": "en", "question": "How long does the measurement team take to arrive?"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#0", "language": "en", "question": "Is there a discount during peak season?"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#0", "language": "ar", "question": "كم يوم يجي فريق القياس؟"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#1", "language": "ar", "question": "هل التوصيل مجاني خارج الرياض؟"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#1", "language": "ar", "question": "كم يومًا يستغرق التركيب؟"}
+{"chunk_id": "t076_t076_kitchen_cabinets_ar#1", "language": "en", "question": "How long does installation take?"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "كم يومًا يمكنني طلب قياس الستائر فيه مجانًا؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "هل هناك رسوم على القياس بعد 48 ساعة؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "en", "question": "How many days can I request a free curtain measurement?"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "en", "question": "Is there a fee for measuring after 48 hours?"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "كم يوم يمكنني أطلب قياس الستائر مجانًا؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "كم رسوم القياس إذا طلبت بعد 48 ساعة؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "هل الرسوم تختلف حسب الوقت؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "en", "question": "What is the measurement fee if requested after 48 hours?"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "en", "question": "Does the fee vary depending on the time?"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "كم الرسوم إذا طلبت قياس بعد 48 ساعة؟"}
+{"chunk_id": "t079_t079_assembly_instructions_en#0", "language": "ar", "question": "كم دقيقة يستغرق فك التعبئة؟"}
+{"chunk_id": "t079_t079_assembly_instructions_en#0", "language": "ar", "question": "ما المدة المقدرة لفك محتويات الخزينة؟"}
+{"chunk_id": "t079_t079_assembly_instructions_en#0", "language": "en", "question": "How long does unpacking take?"}
+{"chunk_id": "t079_t079_assembly_instructions_en#0", "language": "en", "question": "What is the estimated time for unpacking the wardrobe?"}
+{"chunk_id": "t079_t079_assembly_instructions_en#0", "language": "ar", "question": "كم دقيقة لفك الـ كومبونينت؟"}
+{"chunk_id": "t079_t079_assembly_instructions_en#1", "language": "ar", "question": "كم دقيقة يستغرق تثبيت القاعدة؟"}
+{"chunk_id": "t079_t079_assembly_instructions_en#1", "language": "ar", "question": "ما الوقت المقدر لتركيب القاعدة؟"}
+{"chunk_id": "t079_t079_assembly_instructions_en#1", "language": "en", "question": "How long does it take to attach the base?"}
+{"chunk_id": "t079_t079_assembly_instructions_en#1", "language": "en", "question": "What is the estimated time for base installation?"}
+{"chunk_id": "t079_t079_assembly_instructions_en#1", "language": "ar", "question": "كم دقيقة لتركيب القاعدة؟"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "هل هناك فرق في رسوم التركيب بين المنتجات المختلفة؟"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "رسوم تركيب"}
+{"chunk_id": "installation_ar#1", "language": "en", "question": "What is the installation cost for full bedroom sets?"}
+{"chunk_id": "installation_ar#1", "language": "en", "question": "How much does it cost to assemble built-in wardrobes?"}
+{"chunk_id": "installation_ar#1", "language": "en", "question": "installation fees"}
+{"chunk_id": "installation_ar#1", "language": "en", "question": "I just ordered a full bedroom set and want to know the installation cost. Can you tell me how much it will cost to have it assembled?"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "ما هي pricing لتركيب خزائن الملابس المدمجة؟"}
+{"chunk_id": "installation_ar#1", "language": "ar", "question": "كم رسوم تركيب المطبخ الجاهز؟"}
+{"chunk_id": "installation_ar#1", "language": "en", "question": "What is the price for installing a ready kitchen?"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "ما هي تفاصيل الباقة المؤسسية من حيث السعر والخدمات المقدمة؟"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "ما المزايا التي تأتي مع الباقة المؤسسية؟"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "What are the features of the Enterprise Plan?"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "What is the monthly cost of the Enterprise Plan?"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "enterprise pricing"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "I'm a business owner looking to purchase office furniture in bulk. Can you tell me about the Enterprise Plan, including the price, benefits, and what's included in the package?"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "ما هي تفاصيل pricing الباقة المؤسسية وخدمات مثل SLA وخصم المنتجات؟"}
+{"chunk_id": "pricing_mixed#1", "language": "ar", "question": "أنا بضاعة من السعودية، ما المبلغ الشهري لباقة الشركات؟"}
+{"chunk_id": "pricing_mixed#1", "language": "en", "question": "What is the monthly price of the Enterprise Plan when subscribed annually?"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "كم عدد الأيام المسموح بها لاسترجاع المنتج؟"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "ما المدة المسموح بها لاستبدال المنتج؟"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "هل يمكنني استبدال المنتج بعد مرور 30 يومًا من الاستلام؟"}
+{"chunk_id": "returns_ar#0", "language": "en", "question": "return policy duration"}
+{"chunk_id": "returns_ar#0", "language": "en", "question": "What is the return period for products?"}
+{"chunk_id": "returns_ar#0", "language": "en", "question": "How long can a customer replace a product?"}
+{"chunk_id": "returns_ar#0", "language": "en", "question": "I received a product last week and now I want to return it. Can I do that, and what are the steps?"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "عايزة أستبدال شراء خلاّه قبل شهرين، ممكن؟"}
+{"chunk_id": "returns_ar#0", "language": "ar", "question": "ما المدة المسموح بها لاسترجاع المنتج؟"}
+{"chunk_id": "showrooms_ar#1", "language": "ar", "question": "من هو مدير معرض جدة؟"}
+{"chunk_id": "showrooms_ar#1", "language": "en", "question": "What are the operating hours of Jeddah showroom?"}
+{"chunk_id": "showrooms_ar#1", "language": "en", "question": "Who is the manager of the Jeddah showroom?"}
+{"chunk_id": "showrooms_ar#1", "language": "en", "question": "I need to visit the Jeddah showroom in the evening, can you tell me the exact hours of operation and the manager's name so I can contact them if needed?"}
+{"chunk_id": "showrooms_ar#1", "language": "ar", "question": "أين يقع معرض جدة؟"}
+{"chunk_id": "showrooms_ar#1", "language": "ar", "question": "ما هو رقم خدمة العملاء؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "ar", "question": "ما هي الفترات الزمنية المختلفة لتسليم خزائن المطبخ؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "en", "question": "What is the delivery time for custom-made kitchen cabinets?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "en", "question": "How long does it take to deliver ready-made kitchen cabinets?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "en", "question": "delivery time"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "ar", "question": "ما المدة المطلوبة لتسليم الخزائن المصنعة حسب الطلب مع توضيح مصطلح SLA؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "ar", "question": "أيّن خزينة متوفّرة بسرعة؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#1", "language": "ar", "question": "كم عدد الأيام المطلوبة لتسليم الخزائن الجاهزة؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "ما هي تكاليف تصميم وتركيب خزانة مطبخ؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "هل توجد خصومات على تكاليف التصميم والتركيب عند وصول قيمة الطلب إلى 5000 ريال؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "تصميم خزانة مطبخ"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "en", "question": "What are the design and installation costs for kitchen cabinets?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "en", "question": "Is installation free if the order value exceeds 5000 SAR?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "en", "question": "installation cost kitchen cabinet"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "en", "question": "I want to order a custom kitchen cabinet. What are the total costs for design and installation, and is there a discount if my order exceeds 5000 SAR?"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "ما هي تكلفة التصميم وتكلفة التركيب، وكم تكون تكلفة التصميم وتركيب خزانة المطبخ مع العلم أن هناك تخفيض عند تجاوز قيمة الطلب 5000 ريال؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "كم تكلفة تركيب خزانة مطبخ؟"}
+{"chunk_id": "t001_t001_kitchen_cabinets_ar#2", "language": "ar", "question": "ما هو المبلغ الذي يجعل تكاليف التركيب مجانية؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "ما المدة الزمنية المُقدّرة لتركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "ما هي الخطوات الأساسية لتركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "تركيب الخزينة"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "en", "question": "What are the basic steps for assembling a cabinet?"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "en", "question": "How long does it usually take to assemble a cabinet?"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "en", "question": "cabinet assembly instructions"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "en", "question": "I bought a new cabinet and need to assemble it. Can you guide me through the basic steps and tell me how long it should take?"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "كيف تساعدني في تركيب الخزينة؟ وكم الوقت المطلوب؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "كم دقيقة تأخذ عملية تركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#0", "language": "ar", "question": "كم المدة الزمنية المُقدّرة لتركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "ما هي الأدوات المطلوبة لتركيب الخزينة؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "هل يمكنني الحصول على معلومات عن أدوات تركيب الخزائن؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "أدوات تركيب"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "en", "question": "What tools are needed to assemble the cabinet?"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "en", "question": "Can you tell me about the tools required for cabinet installation?"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "en", "question": "tools for cabinet assembly"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "en", "question": "I just bought a cabinet and need to assemble it, but I'm not sure what tools I need. Can you help me?"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "ما هي الأدوات المطلوبة لتركيب الخزينة؟ وكم عدد المسامير الموصى بها؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "أحتاج أدوات تركيب الخزينة ومسامير إضافية، ما عدد المسامير الموصى بها؟"}
+{"chunk_id": "t004_t004_assembly_ar#1", "language": "ar", "question": "كم عدد المسامير الإضافية الموصى بها؟"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "ما المدة التي يسري عليها ضمان مطابقة الأسعار؟"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "ضمان مطابقة الأسعار"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "en", "question": "What is the duration of the price match guarantee?"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "en", "question": "Does the price match guarantee cover temporary discounts?"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "en", "question": "price match guarantee"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "en", "question": "I bought a product two weeks ago, but I found a cheaper price now. Can I get a refund under the price match guarantee? Please explain the process and the time frame."}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "هل ضمان مطابقة الأسعار يشمل المنتجات المشتراة من قنوات غير رسمية؟ وكم المدة؟"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "متي ينتهي ضمان مطابقة الأسعار؟"}
+{"chunk_id": "t006_t006_price_match_ar#0", "language": "ar", "question": "ما المدة الزمنية التي يسري فيها ضمان مطابقة الأسعار؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "ar", "question": "ما المبلغ الذي سيتم خصمه إذا كان هناك فرق في السعر؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "ar", "question": "هل يمكنني طلب استرجاع المبلغ إذا كان هناك تغير في السعر؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "en", "question": "What is the policy for price match?"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "en", "question": "How much is the refund if the price drops?"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "en", "question": "price match policy"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "en", "question": "I bought a product for 500 SAR, but I saw it for 300 SAR later. Can I get a refund for the difference?"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "ar", "question": "هل يمكنني الحصول على رجوع مبلغ الفرق في حالة تغير السعر لـ pricing؟"}
+{"chunk_id": "t006_t006_price_match_ar#1", "language": "ar", "question": "هل يمكنني طلب استرجاع المبلغ في حالة تغير السعر؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "ما هي الرسوم المفروضة على المطالبات الناتجة عن أخطاء في التوصيل؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "هل تختلف الرسوم حسب نوع العطل في المنتج؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "رسوم المطالبات"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "en", "question": "What are the fees for claims caused by delivery errors?"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "en", "question": "Are there different charges for mechanical or electrical damages?"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "en", "question": "claim fees"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "en", "question": "I received a damaged item and want to file a claim. What fees might I be charged, and what should I do next?"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "ما هي تكلفة المطالبات المتعلقة بـ pricing أو الأعطال الكهربائية؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "كم الرسوم اللي تدفعوا في حالة تلف الشي بسبب خطأ في التوصيل؟"}
+{"chunk_id": "t007_t007_damaged_mixed#1", "language": "ar", "question": "كم تبلغ قيمة الرسوم المفروضة على المطالبات الناتجة عن الأعطال الكهربائية؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "كيف يمكنني إصلاح مشكلة عدم الاتصال بشبكة الواي فاي الخاصة بالأسرّة الذكية؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "ما هي الخطوات التي يجب اتباعها إذا كانت الأسرّة الذكية لا تصل إلى الواي فاي؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "الاتصال بالواي فاي"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "en", "question": "How can I fix the Wi-Fi connection issue with the smart beds?"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "en", "question": "What should I do if my smart bed can't connect to Wi-Fi?"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "en", "question": "Wi-Fi connection"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "en", "question": "I have a problem connecting my smart bed to the Wi-Fi network. I've tried everything, but it still doesn't work. What should I do next?"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "لا تصل الأسرّة الذكية للواي فاي، ما هو الحل؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "أنا في الرياض، ومشكلتي مع الأسرّة الذكية، ما الوقت المسموح به للاتصال بالدعم الفني؟"}
+{"chunk_id": "t008_t008_smart_beds_ar#0", "language": "ar", "question": "كم دقيقة يجب أن أنتظر قبل إعادة تشغيل الأسرّة الذكية؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "ما هي الطريقة الموصى بها لحماية الأثاث الخارجي من أشعة الشمس؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "هل يُنصح بتغطية الأثاث الخارجي بعد فترة معينة من عدم الاستخدام؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "وسادة حماية من الأشعة فوق البنفسجية"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "What is the recommended way to protect outdoor furniture from sunlight?"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "Is it advised to cover outdoor furniture after a certain period of non-use?"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "UV protection cushion"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "I have outdoor furniture that I won't be using for more than two months. What should I do to protect it from weather damage? Please provide detailed steps."}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "ما هي تكلفة وسادة الحماية من الأشعة فوق البنفسجية (UV)؟ هل هناك pricing متوفر؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "ar", "question": "أنا عندي أثاث خارجي ما بستخدمه لوقت طويل، متاعف على يغطيه؟"}
+{"chunk_id": "t009_t009_outdoor_furniture_care_mixed#1", "language": "en", "question": "What is the starting price of the UV protection cushion mentioned in the passage?"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "ما المدة المطلوبة للحصول على خصم 25% كموظف؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "هل يمكن للعامل الجديد الحصول على خصم 20%؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "خصم 20%"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "en", "question": "How long must an employee work to get a 25% discount?"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "en", "question": "employee discount percentage"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "ما هي الشروط لتطبيق خصم 25% على المنتجات؟ هل تشمل المنتجات المستوردة؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "ar", "question": "أنا موظف جديد، هل يمكنني الحصول على خصم 20% على كل المنتجات باستثناء المنتجات الخاصة؟"}
+{"chunk_id": "t011_t011_discounts_ar#0", "language": "en", "question": "How long must an employee be employed to qualify for a 25% discount?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "كم المدة المسموح بها لتجربة الوسادة؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "هل فترة التجربة تختلف حسب نوع المنتج؟"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "فترة تجربة"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "en", "question": "What is the trial period for the cushion?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "en", "question": "trial period cushion"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "en", "question": "I bought a cushion last month and I'm not sure if I can return it. How long do I have to test it before deciding?"}
+{"chunk_id": "t013_t013_mattress_trial_ar#0", "language": "ar", "question": "كم تبلغ مدة فترة تجربة الوسادة؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "ما المدة الزمنية الممنوحة لضمان الإصلاحات الصغيرة؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "كم مدة الضمان للأجزاء المكسورة؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "ضمان أجزاء"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "en", "question": "What is the warranty period for minor repairs?"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "en", "question": "How long is the warranty for broken parts?"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "en", "question": "warranty parts"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "en", "question": "I bought a lighting product last month and it's not working. How long is the warranty for minor repairs, and what do I need to do to claim it?"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "ما المدة الزمنية لضمان الإصلاحات الصغيرة وضمان الأجزاء المكسورة؟ ما المطلوب مني للحصول على الضمان؟"}
+{"chunk_id": "t014_t014_lighting_ar#0", "language": "ar", "question": "كم مدة الضمان للإضاءة؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "ما هي تكلفة تركيب الإضاءة العادية؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "كم يستغرق وقت تركيب الإضاءة؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "تكلفة تركيب"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "en", "question": "How long does it take to install lighting?"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "en", "question": "installation cost"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "en", "question": "I need to install some lighting in my new home. Could you tell me the total cost and the expected time for the installation process?"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "ما هي pricing لتركيب الإضاءة الكهربائية وكم مدة SLA الخاصة بالتركيب؟"}
+{"chunk_id": "t014_t014_lighting_ar#1", "language": "ar", "question": "شو هي التكلفة لتركيب الإضاءة العادية؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "كم المدة القصوى لتنظيف السجاد؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "هل هناك خصم عند تسليم السجاد مبكرًا؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "تنظيف السجاد"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "What is the maximum time required for carpet cleaning?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "Is there a discount for early delivery of the carpet?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "carpet cleaning"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "I need to know the maximum time allowed for carpet cleaning and if there is a discount for early delivery. I am a customer in Riyadh and want to ensure I get the best deal."}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "ما هي المدة القصوى لتنظيف السجاد و هل هناك خصم على pricing عند تسليمه مبكرًا؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "ar", "question": "كم المدة المطلوبة لتنظيف السجاد؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#0", "language": "en", "question": "What is the maximum duration for carpet cleaning?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "ما هي تكلفة تنظيف السجاد؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "رسوم إضافية"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "What is the starting price for carpet cleaning service?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "Are there additional charges for late delivery of the carpet?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "cleaning price"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "I have a large carpet that needs cleaning, but I delivered it late and it was contaminated with some unauthorized materials. What will be the total cost including all possible charges?"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "ما هي تكلفة تنظيف السجاد و pricing الإضافية في حالة وجود مواد غير مسموح بها؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "ar", "question": "هل السجاد الملوث بمواد ممنوعة تضيف رسوم؟"}
+{"chunk_id": "t016_t016_rug_cleaning_mixed#1", "language": "en", "question": "What is the additional charge for late delivery?"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "ar", "question": "كم المدة القصوى التي يمكنني إيجار الأثاث للفعاليات؟"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "What is the maximum rental period allowed for event furniture?"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "What are the additional charges after the allowed rental period?"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "additional charges"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "I need to rent furniture for a wedding that will last 10 days. How much will the extra days cost me, and what is the total deposit required?"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "ar", "question": "كم هي رسوم الإضافية (additional charges) إذا تم تجاوز فترة الإيجار المسموح بها؟"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "ar", "question": "أنا بحاجة لأعرف كم المدة القصوى اللي مسموح فيها إيجار الأثاث؟"}
+{"chunk_id": "t017_t017_rental_mixed#0", "language": "en", "question": "What is the cost per additional day after the allowed rental period?"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "كم عدد الخطوات المطلوبة لإنشاء قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "ما هي الخطوات المطلوبة لإنشاء قائمة هدايا جديدة؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "قائمة هدايا"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "How many steps are required to create a gift list?"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "What is the process to create a gift list on the website or app?"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "How long does it take for the company to review a gift list request?"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "gift list creation"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "en", "question": "I need to create a gift list for my family. Can you walk me through the process step by step? I want to make sure I complete everything correctly to avoid delays in the review."}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "أحتاج لإنشاء قائمة هدايا، كم عدد الخطوات المطلوبة؟ وكم يستغرق وقت مراجعة الطلب؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#0", "language": "ar", "question": "كم يستغرق وقت مراجعة طلب قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "ما هو الحد الأقصى لعدد العناصر المسموح بها في قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "ما المبلغ الأدنى لقيمة عنصر في قائمة الهدايا؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "الهدايا مسموح بها"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "en", "question": "What is the maximum number of items allowed in the gift list?"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "en", "question": "What is the minimum value of a gift item?"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "en", "question": "gift list allowed items"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "en", "question": "I need to know the gift policy for our clients, including the maximum number of items and the price range for each item, to ensure we follow the company's guidelines when preparing the list."}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "ما هي تفاصيل pricing للهدايا؟ وكم عدد العناصر المسموح بها لكل عميل؟"}
+{"chunk_id": "t018_t018_gift_registry_ar#1", "language": "ar", "question": "ما هي القيمة الدنيا لعنصر في قائمة الهدايا؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "ar", "question": "ما هي نسبة الخصم المتاحة على الأثاث الجاهز خلال حملة رمضان؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "en", "question": "What are the discount percentages available for ready-made furniture during the Ramadan campaign?"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "en", "question": "What is the duration of the Ramadan and Eid campaign discounts?"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "en", "question": "I need to know the exact dates when the Ramadan and Eid campaign is active, and what are the discount percentages for custom furniture during this period."}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "ar", "question": "ما هي نسبة الخصم على التصميمات المخصصة ومتى تبدأ حملة الخصومات؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "ar", "question": "هل تبدأ حملة الخصومات من 1 مارس؟"}
+{"chunk_id": "t019_t019_ramadan_eid_campaign_mixed#0", "language": "en", "question": "What is the start date of the Ramadan and Eid campaign?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "ar", "question": "كم مدة مزاد المخزن؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "ar", "question": "هل يمكن تمديد مدة مزاد المخزن؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "en", "question": "How long does the warehouse auction last?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "en", "question": "Can the warehouse auction duration be extended?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "en", "question": "I want to know the exact duration of the warehouse auction and if it can be extended. I need this information to plan my participation in the upcoming event."}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "ar", "question": "كم مدة المزاد؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#0", "language": "en", "question": "What is the duration of the warehouse auction?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "ما هي الخصومات الممكنة على المنتجات في مزاد المخزن؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "هل توجد خصومات على العروض الخاصة؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "en", "question": "What are the discount ranges available during the warehouse auction?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "en", "question": "Are there special discounts on promotional items?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "en", "question": "I need to know the discount range for products during the warehouse auction to decide if I should attend. Can you provide the exact percentages and clarify if they apply only to specific items or all products available during the event?"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "ما هي الخصومات على العروض الخاصة وكم نسبة الخصم؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "أي نسبة خصم تقدم على المنتجات في مزاد المخزن؟"}
+{"chunk_id": "t020_t020_warehouse_sale_ar#1", "language": "ar", "question": "ما هي نسبة الخصم الأدنى والحد الأقصى الممكنة على المنتجات؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "ما المدة الزمنية لفتح الحساب المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "ما هي مدة فتح الحساب المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "en", "question": "How long does it take to open a corporate account after submitting all required documents?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "en", "question": "What is the duration for opening a corporate account?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "en", "question": "corporate account opening duration"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "en", "question": "I need to open a corporate account for my new business in Riyadh. I have all the required documents, but I want to know how long it will take once they are submitted. Can you tell me the expected processing time?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "كم يستغرق فتح الحساب المؤسسي إذا قدمت كل المستندات؟ ما هي SLA المتبعة؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "كم يأخذ فتح الحساب المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#0", "language": "ar", "question": "كم يستغرق فتح الحساب المؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "ما هي الأوراق المطلوبة لفتح حساب مؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "هل يمكنني معرفة ما إذا كان رقم الهوية الوطني يُطلب لفتح الحساب؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "الهوية الوطنية"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "en", "question": "What documents are required to open a corporate account?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "en", "question": "What is the process to open a business account?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "en", "question": "required documents for corporate account"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "en", "question": "I want to open a corporate account for my furniture business. Can you tell me what documents I need to provide and how to proceed?"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "أحتاج إلى معرفة المستندات المطلوبة لفتح حساب مؤسسي، هل تشمل الهوية الوطنية؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "أنا من الرياض، ما هي الأوراق المطلوبة لفتح حساب مؤسسي؟"}
+{"chunk_id": "t021_t021_corporate_onboarding_mixed#1", "language": "ar", "question": "كم عدد المستندات المطلوبة لفتح الحساب المؤسسي؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "ما البيانات التي تجمعها الشركة من العملاء؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "هل تستخدم الشركة معلومات العميل لتقديم خدمة أفضل؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "en", "question": "What kind of data does the company collect from customers?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "en", "question": "How does the company use customer information?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "en", "question": "data collection"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "en", "question": "I need to know what personal information is collected when placing an order and how it helps with delivery. Can you clarify this for me?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "أي بيانات تجمعها الشركة من العميل؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#0", "language": "ar", "question": "كم عدد البيانات التي تجمعها الشركة؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "ar", "question": "ما المدة التي يتم الاحتفاظ بها بالبيانات الشخصية وفقًا لسياسة الخصوصية؟"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "en", "question": "what is the retention period for financial records?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "en", "question": "data retention policy"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "en", "question": "I need to know the duration for which the company keeps personal and financial data. Can you clarify this for me?"}
+{"chunk_id": "t023_t023_privacy_policy_ar#1", "language": "ar", "question": "how long does the company keep customer data? 10 years for financial records and 3 years for personal data?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "ما هي الوضعية الصحيحة للجلوس على كرسي المكتب؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "كيف يمكنني تقليل الضغط على عمود الفقري أثناء العمل؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "وضعية الجلوس"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "What is the correct sitting posture for office chairs?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "How can sitting posture reduce spinal pressure?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "sitting posture"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "I have been experiencing back pain while working at my desk. What posture should I follow to reduce spinal pressure and avoid muscle strain?"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "ar", "question": "بليز تاعملو كراسي بتاعتي ما احس بظهرتي، هل الزاوية بين الورك والركبة مهمة؟"}
+{"chunk_id": "t025_t025_ergonomics_guide_mixed#1", "language": "en", "question": "What is the angle between the knee and the hip for proper posture?"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "ما هي الإجراءات المطلوبة لتقديم مطالبة على البضائع التالفة؟"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "هل يمكنني الحصول على استرجاع فوري للمبلغ المدفوع؟"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "en", "question": "claim damaged goods policy"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "en", "question": "What is the time frame for filing a claim for damaged goods?"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "en", "question": "How long does it take to get a refund for damaged goods?"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "en", "question": "I received a damaged item and I want to file a claim. What should I do?"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "لازم أرفع صور للبضاعة التالفة وطلب استرجاع المبلغ خلال 72 ساعة، وفترة الاسترجاع تقدر 24 ساعة أو 15 يوم"}
+{"chunk_id": "t032_t032_damaged_ar#0", "language": "ar", "question": "ما هي المدة التي يجب أن أرفع فيها مطالبة على البضائع التالفة؟ ماذا عن المدة لاسترجاع المبلغ؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "ما المدة المسموح بها لاستبدال البضائع التالفة؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "في حالة تلف البضاعة، هل يمكنني استرداد المبلغ؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "en", "question": "What is the time frame for replacing damaged goods?"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "en", "question": "Can I get a refund for damaged products?"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "en", "question": "refund policy"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "en", "question": "I received a damaged product. How long do I have to request a replacement, and what about a refund if I don't want to replace it?"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "في حالة تلف المنتج، هل يمكنني استبداله أو أخذ رصيد؟ ما المدة المسموح بها؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "كم المدة المسموح بها للحصول على استبدال أو استرداد المبلغ؟"}
+{"chunk_id": "t032_t032_damaged_ar#1", "language": "ar", "question": "كم المدة المسموح بها لاستبدال البضائع التالفة؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "ما هي الخطوات التي يجب اتباعها إذا لم ينجح الاتصال بالسرير الذكي عبر الواي فاي؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "ما الذي يجب أن أتحقق منه إذا كان لدي مشاكل في الاتصال بالسرير الذكي؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "مشاكل الاتصال"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "en", "question": "What should I do if my smart bed is not connecting to Wi-Fi?"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "en", "question": "How can I fix my smart bed's Wi-Fi connection issues?"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "en", "question": "Wi-Fi connection problems with smart bed"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "en", "question": "I have a smart bed that can't connect to Wi-Fi. What steps should I take to resolve this issue? The problem has been ongoing for a few days, and I need to fix it quickly."}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "ما هي الخطوات لحل مشاكل الاتصال بالسرير الذكي مع Wi-Fi؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "أنا في الرياض، وسريري الذكي لا ياتصل بالواي فاي، ما الحل؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#0", "language": "ar", "question": "كم دقيقة يجب أن أنتظر بعد إعادة تشغيل المعدات لحل مشكلة الاتصال؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "ما المدة المسموح بها للاتصال بخدمة العملاء في حالة وجود مشاكل في شحن السرير الذكي؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "ماذا يجب أن أفعل إذا لم يشحن السرير الذكي بشكل صحيح؟"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "شحن سرير ذكي"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "en", "question": "What should I do if my smart bed isn't charging properly?"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "en", "question": "How long do I have to contact customer support for smart bed charging issues?"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "en", "question": "smart bed charging problems"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "en", "question": "I have a smart bed that isn't charging properly. What steps should I take before contacting customer support, and what is the time frame I have to reach out to them for assistance?"}
+{"chunk_id": "t033_t033_smartbeds_ar#1", "language": "ar", "question": "يا حبيبي، ما المدة اللي أقدر أتصل فيها بخدمة العملاء لو السرير ما شحنش؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "كم عدد الأشهر التي يجب أن ينتظرها الموظف قبل الحصول على الخصومات؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "ما الشروط التي يجب أن يفي بها الموظف للحصول على خصومات الموظفين؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "هل يمكن للموظف الحصول على خصومات الموظفين فور التوظيف؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "en", "question": "Employee discount eligibility criteria"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "en", "question": "How long must an employee wait before becoming eligible for employee discounts?"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "en", "question": "What are the requirements to qualify for employee discounts?"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "ما الشروط المطلوبة للحصول على خصومات الموظفين مثل التأمين ودفع الرسوم الإدارية؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "يبدأ الموظف بالحصول على خصومات الموظفين بعد 6 أشهر من تاريخ التوظيف، ويتطلب التأمين على العمل ودفع الرسوم الإدارية."}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "أنا من الرياض، هل بعد 6 شهور من العمل أحصل على خصومات الموظفين؟"}
+{"chunk_id": "t036_t036_discounts_ar#0", "language": "ar", "question": "What's the pricing policy for employee discounts? Do I need to pay administrative fees and have insurance?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "كم تستغرق عملية تنظيف السجاد بالكامل؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "ما هي المدة الزمنية التي تُعاد فيها السجادة إلى العميل بعد التنظيف؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "ما هي الخطوات الأساسية في عملية تنظيف السجاد؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "en", "question": "cleaning rug service steps"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "en", "question": "How long does it take to clean a rug?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "en", "question": "What is the standard time frame for returning a cleaned rug?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "en", "question": "I have a rug that needs cleaning. Could you explain the entire process and how long it would take from start to finish?"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "ما هي المدة الضمانية لتنظيف السجاد؟ وكم تبلغ مدة التسليم؟"}
+{"chunk_id": "t041_t041_rug_cleaning_mixed#0", "language": "ar", "question": "بلاش تقولني مدة الضمان ووقت التسليم؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "ما هي المستندات المطلوبة لفتح حساب شركة؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "هل يمكنني معرفة الأوراق المطلوبة لفتح حساب؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "en", "question": "What are the required documents to open a company account?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "en", "question": "What documents are needed for company account opening?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "en", "question": "required documents company account"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "en", "question": "I need to open a company account and I want to know what documents I need to submit. Can you please provide a detailed list of the required documents?"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "ما هي المستندات المطلوبة لفتح حساب شركة؟ هل هناك مستندات إضافية غير مذكورة في المستند؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "أنا من الرياض، ما هي المستندات المطلوبة لفتح حساب؟"}
+{"chunk_id": "t046_t046_corporate_onboarding_ar#1", "language": "ar", "question": "كم عدد المستندات المطلوبة لفتح حساب؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "ما هي الطرق التي تستخدم فيها الشركة بياناتي الشخصية؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "هل تستخدم الشركة بياناتي الشخصية لتقديم عروض مخصصة؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "استخدام البيانات الشخصية"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "en", "question": "What are the purposes for which the company uses personal data?"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "en", "question": "Does the company use personal data to offer personalized promotions?"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "en", "question": "personal data usage"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "en", "question": "I want to know how my personal data is used for improving services and communication, and whether it's used for targeted offers. Can you explain this in detail?"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "هل تستخدم بياناتي الشخصية لتقديم عروض مخصصة مثل pricing أو product names؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "أي دعم فني يمكنني التواصل معه من خلال الرقم 920001234؟"}
+{"chunk_id": "t048_t048_privacy_ar#1", "language": "ar", "question": "ما هو رقم خدمة العملاء المذكور في سياسة الخصوصية؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "ما هي المدة المسموح بها لمعالجة المهام غير المكتملة من قبل فنيي التركيب؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "التعامل مع العملاء"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "What is the allowed time for installation technicians to complete incomplete tasks?"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "How should installation technicians treat customers during the installation process?"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "installation technician guidelines"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "If an installation technician is unable to complete a task on time, what is the maximum allowable time to resolve it, and what should they do to inform the customer and management?"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "ما هي المدة المسموح بها لمعالجة المهام غير المكتملة من قبل فنيي التركيب، و ما هو الإجراء المطلوب عند التأخير؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "ar", "question": "أنا من الرياض، ما هو رقم خدمة العملاء المخصص للاستفسارات المتعلقة بـ كودي؟"}
+{"chunk_id": "t049_t049_installation_code_mixed#1", "language": "en", "question": "What is the percentage of time allowed for technicians to complete incomplete tasks?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "كم المدة المطلوبة لإرسال تأكيد الطلب عبر البريد الإلكتروني؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "ما هي الخطوات المتبعة بعد استلام التصميم النهائي للخزائن المطبخية؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "تأكيد الطلب"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "en", "question": "How long does it take to receive the order confirmation email?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "en", "question": "What is the process after receiving the final kitchen cabinet design?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "en", "question": "order confirmation process"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "en", "question": "I designed my kitchen cabinets a few weeks ago, and I haven't received a confirmation email yet. What should I do?"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "كم نسبة المقدم المطلوبة عند تأكيد طلب الخزائن المطبخية؟ ما هي المدة المطلوبة للحصول على تأكيد الطلب عبر البريد الإلكتروني؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "أين يمكنني التواصل للاستفسار عن طلب الخزائن المطبخية؟"}
+{"chunk_id": "t051_t051_kitchen_cabinet_ordering_mixed#1", "language": "ar", "question": "كم المدة المطلوبة لإرسال تأكيد الطلب؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "en", "question": "What is the total time required to assemble a 30-piece wardrobe cabinet?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "en", "question": "What is the installation time for standard wardrobe cabinets?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "en", "question": "How long does it take to assemble a wardrobe cabinet with 30 pieces, and what is the time needed to explain the required tools?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#0", "language": "ar", "question": "ما الوقت المطلوب لتركيب خزينة الملابس وشرح أدوات التركيب؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "كم تستغرق عملية تركيب خزينة الملابس المميزة؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "ما هي الخطوات التي يجب اتباعها عند تركيب خزينة الملابس؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "دليل تركيب خزينة الملابس"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "en", "question": "How long does it take to assemble a premium wardrobe cabinet?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "en", "question": "assembly instructions for wardrobe cabinets"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "en", "question": "I recently purchased a premium wardrobe cabinet and need help with the assembly process. Can you guide me through the steps and confirm the time required for installation?"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "ما هي المدة المطلوبة لتركيب خزينة الملابس المميزة و ما المدة الزمنية الخاصة بدليل التركيب المرفق؟"}
+{"chunk_id": "t054_t054_assembly_instructions_ar#1", "language": "ar", "question": "أنا من الرياض، وكم دقيقة تُستغرق لتركيب خزينة الملابس المميزة؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "ما المدة التي يجب أن يتوفر فيها العرض للمطابقة؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "هل العروض المحدودة بالكمية قابلة للمطابقة؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "en", "question": "What is the time frame for price matching?"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "en", "question": "Are limited quantity offers eligible for price matching?"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "en", "question": "I bought a sofa last week and saw a lower price online. Can I get a refund or match the price? Please explain the process and the time frame."}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "هل يمكنني مطابقة السعر لو كان العرض موجود بعد ١٥ يوم؟"}
+{"chunk_id": "t056_t056_price_match_ar#0", "language": "ar", "question": "ما المدة المسموح بها للمطابقة؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "كم المدة المسموح بها لتقديم طلب مطابقة الأسعار؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "ما هي الإجراءات التي يجب اتباعها للحصول على ضمان مطابقة الأسعار؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "en", "question": "How long do I have to submit a price match request?"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "en", "question": "What is the process for a price match claim?"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "en", "question": "I found a cheaper price for a sofa at another store. What should I do to get a refund from the difference?"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "ضمان مطابقة الأسعار pricing وSLA ١٢٣٤"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "شو المدة المسموح فيها بتقديم طلب مطابقة الأسعار؟"}
+{"chunk_id": "t056_t056_price_match_ar#1", "language": "ar", "question": "كم يوماً يُسمح بتقديم طلب مطابقة الأسعار؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "كم المدة المسموح بها لتقديم مطالبة بالمنتج التالف؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "ما المدة المسموح بها للمطالبة المتعلقة بالمنتجات التالفة؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "en", "question": "What is the time frame for submitting a claim for damaged products?"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "en", "question": "What are the claim submission deadlines for damaged products?"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "en", "question": "damaged product claim deadline"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "en", "question": "I received a damaged product and I want to file a claim, but I'm not sure about the time frame. Can you help me?"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "أحتاج لتقديم مطالبة لمنتج تالف، وسأقوم بـ 'upload' صور للمنتج، ما المدة المسموح بها؟"}
+{"chunk_id": "t057_t057_damaged_ar#0", "language": "ar", "question": "كم المدة المسموح بها للعميل ليقدم مطالبة؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "ما المبلغ المسموح به من الخصم للموظف الجديد؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "خصم الموظف"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "en", "question": "What discount percentage is available for new employees?"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "en", "question": "What discount percentage do employees with more than 5 years of experience receive?"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "en", "question": "discount employee"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "en", "question": "I'm a new employee and I want to know how much discount I can get on all products. Could you please tell me the exact percentage and the applicable terms?"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "ما هي نسبة الخصم في حالة لو كان الموظف لديه خبرة ٣ سنوات وpricing تختلف حسب المنتج؟"}
+{"chunk_id": "t061_t061_employee_discounts_ar#0", "language": "ar", "question": "يحتاج الموظف اللي مدة خدمته ٣ سنوات للحصول على خصم ١٥%، هل هذا صحيح؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "ما هي المعايير الإلزامية لسلامة أثاث الأطفال؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "هل يجب أن يكون للأثاث المخصص للأطفال حواف مُستديرة؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "حواف مستديرة"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "en", "question": "What are the mandatory safety requirements for children's furniture?"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "en", "question": "safety features"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "أنا أبحث عن أثاث للأطفال، وأود التأكد من أنه آمن، ما هي المواصفات التي يجب أن يحتوي عليها؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "هل يُشترط أن يتحمل الأثاث وزن 50 كجم؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "يجب أن يكون الأثاث متناسقًا وآمن، هل تعرف ما هي المعايير؟"}
+{"chunk_id": "t065_t065_children_furniture_safety_en#1", "language": "ar", "question": "كم يجب أن يكون وزن الأثاث المستخدم في اختبار الاستقرار؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "ar", "question": "ما هي رسوم تنظيف السجاد؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "en", "question": "What is the price for carpet cleaning?"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "en", "question": "Is there a discount for long carpets?"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "en", "question": "carpet cleaning cost"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "en", "question": "I need to clean a large carpet in my living room. Can you tell me the cost and if there are any discounts available for carpets longer than 3 meters?"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "ar", "question": "ما هي تكلفة تنظيف السجاد؟ هل هناك خصم على السجاد الطويل؟ ما هو تاريخ بدء هذه السياسة؟"}
+{"chunk_id": "t066_t066_rug_cleaning_ar#1", "language": "ar", "question": "هل ما زالت سياسة الخصم سارية المفعول؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "ar", "question": "ما هي نسبة الخصم المقدمة في حملة رمضان؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "en", "question": "What is the discount percentage during Ramadan campaign?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "en", "question": "What are the discount rates for Eid al-Fitr and Eid al-Adha?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "en", "question": "I need to know the exact discount percentages and dates for the Ramadan and Eid campaigns, as I'm planning to make a purchase during this period. Can you provide all the details?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "ar", "question": "هل تقدمون خصم على المنتجات في رمضان؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#0", "language": "en", "question": "What is the duration of the campaign and what are the discount rates for each holiday?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "ar", "question": "ما هو الحد الأدنى لقيمة الطلب للاستفادة من الشحن المجاني في عيد الفطر؟"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "ar", "question": "شحن مجاني"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "en", "question": "What is the minimum order value for free shipping during Eid al-Fitr?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "en", "question": "Is free shipping available for all orders during Ramadan campaign?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "en", "question": "free shipping threshold"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "en", "question": "I want to know the minimum order value required for free shipping during Eid al-Fitr and how it differs from the Ramadan campaign. Can you explain the policy clearly?"}
+{"chunk_id": "t069_t069_ramadan_eid_campaign_ar#1", "language": "ar", "question": "ما هي تفاصيل الشحن المجاني لحملة رمضان؟ هل يختلف الحد الأدنى في عيد الفطر؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "ar", "question": "ما هي الخطوات المطلوبة لفتح حساب مؤسسي؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "ar", "question": "هل يمكنني فتح حساب مؤسسي عبر الإنترنت؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "ar", "question": "طلب فتح حساب مؤسسي"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "en", "question": "What are the steps to open a corporate account?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "en", "question": "How do I apply for a business account?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "en", "question": "corporate account setup steps"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "en", "question": "I need to open a corporate account for my business. Could you guide me through the process step by step?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "ar", "question": "هل يمكن فتح الحساب عبر الإنترنت؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#0", "language": "ar", "question": "كم عدد الخطوات الأساسية لفتح الحساب المؤسسي؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "ar", "question": "ما المدة المطلوبة لمعالجة طلب فتح الحساب المؤسسي؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "en", "question": "request processing time for corporate account opening"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "en", "question": "How long does it take to process a corporate account opening request?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "en", "question": "What is the processing time for corporate account applications?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "en", "question": "I need to know the exact time frame for processing a corporate account application. I'm a business owner looking to open an account and want to plan accordingly. Can you provide detailed information on the processing duration and any possible delays?"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "ar", "question": "ما المدة المطلوبة لمعالجة طلب فتح الحساب المؤسسي؟ هل هناك أي تأخير ممكن؟"}
+{"chunk_id": "t071_t071_corporate_onboarding_ar#1", "language": "ar", "question": "كم يومًا يستغرق معالجة طلب فتح الحساب المؤسسي بالرياض؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "ما هو الوقت المسموح به لحل المشكلة من قبل الدعم الفني؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "ما المدة القصوى لاستجابة الدعم الفني للموظفين؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "وقت الاستجابة"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "en", "question": "What is the maximum time allowed for the technical support team to resolve an issue?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "en", "question": "What is the initial response time for technical support?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "en", "question": "response time technical support"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "en", "question": "I need to know the time frame within which the technical support team should resolve my issue, as per the company policy. Can you clarify what the maximum duration is for this process?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "ما هو الوقت المسموح له للدعم الفني لحل المشكلة وفق SLA؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "كم المدة المسموح بها لاستجابة الدعم الفني؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#0", "language": "ar", "question": "ما المدة القصوى لحل مشكلة الموظف من قبل الدعم الفني؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "ما هي الخطوات التي يجب اتباعها عند حدوث تعطل في أنظمة البيع؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "الدعم الفني"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "en", "question": "How long does it take to resolve critical issues like sales system failures?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "en", "question": "What is the process for reporting system outages?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "en", "question": "I'm a store employee and my sales system just crashed. What should I do and how long will it take to fix?"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "أنا موظف في المتجر، وتعطلت أنظمة البيع، كيف أتعامل مع الموقف وكم يستغرق إصلاحها؟"}
+{"chunk_id": "t072_t072_it_helpdesk_mixed#1", "language": "ar", "question": "بلاش تكاليف تدعم الفني، كم يستغرق معالجة الأعطال؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "ما العقوبة التي تُفرض على الفني الذي يتعامل مع العميل بشكل غير محترم؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "خصم راتب الفني"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "en", "question": "What is the penalty for a technician who behaves unprofessionally towards a customer?"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "en", "question": "What happens if a technician repeats unprofessional behavior?"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "en", "question": "salary deduction"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "en", "question": "I had a bad experience with a technician who was disrespectful. What is the company's policy on such cases, and what should I do to report it?"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "ما هو المبلغ المُخصم من راتب الفني إذا تصرف بشكل غير محترم، وكم مدة الإيقاف إذا تكرر الموقف؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "أنا في الرياض، وتعاملت مع فني غير محترم، ما هو المبلغ المُخصم من راتبه؟"}
+{"chunk_id": "t074_t074_installation_code_mixed#1", "language": "ar", "question": "كم مدة الإيقاف عن العمل للفني الذي يكرر السلوك غير المحترم؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "ما هي المدة الموصى بها للاستراحة أثناء العمل؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "ما هي النصائح لاستخدام كرسي مكتبي بشكل صحيح؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "الوزن القصوى"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "What is the recommended break time while working?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "What are the tips for using an office chair properly?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "maximum weight capacity"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "en", "question": "I've been sitting for long hours at work, and my back is starting to hurt. What can I do to avoid this and how long should I take a break?"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "يا حبيبي، كم الوزن يتحمل الكرسي؟"}
+{"chunk_id": "t075_t075_ergonomics_guide_ar#1", "language": "ar", "question": "ما هي الحد الأقصى لوزن كرسي المكتب؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "ما هي الرسوم المطبقة لقياس الستائر المخصصة بعد 48 ساعة من تاريخ الطلب؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "هل تختلف رسوم القياس حسب عدد النوافذ أو تعقيد القياس؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "رسوم قياس"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "en", "question": "measurement fee"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "أنا أريد معرفة الرسوم المطبقة لقياس الستائر المخصصة بعد 48 ساعة من تاريخ الطلب، هل يمكن أن توضح لي ذلك؟"}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "أنا بحاجة إلى معرفة pricing لخدمة قياس الستائر المخصصة بعد أكثر من 48 ساعة من تاريخ الطلب."}
+{"chunk_id": "t077_t077_custom_curtains_en#0", "language": "ar", "question": "ما هي الرسوم اللي تدفع بعد 48 ساعة من الطلب؟"}

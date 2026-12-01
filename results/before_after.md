@@ -37,6 +37,7 @@ Profiles: before=`base`, after=`finetuned`; retrieval config `hybrid_rerank`. Δ
 | Smart AI p95, 1 user over HTTP (ms) | 5040.8570 | 4621.8410 | -419.0160 | — | — |
 | Smart AI throughput, 16 users (queries/s) | 2.3510 | 2.3810 | 0.0300 | — | — |
 | GPU memory peak, both GPUs (GB) | 26.4600 | 26.4700 | 0.0100 | — | — |
+| CPU memory: host RAM used, peak, whole VM (GB) | 21.1500 | 20.4800 | -0.6700 | — | — |
 
 ## Conclusion
 
@@ -76,6 +77,9 @@ Smart AI p95 target set for an L4, and fine-tuned sits at it. TTFT meets its tar
 against 1.5 s); the rewrite step does not (p95 0.27–0.29 s against 0.2 s).
 
 **Net.** Fine-tuning clearly improved retrieval, and improved grounding and language, at the cost of answer
-completeness and abstention. The next iteration should keep the fine-tuned reranker and rewriter and retrain the
-generator LoRA with multi-fact, multi-citation and partially answerable targets (R1, R2). The ablation that would
-confirm this, fine-tuned retrieval with the base generator, was not run within the GPU budget.
+completeness and abstention. The ablation in `ablation.md` confirms where this comes from: fine-tuned retrieval
+with the base generator keeps the retrieval gain and is the best configuration measured (answer relevance 0.887,
+citation precision/recall 0.835/0.827, false abstentions 3.2%, not-found F1 0.667, faithfulness 0.916), while the
+generator LoRA costs relevance, citations and abstention (p ≤ 0.003 each). The recommended deployment is that
+configuration (`ft_retrieval`); the next iteration retrains the generator LoRA with multi-fact, multi-citation and
+partially answerable targets (R1, R2) and repeats the ablation.

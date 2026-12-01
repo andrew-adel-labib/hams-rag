@@ -16,7 +16,7 @@ Delivery is free within Riyadh for orders above SAR 1,000; orders below SAR 1,00
 
 ## Jeddah and Dammam
 
-Delivery to Jeddah and Dammam costs SAR 149 for orders below SAR 2,000 and is free above SAR 2,000, taking 5 to 7 business days.
+Delivery to Jeddah and Dammam costs SAR 149 for orders below SAR 2,000 and is free for orders above SAR 2,000. The delivery period for these locations is typically 5 to 7 business days.
 
 <!-- page: 2 -->
 

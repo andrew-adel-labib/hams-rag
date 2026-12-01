@@ -19,7 +19,11 @@ A fully self-hosted, open-source retrieval-augmented generation system over a bi
 | Demo video | <DEMO_VIDEO_URL> |
 
 All four models and the dataset are public. Results: [`results/before_after.md`](results/before_after.md)
-(the before/after table and conclusion) and §12–§13 below.
+(the before/after table and conclusion), [`results/ablation.md`](results/ablation.md) and §12–§13 below.
+
+**Recommended configuration: profile `ft_retrieval`**: the fine-tuned embedder, reranker and rewriter with the
+base Qwen3-4B generator. An ablation (§12) showed that the fine-tuned retrieval carries the gains and the
+generator LoRA, in its current form, costs answer relevance, citations and abstention.
 
 ---
 
@@ -334,7 +338,7 @@ questions, a multi-turn session, citations, latency, before vs after), with the 
 | `combine_reports.py` | before and after side by side, under the file names the brief lists | `results/{retrieval,generation,latency,concurrency}_report.md` |
 | `error_analysis.py` | candidates in all 9 required categories, both profiles | `results/error_analysis.md` |
 | `compare_before_after.py` | the before/after table with paired bootstrap Δ, CI, p | `results/before_after.md` |
-| `ablation_report.py` | base vs fine-tuned vs fine-tuned retrieval + base generator, paired bootstrap per question | `results/ablation.md` |
+| `ablation_report.py` | base vs fine-tuned vs fine-tuned retrieval + base generator, paired bootstrap per question, answer latency | `results/ablation.md` |
 | `human_eval/make_sheet.py`, `score.py` | 30 blinded items (10 AR, 10 EN, 10 mixed/cross-lingual) × 2 systems, 5 criteria, inter-rater κ when there are two raters | `results/human_eval.json`, `results/blind_eval_rater1.csv` |
 
 The HTTP latency and concurrency benchmarks send `"no_cache": true` (a request field; the deployment keeps its
@@ -353,7 +357,9 @@ and judge runs are both at `6faf9c3`.
 
 **Verdict** (full table, CIs and written conclusion: `results/before_after.md`). Fine-tuning clearly improved
 **retrieval**, mostly cross-lingual and through the reranker, and improved **grounding and language**, but made
-answers **less complete and quicker to abstain**. Latency **cost** is unchanged.
+answers **less complete and quicker to abstain**. Latency **cost** is unchanged. The ablation below traces the
+answer losses to the generator LoRA alone; without it, the fine-tuned system is better than base on every
+answer metric that moved.
 
 | | Base | Fine-tuned | Source |
 |---|---|---|---|
@@ -375,6 +381,29 @@ answers **less complete and quicker to abstain**. Latency **cost** is unchanged.
 | Blind rating, fluency AR / EN (1–5) | 4.25 / **4.90** | **4.45** / 4.60 | `human_eval.json` |
 
 Judge: Mistral-Small-24B-Instruct-2501 (AWQ), the same for both profiles.
+
+**Ablation: which fine-tuned component helps the answers?** (`results/ablation.md`, paired bootstrap over the
+same 264 Smart AI questions.) Profile `ft_retrieval` keeps the fine-tuned embedder, reranker and rewriter and
+puts the base Qwen3-4B back as generator; its retrieval is identical to `finetuned`.
+
+| Smart AI Search | Base | Fine-tuned (all) | **Fine-tuned retrieval + base generator** |
+|---|---|---|---|
+| nDCG@10 (hybrid + rerank) | 0.819 | 0.873 | **0.873** |
+| Faithfulness (judge) | 0.912 | 0.915 | **0.916** |
+| Answer relevance (judge) | 0.875 | 0.766 | **0.887** |
+| Citation precision / recall | 0.857 / 0.834 | 0.740 / 0.736 | 0.835 / 0.827 |
+| False-abstain rate (answerable) | 5.9% | 9.5% | **3.2%** |
+| Not-found F1 | 0.571 | 0.419 | **0.667** |
+| Hallucination rate (answered, answerable) | 0.184 | **0.152** | 0.167 |
+| chrF vs reference | 36.7 | **47.6** | 35.6 |
+
+Removing the generator LoRA raises relevance by 0.117 (95% CI [0.074, 0.162], p = 0.0005), citation precision
+and recall by about 0.10 (p ≤ 0.003) and cuts false abstentions from 9.5% to 3.2% (p = 0.0005), with the same
+faithfulness (p = 0.72). Against base, fine-tuned retrieval cuts false abstentions from 5.9% to 3.2% (p = 0.033).
+The LoRA's only significant gain is closeness to the reference style (chrF +12.9). Interactive shows the same
+pattern (relevance 0.836 vs 0.755, p = 0.048; false abstentions 7.6% vs 22.7%, p = 0.0035). Hence the
+recommended configuration `ft_retrieval`. Its latency is set by the base generator (lower median, longer tail
+than the fine-tuned one; measured rows in `results/ablation.md`).
 
 **Blind rating.** 30 test questions × 2 systems = 60 answers, shuffled and unlabelled (`human_eval/make_sheet.py`;
 the key stays hidden until `human_eval/score.py`), scored on five criteria from 1 to 5. Scores were pre-filled by
@@ -433,7 +462,12 @@ not established. Answer length and the token cap (O17), speculative decoding (O3
 - **Speculative decoding together with LoRA** depends on the vLLM version; the merged-model path is provided.
 - **Fine-tuned generator trade-off.** It is more grounded but less complete and abstains more (answer relevance
   0.875 → 0.766, false abstentions 5.9% → 9.5%; `results/error_analysis.md` R1–R2). Its SFT targets were short,
-  single-citation answers, and the model copied that style.
+  single-citation answers, and the model copied that style. The ablation confirms the cause, so the
+  recommended configuration (`ft_retrieval`) does not use the adapter.
+- **The recommended configuration is expected to be slower in the tail on T4.** It uses the base generator,
+  whose Smart AI p95 was 5.27 s against 3.91 s for the fine-tuned one in the same answer timings; the measured
+  `ft_retrieval` row is in `results/ablation.md`. That is above the 4 s target; the answer-token cap (O17) is
+  the lever.
 - **The query rewriter lowers retrieval** compared with the raw follow-up (Interactive nDCG@10 0.676 vs 0.834,
   fine-tuned; R3): it sometimes switches to English or picks the wrong antecedent.
 - **Embedder fine-tuning had no measurable effect** (dense nDCG@10 0.820 → 0.823); the retrieval gain comes from
@@ -455,9 +489,9 @@ In order of expected value, from the error analysis (`results/error_analysis.md`
    (R3). This is cheap and attacks the largest Interactive retrieval loss.
 3. **Raise candidate recall before reranking**: rerank the union of dense top 20 and BM25 top 10, or weight dense
    higher in RRF (R5; ceiling 0.937 → 0.965).
-4. **Ablation:** fine-tuned retrieval with the base generator (profile `ft_retrieval`: fine-tuned embedder, reranker
-   and rewriter, base Qwen3-4B). It is likely the best combination available today. It is ready to run, not yet
-   run: `RUN_MODE = "ablation"` in the Kaggle notebook (about 2 hours), report in `results/ablation.md`.
+4. **Make `ft_retrieval` the default deployment profile** (done as a recommendation; the ablation is in
+   `results/ablation.md`), and repeat the same ablation after retraining the generator LoRA (1) to decide
+   whether the adapter comes back.
 5. **Latency:** a lower answer-token cap (O17), speculative decoding (O3), and prefix caching on Ampere+ (O4).
 6. **Evaluation fixes:** digit normalization for the judge, a minimum length for language scoring, a negation
    lexicon (R6); and conflict detection for the knowledge bank at ingestion (R7).

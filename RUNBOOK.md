@@ -481,16 +481,14 @@ the report header names the judge checkpoint.
 **Procedure.**
 
 1. Fill README §12 by **pasting** tables from the generated files in `results/`; never retype numbers.
-2. Replace the measured-value placeholders in `LICENSES.md` (disk and VRAM per model) and verify each license on
-   its model card. Complete `model_card.md` and `DATASHEET.md`, and add the Hugging Face links to the README header.
-3. Record the demo (5–8 minutes) with the fine-tuned stack running (`uv run tasks.py serve`) at
-   <http://localhost:8000>:
-   - Quick Search in Arabic with Eastern digits, then in English;
-   - Smart AI Search with streaming, citations, and a clear *not found* for an unanswerable question;
-   - Interactive mode: a follow-up with a pronoun, a language switch mid-conversation, suggested follow-ups;
-   - upload a new document and ask about it immediately;
-   - `/v1/debug/retrieval?query=…` to show base vs fine-tuned retrieval side by side;
-   - the latency timeline under an answer.
+   `uv run tasks.py report` also writes the combined `results/{retrieval,generation,latency,concurrency}_report.md`
+   and the dataset counts in `DATASHEET.md` (`scripts/dataset_card.py`).
+2. Check that `model_card.md`, `LICENSES.md` and the README header carry the measured values and the four
+   Hugging Face links, and that the dataset in `data/` is the version the results were measured on
+   (`python scripts/dataset_card.py --check`).
+3. Record the demo (5–8 minutes) with the fine-tuned stack running, following
+   [`demo/VIDEO_SCRIPT.md`](demo/VIDEO_SCRIPT.md) (on an L4: `uv run tasks.py serve`, web UI at
+   <http://localhost:8000>; on Kaggle: the native stack, as described there). Put the link in the README header.
 4. Commit and push.
 
 > **Acceptance gate 11.** Every README table traces to a file in `results/`; the video link works for an

@@ -31,5 +31,6 @@
   "Quick Search p95 (ms)": 4.661,
   "Smart AI p95, 1 user over HTTP (ms)": 5040.857,
   "Smart AI throughput, 16 users (queries/s)": 2.351,
-  "GPU memory peak, both GPUs (GB)": 26.46
+  "GPU memory peak, both GPUs (GB)": 26.46,
+  "CPU memory: host RAM used, peak, whole VM (GB)": 21.15
 }

@@ -12,10 +12,10 @@ topic_id: loyalty
 
 ## Earning points
 
-Members earn 3 points for every SAR 10 spent; 100 points can be redeemed for SAR 10 off the next order.
+How do I earn points in the Hams Rewards Loyalty Program? Members earn 3 points for every SAR 10 spent. How can I redeem my points? 100 points can be redeemed for SAR 10 off the next order.
 
 ## Points expiry
 
-Loyalty points expire 18 months after they are earned and cannot be exchanged for cash.
+Loyalty points earned through the Hams Rewards Loyalty Program expire 18 months after they are earned and cannot be exchanged for cash. It is important to use your points before they expire to avoid losing their value.
 
 For questions, contact customer service on 920001234.

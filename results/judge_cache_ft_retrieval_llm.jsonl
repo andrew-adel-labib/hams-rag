@@ -1,0 +1,330 @@
+{"id": "qa_q_a7d81eecdd", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a6fd9b54eb", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b31ebcd325", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_589ad0d9ea", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_920eb6d3ac", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e5921f0385", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2af8bf127d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a6ac6de329", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_1b9cdf5922", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_10d7d0ba00", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_33901cb23c", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e76ee287a3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2afe0d5fbc", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a2d43790a3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_275c184c33", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ff565e3e29", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4ad114b088", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_0bebb282fb", "scores": {}}
+{"id": "qa_q_27307ef0f9", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e678b181dc", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_3f24bc8de5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2b9ce9dfe5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c490a52cb2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b702b73092", "scores": {"faithfulness": 0.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_057daf6975", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_069c6f71af", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_5cefc119fa", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_70fab0419f", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ca6ebbf8fa", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_bc4fd4773c", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 0.3333333333333333, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_922ffac419", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_231b1a1acd", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d349bc5e0a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 0.3333333333333333, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_07f6a1d79a", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.6666666666666666}}
+{"id": "qa_q_0db18c4927", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b791b171f6", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_33931b6b2d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_3a1ed1b2dd", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4b8c21a8db", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.5}}
+{"id": "qa_q_0e7f9c933e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a0915e27ea", "scores": {"faithfulness": 0.7, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2b0e6b329d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e146d456f2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.5}}
+{"id": "qa_q_873fff81de", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_16dca08b2e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_7720e4d9f7", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b44ad06ab6", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_13f3f9e497", "scores": {"faithfulness": 1.0, "answer_relevance": 0.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_52a66a22d3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_64400d2165", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_cdc0df21d9", "scores": {"faithfulness": 0.8333333333333334, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_6c0fe42fcd", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a5a4e9b763", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_731e226543", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.3333333333333333, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_14082733cf", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.3333333333333333, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_46335ec2e6", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.3333333333333333, "citation_precision": 0.5}}
+{"id": "qa_q_8c9ee4163d", "scores": {"faithfulness": 0.6666666666666666, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_064b8d7606", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_27d3a223d0", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_0c6eb44d8b", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.5}}
+{"id": "qa_q_598f76cec6", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2c761f2684", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2fd3b3e672", "scores": {"faithfulness": 0.6666666666666666, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_e77d05d065", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a0095907f7", "scores": {"faithfulness": 0.25, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c08592a4e5", "scores": {"faithfulness": 0.3333333333333333, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4c92266343", "scores": {"faithfulness": 0.8, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ab3fea3e42", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_0f9455e2f6", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.25, "citation_precision": 0.25}}
+{"id": "qa_q_dbb59dad78", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.9166666666666666, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a91a87fe0e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_2053ca3c2f", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.9166666666666666, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_d7e1db7854", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.75, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_160b553a04", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_20f5af64db", "scores": {}}
+{"id": "qa_q_3193304051", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f872cfea79", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_42cf472b39", "scores": {"faithfulness": 0.8571428571428571, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_48ed1ce7fc", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.5}}
+{"id": "qa_q_aa98581fe6", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_48d94da94f", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_c97b9d9404", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f3216117b5", "scores": {"faithfulness": 0.5, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_f292ddeab0", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_c205aa31b1", "scores": {}}
+{"id": "qa_q_325bc77fa7", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.2857142857142857, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_fbe9a26d38", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.2857142857142857, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_af51f66516", "scores": {}}
+{"id": "qa_q_091261fae5", "scores": {"faithfulness": 0.5, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_445e488ca9", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.5}}
+{"id": "qa_q_a5874118e7", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_34082a34ee", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_48a904cf07", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 0.6666666666666666}}
+{"id": "qa_q_e90f0d8f07", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_a4b7b679e1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_437a6f0ab5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4a6ccc962c", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d6db8610f1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4ae40adc50", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_69af68d82f", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f7ebe083ba", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_01800522d4", "scores": {"faithfulness": 1.0, "answer_relevance": 0.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_10745d1e53", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a01bb2ee22", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_0408de989e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c9309d41d7", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b376652a9d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c93109e631", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_aebd87bbc7", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_bec0d1e600", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d71f521a95", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_6202916182", "scores": {}}
+{"id": "qa_q_8bde087abf", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ccc285e5b5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_36159835bc", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.6666666666666666}}
+{"id": "qa_q_7c6b0cf608", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ee72352691", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c50f64b705", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a3178de333", "scores": {"faithfulness": 0.0, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_783d996c71", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.5, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_035335a148", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.3333333333333333, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_945d508a48", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_82b2980abb", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4456ed41fe", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.5, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e0c04008fa", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_388dce4800", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 0.5, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_5726674c7a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ab7b375059", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_8fd605f26a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 0.0, "citation_precision": 0.5}}
+{"id": "qa_q_796d17ae17", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_88845a423a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e02aa4c9e0", "scores": {"faithfulness": 0.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_649b6b6baf", "scores": {"faithfulness": 0.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b7fc65f984", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5833333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.8}}
+{"id": "qa_q_b4ebf1faf3", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a9ce1924a5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_dee34e067a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_8a88c29d81", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5833333333333333, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_7ce3b06c03", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b79f084c6c", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_9f448a69a3", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.5, "citation_precision": 1.0}}
+{"id": "qa_q_5a8b95b248", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_5654d5f417", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e4bcd27c99", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_85ab3df912", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f856be3ca2", "scores": {"faithfulness": 0.8, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_c2ca748213", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.16666666666666666, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_9842af945e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_88e33e0f51", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.3333333333333333, "citation_precision": 0.5}}
+{"id": "qa_q_c75500f090", "scores": {"faithfulness": 0.6666666666666666, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 0.0, "citation_recall": 0.6666666666666666, "citation_precision": 0.6666666666666666}}
+{"id": "qa_q_d540eb9172", "scores": {"faithfulness": 0.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_8978e1ed51", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_dd650f24f3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.3333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_901349c597", "scores": {"faithfulness": 0.75, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 1.0}}
+{"id": "qa_q_5475bef866", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_601acc8aed", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_d989645d1d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_6fd430f981", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_2c16629c1e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f7899f1019", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f7f42281b4", "scores": {"faithfulness": 0.875, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_11ec531361", "scores": {"faithfulness": 0.875, "answer_relevance": 1.0, "context_precision": 0.5833333333333333, "context_recall": 1.0, "citation_recall": 0.6666666666666666, "citation_precision": 0.5}}
+{"id": "qa_q_23c2b2ec5b", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_419ee1eac9", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a889656bdf", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_fce33b9d3d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_3ecdb37597", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_4127ca53e2", "scores": {"faithfulness": 0.6666666666666666, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.6666666666666666, "citation_precision": 0.6666666666666666}}
+{"id": "qa_q_ed11bc0cea", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_fe048d1979", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d1ab789459", "scores": {"faithfulness": 0.875, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 1.0}}
+{"id": "qa_q_2e0b41f90e", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a0cd8e330d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_1c7fb8a24d", "scores": {"faithfulness": 0.6666666666666666, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a1d4c5075b", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_3a9a3a6ff4", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 0.3333333333333333, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_d6b351a7e3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.3333333333333333, "context_recall": 1.0, "citation_recall": 0.6666666666666666, "citation_precision": 1.0}}
+{"id": "qa_q_c78fb3005e", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 0.3333333333333333, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f3480aafd1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.25, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_51c7e5c03d", "scores": {}}
+{"id": "qa_q_9befde607d", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_ce2e34eb88", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_8cd50d4fdb", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_7d3025ed18", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_52c7e3a89a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d29a99e3e5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_daa143b246", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_9be04d5761", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_718c77e068", "scores": {}}
+{"id": "qa_q_bc8d752f4b", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.9166666666666666, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_1d95a9f549", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c3474345ce", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e4cf3654d3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.6666666666666666}}
+{"id": "qa_q_6bdda30d7d", "scores": {"faithfulness": 0.8333333333333334, "answer_relevance": 1.0, "context_precision": 0.2, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 1.0}}
+{"id": "qa_q_aca5f6bc9a", "scores": {}}
+{"id": "qa_q_2ac1406085", "scores": {"faithfulness": 0.0, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.3333333333333333, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_3be692b990", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.3333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d6e8ec175b", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_f22852a898", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_6efcb6d61c", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.8, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_0e563be50a", "scores": {"faithfulness": 0.0, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_9cd5610303", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_0907aef7f3", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_8d52851fad", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_6fc25c71ad", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_920c5d5e2a", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_da6df3d11c", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_9dece1be95", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 1.0}}
+{"id": "qa_q_c979429fd3", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 1.0}}
+{"id": "qa_q_00ca0aeeca", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_671ec6fd85", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_22de79daaa", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_bf6e5f9015", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_fbfb458cfd", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_6194597e98", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_56b97f98d5", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_e4611ad59e", "scores": {"faithfulness": 0.4, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_09b92db1e2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_54b3f4192b", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_215f5185f5", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_63c68e1552", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_54801d6b73", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_708e3c725a", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.2857142857142857, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_aa0bc2330f", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_80ce15838f", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 1.0}}
+{"id": "qa_q_fd52e15ef1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_q_4e5a94fa08", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_a70b9d47c1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f8da5eb6b2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.2857142857142857, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b2f92d201d", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_8e0b6d9354", "scores": {"faithfulness": 0.8, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.6666666666666666, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_57fd95eb57", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_c8538450da", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8666666666666667, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 0.5}}
+{"id": "qa_q_758ee2445b", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_45155b7d5b", "scores": {"faithfulness": 0.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_0b25aefd83", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_aa4275a384", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_9080ae0071", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 0.5}}
+{"id": "qa_q_cefef2ef55", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.75, "citation_recall": 0.4, "citation_precision": 1.0}}
+{"id": "qa_q_030369f675", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_84ad4c89ed", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_d0d300befa", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 0.0, "citation_precision": 0.5}}
+{"id": "qa_q_e058a7b638", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.5}}
+{"id": "qa_q_7a20a02ea8", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_b136e74732", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 0.5}}
+{"id": "qa_q_9345229568", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_07f952d4fa", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_134e350a47", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.8333333333333333, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_3c1010b7ff", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_11264c13a3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_33118c3403", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_f63b1c9cdb", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "qa_q_df636c8074", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_q_480d707868", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "qa_un_7b85a37282", "scores": {}}
+{"id": "qa_un_765cc7affb", "scores": {}}
+{"id": "qa_un_d91a68ca38", "scores": {}}
+{"id": "qa_un_8d42722605", "scores": {}}
+{"id": "qa_un_ca8ff907e9", "scores": {}}
+{"id": "qa_un_52178ac721", "scores": {}}
+{"id": "qa_un_9e2d4997fd", "scores": {}}
+{"id": "qa_un_f454088666", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "qa_un_f1cbdefeda", "scores": {}}
+{"id": "qa_un_bf7e2ec41b", "scores": {}}
+{"id": "c_44ca1f7c06#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_44ca1f7c06#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_44ca1f7c06#3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.3333333333333333, "citation_recall": 0.5, "citation_precision": 0.5, "rewrite_equivalent": 0.0}}
+{"id": "c_44ca1f7c06#4", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_62c56e8e20#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_62c56e8e20#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.6666666666666666, "rewrite_equivalent": 1.0}}
+{"id": "c_62c56e8e20#3", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.6791666666666667, "context_recall": 0.0, "citation_recall": 0.5, "citation_precision": 0.5, "rewrite_equivalent": 0.0}}
+{"id": "c_62c56e8e20#4", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_05093c0bd7#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_05093c0bd7#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_664b985276#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_664b985276#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_3311e168a6#1", "scores": {"faithfulness": 0.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_3311e168a6#2", "scores": {"faithfulness": 0.6666666666666666, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 0.3333333333333333, "citation_recall": 0.5, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_603d760695#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_603d760695#2", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 0.3333333333333333, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_6bfa3a4ef1#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 0.6666666666666666}}
+{"id": "c_6bfa3a4ef1#2", "scores": {"faithfulness": 0.75, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_049c290094#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "c_049c290094#2", "scores": {"faithfulness": 0.4444444444444444, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_f3dafe06a8#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_f3dafe06a8#2", "scores": {"faithfulness": 0.8, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_52600b5fc8#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_52600b5fc8#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_1455a9c593#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.3333333333333333, "citation_precision": 0.5}}
+{"id": "c_1455a9c593#2", "scores": {"rewrite_equivalent": 0.0}}
+{"id": "c_1455a9c593#3", "scores": {"faithfulness": 0.75, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.75, "citation_recall": 0.3333333333333333, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_679d414f2e#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.3333333333333333, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "c_679d414f2e#2", "scores": {"faithfulness": 1.0, "answer_relevance": 0.0, "context_precision": 0.0, "context_recall": 0.5, "citation_recall": 0.0, "citation_precision": 0.0, "rewrite_equivalent": 0.0}}
+{"id": "c_679d414f2e#3", "scores": {"rewrite_equivalent": 0.0}}
+{"id": "c_ae111339ec#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.75, "citation_precision": 0.75}}
+{"id": "c_ae111339ec#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_0d2f095f71#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.25, "citation_precision": 0.25}}
+{"id": "c_0d2f095f71#2", "scores": {"faithfulness": 0.6, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.3333333333333333, "citation_precision": 0.5, "rewrite_equivalent": 0.0}}
+{"id": "c_630fec7268#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "c_630fec7268#2", "scores": {"rewrite_equivalent": 0.0}}
+{"id": "c_1087f6e478#1", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.5}}
+{"id": "c_1087f6e478#2", "scores": {"faithfulness": 0.5, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.5, "citation_precision": 0.6666666666666666, "rewrite_equivalent": 0.0}}
+{"id": "c_daff16b883#1", "scores": {"faithfulness": 0.5, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "c_daff16b883#2", "scores": {"rewrite_equivalent": 0.0}}
+{"id": "c_8ad6775089#1", "scores": {"faithfulness": 0.5, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_8ad6775089#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_852c97da9b#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_852c97da9b#2", "scores": {"faithfulness": 0.0, "answer_relevance": 0.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.0, "citation_precision": 0.0, "rewrite_equivalent": 0.0}}
+{"id": "c_191642d093#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_191642d093#2", "scores": {"faithfulness": 0.8, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.0, "citation_precision": 0.0, "rewrite_equivalent": 0.0}}
+{"id": "c_bfbc557fa0#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_bfbc557fa0#2", "scores": {"rewrite_equivalent": 0.0}}
+{"id": "c_10bc90acbf#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_10bc90acbf#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_b560d7ceda#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.5, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_b560d7ceda#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_390f1cb36d#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_390f1cb36d#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 1.0}}
+{"id": "c_47ec2937d6#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.6666666666666666, "citation_recall": 0.0, "citation_precision": 0.5}}
+{"id": "c_47ec2937d6#2", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 1.0, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_66d7138d7b#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_66d7138d7b#2", "scores": {"faithfulness": 0.3333333333333333, "answer_relevance": 1.0, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.3333333333333333, "citation_precision": 0.3333333333333333, "rewrite_equivalent": 0.0}}
+{"id": "c_ae16f8efad#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 1.0, "citation_recall": 1.0, "citation_precision": 1.0}}
+{"id": "c_ae16f8efad#2", "scores": {"faithfulness": 0.3333333333333333, "answer_relevance": 1.0, "context_precision": 0.2, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_b5691eae56#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 0.0, "context_recall": 0.0, "citation_recall": 0.5, "citation_precision": 1.0}}
+{"id": "c_b5691eae56#2", "scores": {"faithfulness": 0.3333333333333333, "answer_relevance": 1.0, "context_precision": 0.2, "context_recall": 1.0, "citation_recall": 0.5, "citation_precision": 1.0, "rewrite_equivalent": 0.0}}
+{"id": "c_bbdd27b48d#1", "scores": {"faithfulness": 1.0, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.3333333333333333, "citation_precision": 0.5}}
+{"id": "c_bbdd27b48d#2", "scores": {"faithfulness": 0.8, "answer_relevance": 0.5, "context_precision": 1.0, "context_recall": 1.0, "citation_recall": 0.4, "citation_precision": 0.5, "rewrite_equivalent": 1.0}}
+{"id": "c_d86f35e67a#1", "scores": {"faithfulness": 1.0, "answer_relevance": 1.0, "context_precision": 1.0, "context_recall": 0.16666666666666666, "citation_recall": 0.0, "citation_precision": 0.0}}
+{"id": "c_d86f35e67a#2", "scores": {"faithfulness": 0.75, "answer_relevance": 0.5, "context_precision": 0.5, "context_recall": 0.5, "citation_recall": 0.25, "citation_precision": 0.25, "rewrite_equivalent": 1.0}}

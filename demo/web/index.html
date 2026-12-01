@@ -245,8 +245,8 @@ function finish(p, el) {
   const ans = el.querySelector(".answer");
   ans.innerHTML = renderAnswer(p.answer); ans.dir = isArabic(p.answer) ? "rtl" : "ltr";
   ans.classList.toggle("notfound", !!p.not_found);
-  if (p.query_rewritten && p.query_rewritten !== p.query) {
-    el.querySelector(".rewritten").textContent = `Searched as: ${p.query_rewritten}`;
+  if (p.rewritten_query && p.rewritten_query !== p.query) {
+    el.querySelector(".rewritten").textContent = `Searched as: ${p.rewritten_query}`;
   }
   let extra = p.citations?.length ? sourcesHtml(p.citations) : "";
   const g = p.grounding || {};

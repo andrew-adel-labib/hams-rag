@@ -55,6 +55,10 @@ def paired(a: dict, b: dict, ids: list, key: str) -> dict | None:
             "p": round(res["p_value"], 4)}
 
 
+def pct(xs: list[float], q: float) -> float:
+    return round(xs[min(len(xs) - 1, int(q * len(xs)))], 1)
+
+
 def fmt(v) -> str:
     return "—" if v is None else (f"{v:.4f}" if isinstance(v, float) else str(v))
 
@@ -100,6 +104,27 @@ def main() -> None:
             f"{summ[p].get('bleu', '—')} / {summ[p].get('chrf', '—')}" for p in PROFILES) + " | — | — |")
         md.append("")
         out["modes"][mode] = m
+
+    md += ["## Latency while generating the test answers (in process, one request at a time, ms)", "",
+           "| Mode | Profile | n | total p50 | total p95 | TTFT p50 |", "|---|---|---|---|---|---|"]
+    lat = {}
+    for mode in ("smart_ai_search", "interactive"):
+        for p in PROFILES:
+            rows = [r for k, r in data[p].items() if k[0] == mode]
+            tot = sorted(r["latency_ms"]["total"] for r in rows if r.get("latency_ms", {}).get("total") is not None)
+            ttft = sorted(r["latency_ms"]["time_to_first_token"] for r in rows
+                          if r.get("latency_ms", {}).get("time_to_first_token") is not None)
+            if not tot:
+                continue
+            q = {"n": len(tot), "total_p50": pct(tot, 0.5), "total_p95": pct(tot, 0.95),
+                 "ttft_p50": pct(ttft, 0.5) if ttft else None}
+            lat.setdefault(mode, {})[p] = q
+            ms = lambda v: "—" if v is None else f"{v:,.0f}"
+            md.append(f"| {mode} | {p} | {q['n']} | {ms(q['total_p50'])} | {ms(q['total_p95'])} | "
+                      f"{ms(q['ttft_p50'])} |")
+    out["latency"] = lat
+    md += ["", "These are the answers' own timings, so the three profiles are measured identically; the HTTP and "
+           "concurrency figures for `base` and `finetuned` are in `latency_report.md` and `concurrency_report.md`.", ""]
 
     ret = {p: json.loads((RES / f"retrieval_{p}.json").read_text(encoding="utf-8"))
            for p in PROFILES if (RES / f"retrieval_{p}.json").exists()}

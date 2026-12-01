@@ -1,0 +1,5462 @@
+company:
+  en: Hams Home
+  ar: همس هوم
+topics:
+- id: returns
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/returns_ar.pdf
+  title:
+    ar: سياسة الاسترجاع والاستبدال
+    en: Returns and Exchange Policy
+  sections:
+  - id: window
+    group: returns.rule
+    heading:
+      ar: مدة الاسترجاع
+      en: Return window
+    facts:
+    - id: returns.window
+      match:
+      - '14'
+      - '30'
+      statement:
+        ar: يحق للعميل استرجاع المنتج خلال 14 يومًا من تاريخ الاستلام بشرط أن يكون
+          في حالته الأصلية، أما الاستبدال فمتاح خلال 30 يومًا.
+      questions:
+        ar:
+        - كم يومًا لدي لاسترجاع المنتج؟
+        - ما هي مدة الاسترجاع والاستبدال؟
+        en:
+        - How many days do I have to return a product?
+        - What is the return window for purchases?
+        dialect:
+        - كم يوم عندي عشان أرجع المنتج؟
+      answer:
+        ar: الاسترجاع خلال 14 يومًا من الاستلام والاستبدال خلال 30 يومًا.
+        en: Returns are accepted within 14 days of delivery and exchanges within 30
+          days.
+      followup: {}
+  - id: delayed
+    group: returns.rule
+    heading:
+      ar: الطلبات المتأخرة
+      en: Delayed orders
+    facts:
+    - id: returns.delayed
+      match:
+      - '10'
+      - '5'
+      statement:
+        ar: إذا تأخر توصيل الطلب أكثر من 10 أيام عمل عن الموعد المؤكد يحق للعميل إلغاء
+          الطلب واسترجاع كامل المبلغ حتى لو كان المنتج مفصلًا حسب الطلب، ويعاد المبلغ
+          خلال 5 أيام عمل.
+      questions:
+        ar:
+        - ما هي سياسة الاسترجاع للطلبات المتأخرة؟
+        - هل يمكن إلغاء طلب مفصل إذا تأخر التوصيل؟
+        en:
+        - What is the refund policy for delayed orders?
+        - If my custom-made order arrives late, can I cancel and get a full refund?
+        dialect:
+        - طلبي تأخر، أقدر ألغيه وأسترجع فلوسي؟
+      answer:
+        ar: إذا تأخر التوصيل أكثر من 10 أيام عمل يمكن إلغاء الطلب واسترجاع كامل المبلغ
+          خلال 5 أيام عمل.
+        en: If delivery is more than 10 business days late you can cancel for a full
+          refund, returned within 5 business days.
+      followup:
+        ar: وكم يوم يستغرق إرجاع المبلغ؟
+        en: And how long does the refund take?
+  - id: fees
+    group: returns.rule
+    heading:
+      ar: رسوم الاسترجاع
+      en: Return fees
+    facts:
+    - id: returns.fees
+      match:
+      - '150'
+      statement:
+        ar: الاسترجاع مجاني داخل الرياض وجدة والدمام، وفي باقي المدن تخصم رسوم نقل
+          قدرها 150 ريالًا ما لم يكن السبب عيبًا مصنعيًا.
+      questions:
+        ar:
+        - هل الاسترجاع مجاني خارج الرياض؟
+        - كم رسوم الاسترجاع في المدن الأخرى؟
+        en:
+        - Are returns free outside Riyadh?
+        - How much is the return fee in other cities?
+      answer:
+        ar: الاسترجاع مجاني في الرياض وجدة والدمام، وفي المدن الأخرى تخصم 150 ريالًا.
+        en: Returns are free in Riyadh, Jeddah and Dammam; other cities pay a 150
+          SAR transport fee.
+      followup: {}
+- id: support_sla
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/support/sla_policy_en.pdf
+  title:
+    en: Customer Support Service Level Agreement
+    ar: اتفاقية مستوى خدمة الدعم الفني
+  sections:
+  - id: standard
+    group: sla.tier
+    heading:
+      en: Standard support tier
+      ar: الدعم القياسي
+    facts:
+    - id: sla.standard
+      match:
+      - 4 business hours
+      - 2 business days
+      statement:
+        en: Standard tier tickets have a first-response SLA of 4 business hours and
+          a resolution SLA of 2 business days, by email and portal only.
+      questions:
+        en:
+        - What is the response time for standard support tickets?
+        - How fast are standard tier tickets resolved?
+        ar:
+        - ما هو وقت الاستجابة لتذاكر الدعم القياسي؟
+      answer:
+        en: Standard tickets get a first response within 4 business hours and resolution
+          within 2 business days.
+        ar: 'التذاكر القياسية: استجابة أولى خلال 4 ساعات عمل وحل خلال يومي عمل.'
+      followup: {}
+  - id: premium
+    group: sla.tier
+    heading:
+      en: Premium support tier
+      ar: الدعم المميز
+    facts:
+    - id: sla.premium
+      match:
+      - 1 hour
+      - 8 business hours
+      statement:
+        en: Premium tier tickets have a first-response SLA of 1 hour and a resolution
+          SLA of 8 business hours, with a named account manager and phone support.
+      questions:
+        en:
+        - What is the SLA for premium support tickets?
+        - How quickly does premium support respond?
+        ar:
+        - ما هي مدة الاستجابة الأولى لتذاكر الدعم المميز؟
+        - كم مدة حل تذاكر الدعم المميز؟
+        mixed:
+        - كم الـ SLA حق الـ premium support؟
+      answer:
+        en: Premium tickets get a first response within 1 hour and resolution within
+          8 business hours.
+        ar: 'تذاكر الدعم المميز: استجابة أولى خلال ساعة واحدة وحل خلال 8 ساعات عمل.'
+      followup: {}
+    - id: sla.premium.p1
+      match:
+      - 30-minute
+      - 24/7
+      statement:
+        en: Critical (P1) premium tickets are handled 24/7, including weekends, with
+          a 30-minute first response.
+      questions:
+        en:
+        - Are critical P1 tickets handled on weekends?
+        ar:
+        - هل تعالج التذاكر الحرجة في عطلة نهاية الأسبوع؟
+      answer:
+        en: Yes, P1 premium tickets are handled 24/7 with a 30-minute first response.
+        ar: نعم، التذاكر الحرجة P1 تعالج على مدار الساعة باستجابة خلال 30 دقيقة.
+      followup:
+        en: And what about critical P1 tickets?
+        ar: وماذا عن التذاكر الحرجة P1؟
+  - id: credits
+    group: sla.other
+    heading:
+      en: Service credits
+      ar: التعويضات
+    facts:
+    - id: sla.credits
+      match:
+      - 5%
+      - 25%
+      statement:
+        en: If a resolution SLA is missed, the customer receives a service credit
+          of 5% of the monthly support fee per missed ticket, capped at 25% of the
+          monthly fee.
+      questions:
+        en:
+        - What compensation do I get if the SLA is missed?
+        ar:
+        - ما التعويض إذا لم يتم الالتزام بمستوى الخدمة؟
+        dialect:
+        - وش التعويض لو ما التزموا بالـ SLA؟
+      answer:
+        en: A 5% service credit of the monthly support fee per missed ticket, capped
+          at 25%.
+        ar: تعويض بنسبة 5% من رسوم الدعم الشهرية لكل تذكرة بحد أقصى 25%.
+      followup: {}
+- id: pricing
+  doc_type: pricing
+  language: mixed
+  eastern_digits: false
+  source: kb/sales/pricing_2026.pdf
+  title:
+    ar: باقات الشركات والأسعار (Business & Enterprise Pricing)
+    en: Business and Enterprise Pricing
+  sections:
+  - id: business
+    group: plans.tier
+    heading:
+      ar: Business Plan - باقة الأعمال
+      en: Business Plan
+    facts:
+    - id: plans.business
+      match:
+      - 1,200
+      - 8%
+      statement:
+        ar: باقة الأعمال مناسبة للمكاتب حتى 20 موظفًا، وسعرها 1,200 ريال شهريًا مع
+          خصم 8% على الأثاث المكتبي.
+        mixed: باقة الأعمال (Business Plan) مناسبة للمكاتب حتى 20 موظفًا، والـ pricing
+          هو 1,200 ريال شهريًا مع خصم 8% على الأثاث المكتبي و Standard SLA.
+      questions:
+        ar:
+        - كم سعر باقة الأعمال؟
+        en:
+        - How much does the Business Plan cost per month?
+        mixed:
+        - كم الـ price حق الـ Business Plan؟
+      answer:
+        ar: باقة الأعمال بسعر 1,200 ريال شهريًا.
+        en: The Business Plan costs 1,200 SAR per month.
+      followup: {}
+  - id: enterprise
+    group: plans.tier
+    heading:
+      ar: Enterprise Plan - الباقة المؤسسية
+      en: Enterprise Plan
+    facts:
+    - id: plans.enterprise
+      match:
+      - 4,500
+      - 5,200
+      statement:
+        ar: سعر الباقة المؤسسية يبدأ من 4,500 ريال شهريًا عند الاشتراك السنوي، أو
+          5,200 ريال شهريًا عند الاشتراك الشهري، ولا يشمل ضريبة القيمة المضافة 15%.
+        mixed: الباقة المؤسسية (Enterprise Plan) الـ pricing فيها يبدأ من 4,500 ريال
+          شهريًا عند الاشتراك السنوي، أو 5,200 ريال شهريًا عند الاشتراك الشهري، ولا
+          يشمل VAT 15%.
+      questions:
+        ar:
+        - كم سعر الباقة المؤسسية؟
+        - هل سعر الباقة المؤسسية يشمل الضريبة؟
+        en:
+        - What is the price of the Enterprise Plan?
+        - Does the enterprise price include VAT?
+        mixed:
+        - أبغى أعرف الـ pricing حق الباقة المؤسسية
+        dialect:
+        - بكم الباقة المؤسسية بالشهر؟
+      answer:
+        ar: الباقة المؤسسية من 4,500 ريال شهريًا بالاشتراك السنوي أو 5,200 ريال بالاشتراك
+          الشهري، غير شاملة ضريبة 15%.
+        en: From 4,500 SAR per month on an annual plan or 5,200 SAR monthly, excluding
+          15% VAT.
+      followup: {}
+    - id: plans.enterprise.benefits
+      match:
+      - 15%
+      statement:
+        ar: تشمل الباقة المؤسسية خصمًا بنسبة 15% على جميع المنتجات ومدير حساب مخصص
+          وتركيبًا مجانيًا للأثاث المكتبي.
+        mixed: تشمل الباقة المؤسسية خصمًا 15% على جميع المنتجات، Premium SLA، مدير
+          حساب مخصص (dedicated account manager)، وتركيبًا مجانيًا للأثاث المكتبي.
+      questions:
+        ar:
+        - ما مزايا الباقة المؤسسية؟
+        en:
+        - What benefits come with the Enterprise Plan?
+      answer:
+        ar: خصم 15% ومدير حساب مخصص وتركيب مجاني للأثاث المكتبي.
+        en: A 15% discount, a dedicated account manager and free office-furniture
+          installation.
+      followup:
+        ar: وهل تشمل التركيب المجاني؟
+        en: Does it include free installation?
+  - id: addons
+    group: plans.other
+    heading:
+      ar: Add-ons - الإضافات
+      en: Add-ons
+    facts:
+    - id: plans.addon.design
+      match:
+      - ENT-DSN-01
+      - '900'
+      statement:
+        ar: خدمة التصميم الداخلي برمز ENT-DSN-01 بسعر 900 ريال لكل مشروع.
+        mixed: خدمة التصميم الداخلي (Interior Design Add-on) برمز ENT-DSN-01 بسعر
+          900 ريال لكل مشروع.
+      questions:
+        ar:
+        - كم سعر خدمة التصميم الداخلي؟
+        en:
+        - How much is the interior design add-on?
+        mixed:
+        - كم سعر الـ Interior Design Add-on؟
+      answer:
+        ar: 900 ريال لكل مشروع.
+        en: 900 SAR per project.
+      followup: {}
+- id: installation
+  doc_type: services
+  language: ar
+  eastern_digits: false
+  source: kb/services/installation_ar.pdf
+  title:
+    ar: رسوم التركيب والتجميع
+    en: Installation and Assembly Fees
+  sections:
+  - id: basic
+    group: install.fee
+    heading:
+      ar: القطع الأساسية
+      en: Basic pieces
+    facts:
+    - id: install.basic
+      match:
+      - مجانية
+      statement:
+        ar: خدمة التركيب مجانية للقطع الأساسية مثل الأسرة والخزائن الصغيرة والطاولات
+          داخل الرياض وجدة والدمام والخبر.
+      questions:
+        ar:
+        - هل التركيب مجاني للقطع الأساسية؟
+        en:
+        - Is installation free for basic pieces?
+      answer:
+        ar: نعم، التركيب مجاني للقطع الأساسية داخل المدن الرئيسية.
+        en: Yes, installation of basic pieces is free in the main cities.
+      followup: {}
+  - id: by_product
+    group: install.fee
+    heading:
+      ar: رسوم حسب نوع المنتج
+      en: Fees by product type
+    facts:
+    - id: install.by_product
+      match:
+      - '250'
+      - '600'
+      - '400'
+      statement:
+        ar: 'رسوم التركيب حسب نوع المنتج: غرف النوم الكاملة 250 ريالًا، المطابخ الجاهزة
+          600 ريال، خزائن الملابس المدمجة 400 ريال.'
+      questions:
+        ar:
+        - كم رسوم تركيب غرفة النوم؟
+        - كم رسوم التركيب حسب نوع المنتج؟
+        en:
+        - How much does it cost to install a full bedroom set?
+        dialect:
+        - كم ياخذون على تركيب المطبخ؟
+      answer:
+        ar: غرف النوم 250 ريالًا، المطابخ 600 ريال، الخزائن المدمجة 400 ريال.
+        en: Bedroom sets 250 SAR, kitchens 600 SAR, built-in wardrobes 400 SAR.
+      followup:
+        ar: وكم رسوم التركيب؟
+        en: And how much is the installation fee?
+  - id: by_location
+    group: install.fee
+    heading:
+      ar: رسوم حسب الموقع
+      en: Fees by location
+    facts:
+    - id: install.by_location
+      match:
+      - '75'
+      - '200'
+      statement:
+        ar: تضاف رسوم قدرها 75 ريالًا للأدوار العالية في المباني التي لا يوجد بها
+          مصعد، و200 ريال للمواقع التي تبعد أكثر من 50 كم عن أقرب فرع.
+      questions:
+        ar:
+        - هل توجد رسوم إضافية للأدوار العالية بدون مصعد؟
+        en:
+        - Is there an extra fee for upper floors without an elevator?
+        dialect:
+        - طيب لو الدور الرابع وما فيه مصعد؟
+      answer:
+        ar: نعم، 75 ريالًا للأدوار العالية بدون مصعد.
+        en: Yes, 75 SAR for upper floors without an elevator.
+      followup: {}
+- id: warranty
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/warranty_ar.pdf
+  title:
+    ar: سياسة الضمان
+    en: Warranty Policy
+  sections:
+  - id: bedrooms
+    group: warranty.category
+    heading:
+      ar: ضمان غرف النوم
+      en: Bedroom warranty
+    facts:
+    - id: warranty.bedrooms
+      match:
+      - '5'
+      - '2'
+      statement:
+        ar: مدة الضمان على غرف النوم 5 سنوات على الهيكل الخشبي وسنتان على المفصلات
+          والأجزاء المتحركة.
+      questions:
+        ar:
+        - كم مدة الضمان على غرف النوم؟
+        en:
+        - How long is the warranty on bedroom sets?
+        dialect:
+        - كم سنة ضمان غرف النوم؟
+      answer:
+        ar: 5 سنوات على الهيكل وسنتان على المفصلات.
+        en: 5 years on the wooden frame and 2 years on hinges and moving parts.
+      followup: {}
+  - id: sofas
+    group: warranty.category
+    heading:
+      ar: ضمان الكنب والجلسات
+      en: Sofa warranty
+    facts:
+    - id: warranty.sofas
+      match:
+      - '3'
+      - '1'
+      statement:
+        ar: مدة الضمان على الكنب والجلسات 3 سنوات على الهيكل وسنة واحدة على الأقمشة
+          والإسفنج.
+      questions:
+        ar:
+        - كم مدة ضمان الكنب؟
+        en:
+        - What is the warranty on sofas?
+      answer:
+        ar: 3 سنوات على الهيكل وسنة على الأقمشة.
+        en: 3 years on the frame and 1 year on fabric and foam.
+      followup: {}
+  - id: mattresses
+    group: warranty.category
+    heading:
+      ar: ضمان المراتب
+      en: Mattress warranty
+    facts:
+    - id: warranty.mattress
+      match:
+      - HMS-MT-500
+      - '10'
+      statement:
+        ar: المراتب الطبية من فئة HMS-MT-500 عليها ضمان 10 سنوات ضد الهبوط الذي يزيد
+          عن 3 سم.
+      questions:
+        ar:
+        - كم ضمان مرتبة HMS-MT-500؟
+        en:
+        - What is the warranty on the HMS-MT-500 mattress?
+      answer:
+        ar: 10 سنوات ضد الهبوط الزائد عن 3 سم.
+        en: 10 years against sagging deeper than 3 cm.
+      followup: {}
+- id: delivery
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/delivery_en.pdf
+  title:
+    en: Delivery Policy and Fees
+    ar: سياسة التوصيل والرسوم
+  sections:
+  - id: riyadh
+    group: delivery.zone
+    heading:
+      en: Riyadh
+      ar: الرياض
+    facts:
+    - id: delivery.riyadh
+      match:
+      - 1,000
+      - '99'
+      statement:
+        en: Delivery is free within Riyadh for orders above SAR 1,000; orders below
+          SAR 1,000 pay a flat fee of SAR 99. Delivery takes 3 to 5 business days.
+      questions:
+        en:
+        - Is delivery free in Riyadh?
+        - How much is delivery in Riyadh for small orders?
+        ar:
+        - هل التوصيل مجاني داخل الرياض؟
+        dialect:
+        - التوصيل للرياض ببلاش؟
+      answer:
+        en: Free above SAR 1,000; otherwise SAR 99.
+        ar: مجاني للطلبات فوق 1,000 ريال، وإلا 99 ريالًا.
+      followup: {}
+  - id: jeddah_dammam
+    group: delivery.zone
+    heading:
+      en: Jeddah and Dammam
+      ar: جدة والدمام
+    facts:
+    - id: delivery.jeddah
+      match:
+      - '149'
+      - 2,000
+      statement:
+        en: Delivery to Jeddah and Dammam costs SAR 149 for orders below SAR 2,000
+          and is free above SAR 2,000, taking 5 to 7 business days.
+      questions:
+        en:
+        - How much does delivery to Jeddah cost for a 1,500 SAR order?
+        ar:
+        - كم رسوم التوصيل إلى جدة؟
+      answer:
+        en: SAR 149, because the order is below SAR 2,000.
+        ar: 149 ريالًا للطلبات أقل من 2,000 ريال.
+      followup: {}
+  - id: other
+    group: delivery.zone
+    heading:
+      en: Other cities
+      ar: المدن الأخرى
+    facts:
+    - id: delivery.other
+      match:
+      - '299'
+      statement:
+        en: Delivery to other cities inside Saudi Arabia costs SAR 299 regardless
+          of order value; delivery outside Saudi Arabia is not available.
+      questions:
+        en:
+        - Do you deliver outside Saudi Arabia?
+        - What is the delivery fee for other cities?
+        ar:
+        - كم رسوم التوصيل للمدن الأخرى؟
+      answer:
+        en: SAR 299 to other Saudi cities; no delivery outside Saudi Arabia.
+        ar: 299 ريالًا للمدن الأخرى، ولا يوجد توصيل خارج المملكة.
+      followup: {}
+- id: payments
+  doc_type: faq
+  language: en
+  eastern_digits: false
+  source: kb/faq/payments_en.html
+  title:
+    en: Payments FAQ
+    ar: الأسئلة الشائعة عن الدفع
+  sections:
+  - id: methods
+    group: payments
+    heading:
+      en: Payment methods
+      ar: طرق الدفع
+    facts:
+    - id: payments.methods
+      match:
+      - mada
+      - Apple Pay
+      statement:
+        en: We accept mada, Visa, Mastercard, Apple Pay and STC Pay.
+      questions:
+        en:
+        - Which payment methods do you accept?
+        ar:
+        - ما هي طرق الدفع المتاحة؟
+      answer:
+        en: mada, Visa, Mastercard, Apple Pay and STC Pay.
+        ar: مدى وفيزا وماستركارد وApple Pay وSTC Pay.
+      followup: {}
+  - id: instalments
+    group: payments
+    heading:
+      en: Instalments
+      ar: التقسيط
+    facts:
+    - id: payments.instalments
+      match:
+      - Tabby
+      - 10,000
+      statement:
+        en: Tabby and Tamara instalments are available for orders between SAR 500
+          and SAR 10,000.
+      questions:
+        en:
+        - Can I pay in instalments?
+        ar:
+        - هل يوجد تقسيط عبر تابي؟
+        mixed:
+        - هل فيه installments مع Tabby؟
+      answer:
+        en: Yes, Tabby and Tamara for orders from SAR 500 to SAR 10,000.
+        ar: نعم، تابي وتمارا للطلبات من 500 إلى 10,000 ريال.
+      followup: {}
+- id: loyalty
+  doc_type: faq
+  language: en
+  eastern_digits: false
+  source: kb/marketing/loyalty_en.pdf
+  title:
+    en: Hams Rewards Loyalty Program
+    ar: برنامج ولاء همس
+  sections:
+  - id: earning
+    group: loyalty
+    heading:
+      en: Earning points
+      ar: كسب النقاط
+    facts:
+    - id: loyalty.earn
+      match:
+      - 3 points
+      - SAR 10
+      statement:
+        en: Members earn 3 points for every SAR 10 spent; 100 points can be redeemed
+          for SAR 10 off the next order.
+      questions:
+        en:
+        - How many loyalty points do I earn per purchase?
+        ar:
+        - كم نقطة أحصل عليها مقابل كل 10 ريالات؟
+      answer:
+        en: 3 points per SAR 10 spent; 100 points equal SAR 10 off.
+        ar: 3 نقاط لكل 10 ريالات، و100 نقطة تساوي خصم 10 ريالات.
+      followup: {}
+  - id: expiry
+    group: loyalty
+    heading:
+      en: Points expiry
+      ar: انتهاء النقاط
+    facts:
+    - id: loyalty.expiry
+      match:
+      - 18 months
+      statement:
+        en: Loyalty points expire 18 months after they are earned and cannot be exchanged
+          for cash.
+      questions:
+        en:
+        - When do loyalty points expire?
+        ar:
+        - متى تنتهي صلاحية نقاط الولاء؟
+      answer:
+        en: 18 months after they are earned.
+        ar: بعد 18 شهرًا من كسبها.
+      followup: {}
+- id: showrooms
+  doc_type: faq
+  language: ar
+  eastern_digits: false
+  source: kb/stores/showrooms_ar.docx
+  title:
+    ar: المعارض وأوقات العمل
+    en: Showrooms and Opening Hours
+  sections:
+  - id: riyadh
+    group: showroom.city
+    heading:
+      ar: معرض الرياض
+      en: Riyadh showroom
+    facts:
+    - id: showroom.riyadh
+      match:
+      - العليا
+      statement:
+        ar: يقع معرض الرياض في شارع العليا بحي العليا، ويعمل من 10 صباحًا حتى 11 مساءً،
+          ومديرة المعرض هي سارة العتيبي.
+      questions:
+        ar:
+        - أين يقع معرض الرياض؟
+        - من هي مديرة معرض الرياض؟
+        en:
+        - Where is the Riyadh showroom?
+      answer:
+        ar: في شارع العليا بحي العليا، من 10 صباحًا حتى 11 مساءً.
+        en: On Olaya Street in Al Olaya, open 10 AM to 11 PM.
+      followup: {}
+  - id: jeddah
+    group: showroom.city
+    heading:
+      ar: معرض جدة
+      en: Jeddah showroom
+    facts:
+    - id: showroom.jeddah
+      match:
+      - التحلية
+      statement:
+        ar: يقع معرض جدة في شارع التحلية بحي الأندلس، ويعمل من 4 عصرًا حتى 12 منتصف
+          الليل، ومدير المعرض هو فهد الغامدي.
+      questions:
+        ar:
+        - ما هي أوقات عمل معرض جدة؟
+        en:
+        - What are the opening hours of the Jeddah showroom?
+      answer:
+        ar: من 4 عصرًا حتى 12 منتصف الليل.
+        en: From 4 PM to midnight.
+      followup: {}
+- id: t000_t000_ergonomics_guide
+  doc_type: guide
+  language: ar
+  eastern_digits: true
+  source: kb/guides/ergonomics_guide_ar.pdf
+  title:
+    ar: دليل علم الحركة للكراسي المكتبية
+    en: Office Chairs Ergonomics Guide
+  sections:
+  - id: adjustments
+    group: ergonomics.adjustments
+    heading:
+      ar: تعديلات الكرسي المكتبية
+      en: Office Chair Adjustments
+    facts:
+    - id: ergo.adjustments
+      match:
+      - '5'
+      - '10'
+      - '3'
+      statement:
+        ar: يجب أن يكون ارتفاع الكرسي قابلاً للتعديل بين 5 إلى 10 سنتيمترات، مع ارتفاع
+          الحوض من 3 إلى 5 سنتيمترات لضمان الوضعية الصحيحة.
+      questions:
+        ar:
+        - كم يجب أن يكون مدى تعديل ارتفاع الكرسي؟
+        - ما مدى تعديل ارتفاع الحوض؟
+        en:
+        - What is the recommended height adjustment range for the chair?
+        - What is the recommended seat height range?
+        dialect:
+        - كم ارتفاع الكرسي يقدر يتحسّن؟
+      answer:
+        ar: يجب أن يكون ارتفاع الكرسي قابلًا للتعديل بين 5 إلى 10 سنتيمترات، وارتفاع
+          الحوض بين 3 إلى 5 سنتيمترات.
+        en: The chair height should be adjustable between 5 to 10 centimeters, with
+          a seat height range of 3 to 5 centimeters for optimal posture.
+      followup: {}
+  - id: support
+    group: ergonomics.support
+    heading:
+      ar: الدعم المناسب للظهر
+      en: Proper Back Support
+    facts:
+    - id: ergo.support
+      match:
+      - '15'
+      - '30'
+      - '5'
+      statement:
+        ar: يجب أن يكون الكرسي مزودًا بدعم للظهر يغطي 15 إلى 30% من طول الظهر، مع
+          زوايا قابلة للتعديل بحد أقصى 5 درجات.
+      questions:
+        ar:
+        - ما النسبة الموصى بها لدعم الظهر؟
+        - كم درجة يمكن تعديل زوايا الظهر؟
+        en:
+        - What is the recommended back support coverage percentage?
+        - How many degrees can the backrest be adjusted?
+        dialect:
+        - كم نسبة الدعم اللي يقدر يغطي ظهري؟
+      answer:
+        ar: يجب أن يغطي دعم الظهر بين 15 إلى 30% من طول الظهر، ويمكن تعديل الزوايا
+          حتى 5 درجات.
+        en: The backrest should cover between 15 to 30% of the spine length, with
+          adjustable angles up to 5 degrees.
+      followup: {}
+- id: t001_t001_kitchen_cabinets
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/kitchen_cabinets_ar.pdf
+  title:
+    ar: إجراءات طلب خزائن المطبخ
+    en: Kitchen Cabinet Ordering Process
+  sections:
+  - id: t001_1
+    group: t001.measurements
+    heading:
+      ar: القياسات المطلوبة
+      en: Required Measurements
+    facts:
+    - id: t001.measurements
+      match:
+      - '30'
+      - '20'
+      - '5'
+      statement:
+        ar: يجب أن يكون القياس مفصلاً بحد أدنى 30 سم في العرض، 20 سم في العمق، و5
+          سم في الارتفاع للخزائن الصغيرة.
+      questions:
+        ar:
+        - ما هي الحدود الدنيا للقياسات؟
+        - كم يجب أن يكون ارتفاع الخزائن الصغيرة؟
+        en:
+        - What are the minimum measurements required?
+        - How tall should small cabinets be?
+        dialect:
+        - أي قياسات مطلوبة؟
+      answer:
+        ar: الحد الأدنى للعرض هو 30 سم، العمق 20 سم، والارتفاع 5 سم للخزائن الصغيرة.
+        en: Minimum width is 30 cm, depth 20 cm, and height 5 cm for small cabinets.
+      followup: {}
+  - id: t001_2
+    group: t001.delivery
+    heading:
+      ar: مدة التسليم
+      en: Delivery Time
+    facts:
+    - id: t001.delivery_time
+      match:
+      - '15'
+      - '7'
+      - '5'
+      statement:
+        ar: يتم تسليم الخزائن المصنعة حسب الطلب خلال 15 يومًا عمل، بينما الخزائن الجاهزة
+          تُسَلَّم خلال 7 أيام عمل، والخزائن المُعدة مسبقًا تُسَلَّم خلال 5 أيام عمل.
+      questions:
+        ar:
+        - كم يوم عمل لتسليم الخزائن المصنعة حسب الطلب؟
+        - ما الفرق بين تسليم الخزائن الجاهزة والمصنعة حسب الطلب؟
+        en:
+        - How long does it take to deliver custom-made cabinets?
+        - What is the difference between delivery times for ready and custom cabinets?
+      answer:
+        ar: الخزائن المصنعة حسب الطلب تُسَلَّم خلال 15 يوم عمل، والخزائن الجاهزة خلال
+          7 أيام عمل، والخزائن المُعدة مسبقًا خلال 5 أيام عمل.
+        en: Custom-made cabinets take 15 business days, ready cabinets take 7 business
+          days, and pre-made cabinets take 5 business days.
+      followup: {}
+  - id: t001_3
+    group: t001.costs
+    heading:
+      ar: تكاليف التصميم والتركيب
+      en: Design and Installation Costs
+    facts:
+    - id: t001.costs
+      match:
+      - '2000'
+      - '1500'
+      - '500'
+      statement:
+        ar: تبدأ تكلفة تصميم خزانة مطبخ من 2000 ريال، وتكلفة التركيب من 1500 ريال،
+          وتكون مجانًا إذا تجاوزت قيمة الطلب 5000 ريال.
+      questions:
+        ar:
+        - كم تكلفة تصميم خزانة مطبخ؟
+        - هل التركيب مجاني؟
+        en:
+        - What is the design cost for a kitchen cabinet?
+        - Is installation free?
+      answer:
+        ar: تبدأ تكلفة التصميم من 2000 ريال، وتكلفة التركيب من 1500 ريال، وتكون مجانًا
+          إذا تجاوزت قيمة الطلب 5000 ريال.
+        en: Design starts at 2000 SAR, installation starts at 1500 SAR, and it's free
+          if the order exceeds 5000 SAR.
+      followup: {}
+- id: t002_t002_custom_curtains
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/services/custom_curtains_en.pdf
+  title:
+    en: Custom Curtains Measurement Service Policy
+    ar: سياسة خدمة قياس الستائر المخصصة
+  sections:
+  - id: measurement_process
+    group: curtains.measure
+    heading:
+      en: Measurement Process
+      ar: عملية القياس
+    facts:
+    - id: curtains.measurement_process
+      match:
+      - 2 business days
+      - 30 minutes
+      - free
+      statement:
+        en: The measurement service is free for all customers and takes 30 minutes
+          to complete. A technician will visit your location within 2 business days
+          of scheduling the appointment.
+      questions:
+        ar:
+        - كم الوقت المطلوب لقياس الستائر المخصصة؟
+        - هل خدمة القياس مجانية؟
+        en:
+        - How long does the measurement process take?
+        - Is the measurement service free?
+        dialect:
+        - كم دقيقه يأخذ قياس الستائر؟
+      answer:
+        ar: خدمة القياس مجانية وتستغرق 30 دقيقة، ويزور الفني موقعك خلال 2 أيام عمل
+          من تحديد الموعد.
+        en: The measurement service is free and takes 30 minutes. A technician will
+          visit your location within 2 business days of scheduling.
+      followup: {}
+  - id: measurement_fee
+    group: curtains.measure
+    heading:
+      en: Measurement Fee
+      ar: رسوم القياس
+    facts:
+    - id: curtains.measurement_fee
+      match:
+      - 150 SAR
+      - custom-made
+      - 10% discount
+      statement:
+        en: The measurement service is free for all custom-made curtain orders. However,
+          if the customer cancels the order after measurement, a fee of 150 SAR will
+          be applied. Customers who order both curtains and furniture receive a 10%
+          discount on the total.
+      questions:
+        ar:
+        - هل هناك رسوم على إلغاء طلب الستائر المخصصة بعد القياس؟
+        - ما هي التخفيضات المتاحة عند شراء الستائر مع الأثاث؟
+        en:
+        - Is there a fee for canceling a custom curtain order after measurement?
+        - What discounts are available when ordering curtains with furniture?
+        dialect:
+        - أقدر ألغى طلبي بعد القياس؟
+      answer:
+        ar: تُطبق رسوم 150 ريالًا إذا ألغي الطلب بعد القياس. أما إذا اشتري الستائر
+          مع الأثاث، يُمنح خصم 10% على المجموع.
+        en: A fee of 150 SAR applies if you cancel after measurement. A 10% discount
+          is given when ordering curtains with furniture.
+      followup: {}
+- id: t003_t003_bulk_orders
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/bulk_orders_ar.pdf
+  title:
+    ar: سياسة الطلبات الجماعية للشركات
+    en: Corporate Bulk Orders Policy
+  sections:
+  - id: minimum
+    group: bulk.rule
+    heading:
+      ar: الحد الأدنى للطلب الجماعي
+      en: Minimum Order Requirements
+    facts:
+    - id: bulk.minimum
+      match:
+      - '5000'
+      - '200'
+      statement:
+        ar: تبدأ الطلبات الجماعية للشركات من 200 وحدة من أي منتج واحد أو 5000 ريال
+          سعودي كحد أدنى لقيمة الطلب.
+      questions:
+        ar:
+        - ما هو الحد الأدنى لقيمة طلب الشركات الجماعية؟
+        - كم وحدة يجب أن أطلب لكي تُعتبر طلبًا جماعيًا؟
+        en:
+        - What is the minimum value for corporate bulk orders?
+        - How many units must I order for it to be considered a bulk order?
+        dialect:
+        - كم الحد الأدنى لطلب الشركات؟
+      answer:
+        ar: الحد الأدنى 200 وحدة من منتج واحد أو 5000 ريال سعودي.
+        en: Minimum of 200 units of a single product or 5000 SAR.
+      followup: {}
+  - id: discount
+    group: bulk.rule
+    heading:
+      ar: الخصومات على الطلبات الجماعية
+      en: Discounts for Bulk Orders
+    facts:
+    - id: bulk.discount
+      match:
+      - 10%
+      - '5000'
+      - 15%
+      statement:
+        ar: تبدأ الخصومات على الطلبات الجماعية من 10% للطلبات التي تصل إلى 5000 ريال
+          سعودي، وتصل إلى 15% للطلبات التي تتجاوز 10,000 ريال سعودي.
+      questions:
+        ar:
+        - ما هي نسبة الخصم على الطلبات الجماعية؟
+        - كم نسبة الخصم للطلبات التي تتجاوز 10,000 ريال؟
+        en:
+        - What discount is available for bulk orders?
+        - What is the discount for orders over 10,000 SAR?
+        dialect:
+        - كم خصم على الطلبات الكبيرة؟
+      answer:
+        ar: تبدأ الخصومات من 10% وتصل إلى 15% حسب قيمة الطلب.
+        en: Discounts start at 10% and go up to 15% depending on the order value.
+      followup: {}
+- id: t004_t004_assembly
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/instructions/wardrobe_assembly_ar.pdf
+  title:
+    ar: تعليمات تركيب الخزائن
+    en: Wardrobe Assembly Instructions
+  sections:
+  - id: t004_1
+    group: assembly.steps
+    heading:
+      ar: الخطوات الأساسية لتركيب الخزينة
+      en: Basic Steps for Wardrobe Assembly
+    facts:
+    - id: t004_1_1
+      match:
+      - '30'
+      - '5'
+      - '10'
+      statement:
+        ar: يجب أن تستغرق عملية تركيب الخزينة حوالي 30 دقيقة إلى ساعة، ويُنصح بتخصيص
+          5 إلى 10 دقائق إضافية لقراءة التعليمات بعناية.
+      questions:
+        ar:
+        - كم دقيقة تستغرق عملية تركيب الخزينة؟
+        - كم الوقت الموصى به لتركيب الخزينة؟
+        en:
+        - How long does wardrobe assembly take?
+        - What is the recommended time for wardrobe assembly?
+      answer:
+        ar: تستغرق عملية تركيب الخزينة من 30 دقيقة إلى ساعة، مع تخصيص 5 إلى 10 دقائق
+          إضافية لقراءة التعليمات.
+        en: Wardrobe assembly takes 30 minutes to an hour, with an additional 5-10
+          minutes for reading instructions.
+      followup: {}
+  - id: t004_2
+    group: assembly.steps
+    heading:
+      ar: أدوات مطلوبة لتركيب الخزينة
+      en: Tools Required for Wardrobe Assembly
+    facts:
+    - id: t004_2_1
+      match:
+      - '4'
+      - '2'
+      - '5'
+      statement:
+        ar: تتضمن أدوات التركيب المطلوبة مفكًا (2)، مطرقة (1)، مقياس (1)، ومسطرة (1)،
+          كما يُنصح بوجود 4 مسامير إضافية.
+      questions:
+        ar:
+        - ما الأدوات المطلوبة لتركيب الخزينة؟
+        - كم عدد المسامير الموصى بها؟
+        en:
+        - What tools are needed for wardrobe assembly?
+        - How many extra screws are recommended?
+      answer:
+        ar: 'الأدوات المطلوبة: مفك (2)، مطرقة (1)، مقياس (1)، مسطرة (1)، و4 مسامير
+          إضافية.'
+        en: 'Tools required: 2 screwdrivers, 1 hammer, 1 measuring tape, 1 ruler,
+          and 4 extra screws.'
+      followup: {}
+- id: t005_t005_pickup
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/pickup_ar.pdf
+  title:
+    ar: سياسة الاستلام من المتجر
+    en: Store Pickup Policy
+  sections:
+  - id: window
+    group: pickup.rule
+    heading:
+      ar: مدة الاستلام من المتجر
+      en: Store Pickup Window
+    facts:
+    - id: pickup.window
+      match:
+      - '7'
+      - '14'
+      statement:
+        ar: يمكن للعميل استلام طلبه من المتجر خلال 7 أيام من تاريخ الإتمام، وإذا تم
+          إلغاء الطلب قبل 14 يومًا من تاريخ الاستلام، يُعاد المبلغ بالكامل.
+      questions:
+        ar:
+        - كم يومًا لدي لاستلام طلبي من المتجر؟
+        - ما هي مدة استلام الطلبات من المتجر؟
+        en:
+        - How many days do I have to pick up my order from the store?
+        - What is the store pickup window?
+        dialect:
+        - كم يوم عندي عشان أستلم طلبي من المتجر؟
+      answer:
+        ar: يمكن استلام الطلبات من المتجر خلال 7 أيام من تاريخ الإتمام.
+        en: Orders can be picked up from the store within 7 days of completion.
+      followup: {}
+  - id: fees
+    group: pickup.rule
+    heading:
+      ar: رسوم الاستلام من المتجر
+      en: Store Pickup Fees
+    facts:
+    - id: pickup.fees
+      match:
+      - '50'
+      - '75'
+      statement:
+        ar: لا رسوم لاستلام المنتج من المتجر في الرياض وجدة، أما في المدن الأخرى فتُخصم
+          رسوم قدرها 50 ريالًا، وإذا تم استلام المنتج بعد 14 يومًا من الإتمام، تُخصم
+          75 ريالًا كرسوم إضافية.
+      questions:
+        ar:
+        - هل هناك رسوم لاستلام المنتج من المتجر؟
+        - كم رسوم الاستلام من المتجر خارج الرياض؟
+        en:
+        - Are there any fees for store pickup?
+        - How much is the store pickup fee outside Riyadh?
+      answer:
+        ar: لا رسوم في الرياض وجدة، أما في المدن الأخرى فتُخصم 50 ريالًا، وإذا تم
+          استلام المنتج بعد 14 يومًا تُخصم 75 ريالًا.
+        en: No fees in Riyadh and Jeddah, other cities charge 50 SAR, and 75 SAR if
+          picked up after 14 days.
+      followup: {}
+- id: t006_t006_price_match
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/price_match_ar.pdf
+  title:
+    ar: ضمان مطابقة الأسعار
+    en: Price Match Guarantee
+  sections:
+  - id: t006_1
+    group: price_match.rules
+    heading:
+      ar: مدة الضمان
+      en: Guarantee Period
+    facts:
+    - id: t006_price_match_period
+      match:
+      - '30'
+      - '14'
+      statement:
+        ar: يتم تطبيق ضمان مطابقة الأسعار لمدة 30 يومًا من تاريخ الشراء، شريطة أن
+          يكون المنتج متاحًا في المتجر أو عبر الموقع الإلكتروني خلال 14 يومًا من تاريخ
+          الشراء.
+      questions:
+        ar:
+        - كم يومًا ينطبق ضمان مطابقة الأسعار؟
+        - هل يمكنني المطالبة بمطابقة الأسعار بعد 30 يومًا؟
+        en:
+        - How long does the price match guarantee last?
+        - Can I claim a price match after 30 days?
+        dialect:
+        - ضمان الأسعار كم يوم؟
+      answer:
+        ar: ضمان مطابقة الأسعار ينطبق لمدة 30 يومًا من تاريخ الشراء.
+        en: The price match guarantee applies for 30 days from the purchase date.
+      followup: {}
+  - id: t006_2
+    group: price_match.rules
+    heading:
+      ar: الشروط والأحكام
+      en: Terms and Conditions
+    facts:
+    - id: t006_price_match_conditions
+      match:
+      - '100'
+      - '50'
+      statement:
+        ar: يجب أن يكون المنتج متوفرًا في المتجر أو عبر الموقع الإلكتروني، وإذا كان
+          السعر الجديد أقل من السعر الذي دفعته بنسبة 100 ريال أو أكثر، فسيتم خصم الفرق
+          من سعر الشراء الأصلي أو إرجاع المبلغ الفارق.
+      questions:
+        ar:
+        - ما هي شروط ضمان مطابقة الأسعار؟
+        - كم يجب أن يكون الفرق في السعر لتتمكن من المطالبة؟
+        en:
+        - What are the terms of the price match guarantee?
+        - How much of a price difference is needed to claim it?
+      answer:
+        ar: يجب أن يكون المنتج متاحًا في المتجر أو عبر الموقع، وإذا كان السعر الجديد
+          أقل من السعر الأصلي بنسبة 100 ريال أو أكثر، فسيتم خصم الفرق من السعر الأصلي
+          أو إرجاعه.
+        en: The product must be available in the store or online, and if the new price
+          is at least 100 SAR less than the original purchase price, the difference
+          will be refunded or deducted.
+      followup: {}
+- id: t007_t007_damaged
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/policies/damaged_items_policy.pdf
+  title:
+    ar: سياسة المطالبات المتعلقة بالعناصر التالفة
+    en: Damaged Item Claims Policy
+  sections:
+  - id: t007_1
+    group: damaged.item.rule
+    heading:
+      ar: فترة تقديم المطالبة
+      en: Claim Submission Period
+    facts:
+    - id: t007_1_1
+      match:
+      - '14'
+      - '7'
+      statement:
+        mixed: يجب تقديم مطالبة للعنصر التالف خلال 14 يومًا من استلام المنتج، وفي
+          حالة عدم وجود أضرار بصرية فورية، يمكن تقديم المطالبة خلال 7 أيام من العرض.
+      questions:
+        ar:
+        - كم يومًا لدي لتقديم مطالبة العنصر التالف؟
+        - هل يمكنني تقديم مطالبة بعد 7 أيام إذا لم ألاحظ الأضرار؟
+        en:
+        - How many days do I have to submit a damaged item claim?
+        - Can I submit a claim after 7 days if I didn't notice the damage immediately?
+        dialect:
+        - كم يوم عندي عشان أرفع مطالبة؟
+      answer:
+        ar: يجب تقديم مطالبة خلال 14 يومًا من الاستلام، وإذا لم تكن هناك أضرار بصرية
+          فورية، يمكن تقديمها خلال 7 أيام من العرض.
+        en: A damaged item claim must be submitted within 14 days of delivery, or
+          within 7 days of inspection if there's no visible damage immediately.
+      followup: {}
+  - id: t007_2
+    group: damaged.item.rule
+    heading:
+      ar: رسوم المطالبة
+      en: Claim Fees
+    facts:
+    - id: t007_2_1
+      match:
+      - '100'
+      - '150'
+      statement:
+        mixed: تُفرض رسوم قدرها 100 ريال على المطالبات التي تُرفع بسبب أخطاء في التوصيل،
+          بينما تُفرض رسوم 150 ريال على المطالبات التي تُرفع بسبب أضرار ميكانيكية
+          أو كهربائية.
+      questions:
+        ar:
+        - كم تكلفة مطالبة بسبب خطأ في التوصيل؟
+        - ما الفرق بين رسوم الأخطاء في التوصيل والضرر الميكانيكي؟
+        en:
+        - What is the cost of a claim due to delivery error?
+        - What's the difference in fees between delivery errors and mechanical damage?
+        dialect:
+        - كم يخصم مني إذا طلبت بسبب خطأ في التوصيل؟
+      answer:
+        ar: رسوم 100 ريال للضرر بسبب أخطاء في التوصيل، و150 ريال للضرر الميكانيكي
+          أو الكهربائي.
+        en: A 100 SAR fee applies to claims due to delivery errors, and 150 SAR for
+          mechanical or electrical damage.
+      followup: {}
+- id: t008_t008_smart_beds
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/troubleshooting/smart_beds_ar.pdf
+  title:
+    ar: التحقق من الأسرّة الذكية
+    en: Smart Beds Troubleshooting
+  sections:
+  - id: t008_connection
+    group: t008.troubleshooting
+    heading:
+      ar: الاتصال بالواي فاي
+      en: Wi-Fi Connection
+    facts:
+    - id: t008.connection
+      match:
+      - '5'
+      - '30'
+      - '2'
+      statement:
+        ar: إذا لم تتمكن من الاتصال بالواي فاي، تأكد من أن الأسرّة متوفرة في نطاق
+          5 أمتار من الراوتر، وتأكد من أن الراوتر يعمل بشكل صحيح، وحاول إعادة التشغيل
+          بعد 30 دقيقة. إذا استمرت المشكلة، اتصل بالدعم الفني خلال 2 أيام عمل.
+      questions:
+        ar:
+        - كم مسافة يجب أن تكون بين الأسرّة والراوتر؟
+        - ما هي الخطوات إذا لم تتمكن من الاتصال بالواي فاي؟
+        en:
+        - How far should the smart bed be from the router?
+        - What steps should I take if I can't connect to Wi-Fi?
+        dialect:
+        - أي بعد بين السرير والراوتر؟
+      answer:
+        ar: يجب أن تكون الأسرّة على مسافة لا تزيد عن 5 أمتار من الراوتر، وإذا لم تنجح
+          المحاولة بعد 30 دقيقة، يُرجى إعادة التشغيل، وإذا استمرت المشكلة، اتصل بالدعم
+          الفني خلال 2 أيام عمل.
+        en: Smart beds should be within 5 meters of the router. If you are unable
+          to connect after 30 minutes, try restarting the device. If the issue persists,
+          contact technical support within 2 business days.
+      followup: {}
+  - id: t008_battery
+    group: t008.troubleshooting
+    heading:
+      ar: البطارية
+      en: Battery
+    facts:
+    - id: t008.battery
+      match:
+      - '12'
+      - '3'
+      - '24'
+      statement:
+        ar: البطارية تستمر لمدة 12 ساعة في وضع الاستخدام، وتعمل لمدة 3 أيام في وضع
+          الانتظار، إذا انخفضت البطارية إلى أقل من 10%، يجب شحنها فورًا، وإذا استمرت
+          المشكلة بعد شحنها لمدة 24 ساعة، اتصل بالدعم الفني.
+      questions:
+        ar:
+        - كم ساعة تدوم البطارية في وضع الاستخدام؟
+        - كم يوم تدوم البطارية في وضع الانتظار؟
+        en:
+        - How long does the battery last in use mode?
+        - How long does the battery last in standby mode?
+        dialect:
+        - كم ساعة تدوم البطارية؟
+      answer:
+        ar: تدوم البطارية لمدة 12 ساعة في وضع الاستخدام، وتعمل لمدة 3 أيام في وضع
+          الانتظار. إذا انخفضت البطارية إلى أقل من 10%، يجب شحنها فورًا. إذا استمرت
+          المشكلة بعد شحنها لمدة 24 ساعة، اتصل بالدعم الفني.
+        en: The battery lasts 12 hours in use mode and 3 days in standby mode. If
+          the battery drops below 10%, charge it immediately. If the issue persists
+          after 24 hours of charging, contact technical support.
+      followup: {}
+- id: t009_t009_outdoor_furniture_care
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/care/outdoor_care_policy.pdf
+  title:
+    ar: رعاية الأثاث الخارجي
+    en: Outdoor Furniture Care
+  sections:
+  - id: cleaning
+    group: care.guidelines
+    heading:
+      ar: تنظيف الأثاث الخارجي
+      en: Cleaning Outdoor Furniture
+    facts:
+    - id: care.cleaning
+      match:
+      - '45'
+      - 3 months
+      - mild detergent
+      statement:
+        mixed: يُنصح بتنظيف الأثاث الخارجي كل 3 أشهر باستخدام منظف لطيف ومرطب، ويُفضل
+          استخدام منظفات مخصصة للأثاث الخشبي أو المعدني لتجنب التلف. في حالة وجود
+          بقع صعبة، يمكن استخدام مزيل البقع المخصص، لكن يجب تجفيف الأثاث تمامًا بعد
+          التنظيف لتجنب تراكم الرطوبة.
+      questions:
+        ar:
+        - كم مرة يجب تنظيف الأثاث الخارجي؟
+        - ما نوع المنظفات المناسبة لتنظيف الأثاث الخارجي؟
+        en:
+        - How often should outdoor furniture be cleaned?
+        - What type of detergents are suitable for cleaning outdoor furniture?
+        dialect:
+        - كم مرة ينصح بتنظيف الأثاث الخارجي؟
+      answer:
+        ar: يُنصح بتنظيف الأثاث الخارجي كل 3 أشهر باستخدام منظف لطيف.
+        en: Outdoor furniture should be cleaned every 3 months using a mild detergent.
+      followup: {}
+  - id: weather_protection
+    group: care.guidelines
+    heading:
+      ar: الحماية من الظروف الجوية
+      en: Weather Protection for Outdoor Furniture
+    facts:
+    - id: care.weather
+      match:
+      - '200'
+      - UV protection
+      - '45'
+      statement:
+        mixed: يُنصح بحماية الأثاث الخارجي من أشعة الشمس المباشرة باستخدام وسادة حماية
+          من الأشعة فوق البنفسجية (UV) مخصصة، والتي تتوفر بأسعار تبدأ من 200 ريال.
+          كما يُنصح بتغطية الأثاث عند عدم الاستخدام لمدة تزيد عن 45 يومًا لتجنب التلف
+          الناتج عن العوامل الجوية.
+      questions:
+        ar:
+        - ما هي أسعار وسادات حماية الأثاث من الأشعة الشمسية؟
+        - كم يومًا يُسمح للأثاث بالبقاء دون تغطية؟
+        en:
+        - What is the price of UV protection covers for outdoor furniture?
+        - How many days can outdoor furniture stay uncovered?
+        dialect:
+        - كم تكلفة وسادة حماية الأثاث الخارجي؟
+      answer:
+        ar: تبدأ أسعار وسادات حماية الأشعة فوق البنفسجية من 200 ريال.
+        en: UV protection covers for outdoor furniture start at 200 SAR.
+      followup: {}
+- id: t010_t010_invoicing
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/invoicing_en.pdf
+  title:
+    en: B2B Invoicing and VAT Policy
+  sections:
+  - id: invoice_terms
+    group: invoicing.rules
+    heading:
+      en: Invoicing Terms
+    facts:
+    - id: t010_invoice_terms
+      match:
+      - 30 days
+      - net 30
+      - 15%
+      statement:
+        en: B2B invoices are due within 30 days of issuance (net 30), and a 15% VAT
+          is applied to all goods and services unless otherwise specified.
+      questions:
+        ar:
+        - كم يومًا لدي لدفع الفاتورة؟
+        - ما هي شروط السداد للفواتير؟
+        en:
+        - How many days do I have to pay the invoice?
+        - What are the payment terms for invoices?
+        dialect:
+        - كم يوم عندي عشان أدفع الفاتورة؟
+      answer:
+        ar: الفواتير تُدفع خلال 30 يومًا من الإصدار، ويُضاف ضريبة القيمة المضافة بنسبة
+          15% على جميع السلع والخدمات ما لم يُذكر خلاف ذلك.
+        en: B2B invoices are due within 30 days of issuance (net 30), and a 15% VAT
+          is applied to all goods and services unless otherwise specified.
+      followup: {}
+  - id: vat_rules
+    group: invoicing.rules
+    heading:
+      en: VAT Rules
+    facts:
+    - id: t010_vat_rules
+      match:
+      - 15%
+      - VAT
+      - 15% VAT
+      statement:
+        en: A standard VAT rate of 15% applies to all B2B transactions, with exceptions
+          for specific goods or services as outlined in the VAT regulations.
+      questions:
+        ar:
+        - ما هي نسبة ضريبة القيمة المضافة؟
+        - هل تشمل ضريبة القيمة المضافة جميع المعاملات؟
+        en:
+        - What is the VAT rate?
+        - Does VAT apply to all B2B transactions?
+      answer:
+        ar: تُطبق ضريبة القيمة المضافة بنسبة 15% على جميع المعاملات B2B، باستثناء
+          السلع أو الخدمات المحددة في لوائح ضريبة القيمة المضافة.
+        en: A standard VAT rate of 15% applies to all B2B transactions, with exceptions
+          for specific goods or services as outlined in the VAT regulations.
+      followup: {}
+  - id: payment_methods
+    group: invoicing.methods
+    heading:
+      en: Accepted Payment Methods
+    facts:
+    - id: t010_payment_methods
+      match:
+      - credit card
+      - bank transfer
+      - 10% discount
+      statement:
+        en: Accepted payment methods for B2B invoices include credit card, bank transfer,
+          and electronic payments. A 10% early payment discount is available if paid
+          within 15 days of the invoice date.
+      questions:
+        ar:
+        - ما هي وسائل الدفع المقبولة؟
+        - هل هناك خصومات على الدفع المبكر؟
+        en:
+        - What payment methods are accepted?
+        - Is there a discount for early payment?
+        dialect:
+        - هل يجوز أدفع بالبطاقة الائتمانية؟
+      answer:
+        ar: 'تُقبل وسائل الدفع التالية: البطاقة الائتمانية، تحويل البنوك، والدفع الإلكتروني.
+          خصم 10% متاح إذا تم السداد خلال 15 يومًا من تاريخ الفاتورة.'
+        en: Accepted payment methods for B2B invoices include credit card, bank transfer,
+          and electronic payments. A 10% early payment discount is available if paid
+          within 15 days of the invoice date.
+      followup: {}
+- id: t011_t011_discounts
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/discounts_ar.pdf
+  title:
+    ar: سياسة الخصومات للموظفين
+    en: Employee Discount Policy
+  sections:
+  - id: eligible
+    group: discounts.eligibility
+    heading:
+      ar: الأهلية للحصول على الخصومات
+      en: Eligibility for Discounts
+    facts:
+    - id: discounts.eligible
+      match:
+      - 6 أشهر
+      - 20%
+      - 25%
+      statement:
+        ar: يحق للعاملين الجدد الحصول على خصم 20% على جميع المنتجات بعد 6 أشهر من
+          التوظيف، بينما يحق للعاملين الذين تزيد مدة عملهم عن 12 شهرًا الحصول على
+          خصم 25%.
+      questions:
+        ar:
+        - كم مدة العمل المطلوبة للحصول على خصم 20%؟
+        - هل الخصم متاح للعاملين الجدد؟
+        en:
+        - How long must an employee work to get a 20% discount?
+        - Are new employees eligible for discounts?
+        dialect:
+        - كم شهور عندي عشان أحصل على خصم 20%؟
+      answer:
+        ar: العمال الجدد يحصلون على خصم 20% بعد 6 أشهر من التوظيف.
+        en: New employees get a 20% discount after 6 months of employment.
+      followup: {}
+  - id: exclusions
+    group: discounts.exclusions
+    heading:
+      ar: استثناءات الخصومات
+      en: Discount Exclusions
+    facts:
+    - id: discounts.exclusions
+      match:
+      - المنتجات المخصصة
+      - المنتجات المستعملة
+      - المنتجات المخصصة
+      statement:
+        ar: لا يشمل الخصم المنتجات المخصصة حسب الطلب، أو المنتجات المستعملة، أو أي
+          منتجات تم إدراجها في قائمة الاستثناءات.
+      questions:
+        ar:
+        - هل الخصم يشمل المنتجات المخصصة؟
+        - ما هي المنتجات التي لا تشملها الخصومات؟
+        en:
+        - Does the discount include custom-made products?
+        - What products are excluded from discounts?
+        dialect:
+        - المنتجات المخصصة، هل الخصم يشملها؟
+      answer:
+        ar: المنتجات المخصصة حسب الطلب، والمنتجات المستعملة، وقائمة الاستثناءات لا
+          تشملها الخصومات.
+        en: Custom-made products, used products, and items on the exclusion list are
+          not eligible for discounts.
+      followup: {}
+- id: t012_t012_showroom_appointment
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/showroom_appointment_ar.pdf
+  title:
+    ar: حجز موعد في المعرض
+    en: Showroom Appointment Booking
+  sections:
+  - id: booking_window
+    group: showroom.rule
+    heading:
+      ar: فترة حجز الموعد
+      en: Booking Window
+    facts:
+    - id: showroom.booking_window
+      match:
+      - '7'
+      - '30'
+      statement:
+        ar: يمكن للعملاء حجز موعد في المعرض مسبقًا خلال 7 أيام من التسجيل، ويجب حجزه
+          قبل 30 يومًا من تاريخ الزيارة المقصودة.
+      questions:
+        ar:
+        - كم يومًا لدي لحجز موعد في المعرض؟
+        - هل يمكنني حجز موعد بعد تسجيلي؟
+        en:
+        - How many days do I have to book a showroom appointment?
+        - Can I book an appointment after registration?
+        dialect:
+        - كم يوم عندي عشان أحجز موعد في المعرض؟
+      answer:
+        ar: يمكن حجز موعد في المعرض خلال 7 أيام من التسجيل، ويجب حجزه قبل 30 يومًا
+          من الزيارة.
+        en: You can book a showroom appointment within 7 days of registration, and
+          it must be booked at least 30 days before the intended visit.
+      followup: {}
+  - id: cancellation_policy
+    group: showroom.rule
+    heading:
+      ar: سياسة الإلغاء
+      en: Cancellation Policy
+    facts:
+    - id: showroom.cancellation
+      match:
+      - '48'
+      - '50'
+      statement:
+        ar: يتم فرض غرامة قدرها 50 ريالًا في حالة إلغاء الموعد أقل من 48 ساعة من الموعد
+          المحدد، بينما لا توجد غرامة إذا تم الإلغاء قبل 48 ساعة.
+      questions:
+        ar:
+        - ما الغرامة على إلغاء الموعد؟
+        - هل هناك غرامة عند إلغاء الموعد؟
+        en:
+        - What is the cancellation fee?
+        - Is there a fee for cancelling an appointment?
+        dialect:
+        - لو ألغيت موعدي، هل أدفع غرامة؟
+      answer:
+        ar: تفرض غرامة قدرها 50 ريالًا عند إلغاء الموعد أقل من 48 ساعة، ولا توجد غرامة
+          إذا تم الإلغاء قبل 48 ساعة.
+        en: A 50 SAR fee is applied if the appointment is cancelled less than 48 hours
+          before the scheduled time, with no fee if cancelled 48 hours or more in
+          advance.
+      followup: {}
+- id: t013_t013_mattress_trial
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/mattress_trial_ar.pdf
+  title:
+    ar: فترة تجربة الوسادة
+    en: Mattress Trial Period
+  sections:
+  - id: trial_duration
+    group: trial.rule
+    heading:
+      ar: مدة فترة التجربة
+      en: Trial Period Duration
+    facts:
+    - id: trial.duration
+      match:
+      - '30'
+      - '90'
+      statement:
+        ar: تمنح الشركة فترة تجربة تصل إلى 90 يومًا لجميع الوسادات، مع استثناءات لبعض
+          المنتجات التي تمنح فترة تجربة قصيرة تصل إلى 30 يومًا.
+      questions:
+        ar:
+        - كم مدة فترة تجربة الوسادة؟
+        - هل تختلف فترة التجربة حسب نوع المنتج؟
+        en:
+        - How long is the mattress trial period?
+        - Does the trial period vary by product type?
+        dialect:
+        - كم يوم تجربة الوسادة؟
+      answer:
+        ar: فترة تجربة تصل إلى 90 يومًا، مع استثناءات تصل إلى 30 يومًا.
+        en: A trial period of up to 90 days, with exceptions of up to 30 days.
+      followup: {}
+  - id: return_conditions
+    group: trial.rule
+    heading:
+      ar: شروط الاسترجاع
+      en: Return Conditions
+    facts:
+    - id: trial.conditions
+      match:
+      - '30'
+      - '100'
+      - '50'
+      statement:
+        ar: في حالة رغبة العميل في استرجاع الوسادة خلال فترة التجربة، يجب أن تكون
+          الوسادة في حالتها الأصلية، ويعاد المبلغ المدفوع بالكامل إذا تم الاسترجاع
+          خلال 30 يومًا. أما إذا تم الاسترجاع بين 30 إلى 90 يومًا، فيعاد 50% من المبلغ،
+          ولا يُعاد أي شيء إذا تجاوزت فترة التجربة 90 يومًا.
+      questions:
+        ar:
+        - ما هي شروط استرجاع الوسادة؟
+        - هل يتم استرجاع المبلغ بالكامل خلال فترة التجربة؟
+        en:
+        - What are the return conditions for the mattress?
+        - Is the full amount refunded during the trial period?
+        dialect:
+        - أقدر أرجع الوسادة واحصل على فلوسي؟
+      answer:
+        ar: يجب أن تكون الوسادة في حالتها الأصلية. يُعاد المبلغ بالكامل خلال 30 يومًا،
+          و50% بين 30 إلى 90 يومًا، ولا شيء إذا تجاوزت 90 يومًا.
+        en: The mattress must be in its original condition. Full refund within 30
+          days, 50% between 30 to 90 days, and no refund after 90 days.
+      followup: {}
+- id: t014_t014_lighting
+  doc_type: faq
+  language: ar
+  eastern_digits: true
+  source: kb/faq/lighting_products_ar.pdf
+  title:
+    ar: الأسئلة الشائعة حول منتجات الإضاءة
+    en: Frequently Asked Questions About Lighting Products
+  sections:
+  - id: warranty
+    group: lighting.policy
+    heading:
+      ar: ضمان منتجات الإضاءة
+      en: Warranty for Lighting Products
+    facts:
+    - id: lighting.warranty
+      match:
+      - '24'
+      - '12'
+      - '3'
+      statement:
+        ar: ضمان منتجات الإضاءة يمتد لـ 24 شهرًا، وضمان الأجزاء المكسورة يمتد لـ 12
+          شهرًا، بينما ضمان الإصلاحات الصغيرة يمتد لـ 3 أشهر.
+      questions:
+        ar:
+        - كم مدة ضمان منتجات الإضاءة؟
+        - هل الضمان يشمل الأجزاء المكسورة؟
+        en:
+        - How long is the warranty for lighting products?
+        - Does the warranty cover broken parts?
+        dialect:
+        - ضمان الإضاءة كم سنة؟
+      answer:
+        ar: ضمان منتجات الإضاءة 24 شهرًا، وضمان الأجزاء المكسورة 12 شهرًا، وضمان الإصلاحات
+          الصغيرة 3 أشهر.
+        en: Lighting products are covered by a 24-month warranty, broken parts by
+          12 months, and minor repairs by 3 months.
+      followup: {}
+  - id: installation
+    group: lighting.install
+    heading:
+      ar: تثبيت منتجات الإضاءة
+      en: Installation of Lighting Products
+    facts:
+    - id: lighting.install
+      match:
+      - '500'
+      - '100'
+      - '7'
+      statement:
+        ar: تثبيت الإضاءة العادية يتطلب دفع رسوم 500 ريال، بينما تثبيت الإضاءة الكهربائية
+          يتطلب دفع رسوم 100 ريال، والتركيبات الخاصة تتطلب وقتًا لا يقل عن 7 أيام.
+      questions:
+        ar:
+        - كم تكلفة تركيب الإضاءة العادية؟
+        - كم يوم يستغرق تركيب الإضاءة الخاصة؟
+        en:
+        - What is the cost of installing regular lighting?
+        - How many days does it take to install custom lighting?
+        dialect:
+        - تركيب الإضاءة الخاصة كم يوم؟
+      answer:
+        ar: تركيب الإضاءة العادية 500 ريال، الإضاءة الكهربائية 100 ريال، والتركيبات
+          الخاصة تستغرق 7 أيام كحد أدنى.
+        en: Regular lighting installation costs 500 SAR, electrical lighting 100 SAR,
+          and custom installations take at least 7 days.
+      followup: {}
+- id: t015_t015_safety
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/safety_ar.pdf
+  title:
+    ar: سلامة الأثاث للأطفال
+    en: Children's Furniture Safety
+  sections:
+  - id: certification
+    group: safety.cert
+    heading:
+      ar: التصاريح والشهادات
+      en: Certifications and Standards
+    facts:
+    - id: safety.cert
+      match:
+      - BS EN 71
+      - ASTM F963
+      - '2023'
+      statement:
+        ar: جميع منتجات الأثاث للأطفال معتمدة وفقًا للمعايير الدولية مثل BS EN 71
+          وASTM F963، ويتم فحصها سنويًا اعتبارًا من عام 2023.
+      questions:
+        ar:
+        - ما هي المعايير التي يخضع لها الأثاث للأطفال؟
+        - هل منتجاتكم معتمدة دوليًا؟
+        en:
+        - What international standards does children's furniture comply with?
+        - Are your products internationally certified?
+      answer:
+        ar: جميع منتجات الأثاث للأطفال معتمدة وفقًا للمعايير BS EN 71 وASTM F963،
+          وتتم مراجعتها سنويًا منذ عام 2023.
+        en: All children's furniture products are certified to international standards
+          like BS EN 71 and ASTM F963, reviewed annually since 2023.
+      followup: {}
+  - id: assembly
+    group: safety.install
+    heading:
+      ar: تركيب الأثاث
+      en: Furniture Assembly
+    facts:
+    - id: safety.install
+      match:
+      - '48'
+      - '24'
+      - '6'
+      statement:
+        ar: يجب على العميل إكمال تركيب الأثاث في غضون 48 ساعة من الاستلام، ويمكنه
+          طلب دعم فني مجانًا إذا لم يتم الانتهاء من التركيب خلال 24 ساعة. في حالة
+          عدم الانتهاء من التركيب خلال 6 ساعات، تتم إرسال فريق مختص مجانًا.
+      questions:
+        ar:
+        - كم يومًا لدي لإكمال تركيب الأثاث؟
+        - هل يمكنني طلب مساعدة في التركيب؟
+        en:
+        - How many days do I have to assemble the furniture?
+        - Can I request assembly assistance?
+      answer:
+        ar: يجب إكمال التركيب خلال 48 ساعة من الاستلام، ويمكن طلب دعم فني مجانًا إذا
+          لم يُكتمل خلال 24 ساعة، أو فريق مختص مجانًا إذا لم يُكتمل خلال 6 ساعات.
+        en: You must assemble the furniture within 48 hours of delivery. Free technical
+          support can be requested if not completed within 24 hours, or a free specialist
+          team if not completed within 6 hours.
+      followup: {}
+- id: t016_t016_rug_cleaning
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/services/rug_cleaning_policy.pdf
+  title:
+    ar: خدمة تنظيف السجاد
+    en: Rug Cleaning Service
+  sections:
+  - id: t016_cleaning_process
+    group: rug_cleaning.process
+    heading:
+      ar: عملية تنظيف السجاد
+      en: Cleaning Process
+    facts:
+    - id: t016_cleaning_process
+      match:
+      - 48 hours
+      - 24 hours
+      - 10 days
+      statement:
+        mixed: تستغرق عملية تنظيف السجاد 24 ساعة كحد أقصى، وإذا تم تسليم السجاد قبل
+          10 أيام من التسليم المحدد، سيتم تطبيق خصم قدره 10% على التكلفة.
+      questions:
+        ar:
+        - كم يستغرق تنظيف السجاد؟
+        - هل هناك خصومات على عمليات التنظيف المبكرة؟
+        en:
+        - How long does rug cleaning take?
+        - Are there discounts for early cleaning?
+        dialect:
+        - كم ساعة تنظيف السجاد؟
+      answer:
+        ar: تستغرق عملية تنظيف السجاد 24 ساعة كحد أقصى، ويمكنك الاستفادة من خصم 10%
+          إذا تم تسليم السجاد قبل 10 أيام من الموعد المحدد.
+        en: Rug cleaning takes a maximum of 24 hours. You can get a 10% discount if
+          the rug is delivered 10 days before the scheduled date.
+      followup: {}
+  - id: t016_cost
+    group: rug_cleaning.cost
+    heading:
+      ar: تكلفة الخدمة
+      en: Service Cost
+    facts:
+    - id: t016_cost
+      match:
+      - 150 ريال
+      - 50 ريال
+      - 20%
+      statement:
+        mixed: تبدأ خدمة تنظيف السجاد من 150 ريال سعودي، ويتم تحديد السعر بناءً على
+          حجم ونوع السجاد. كما أن هناك رسوم إضافية تقدر بـ 50 ريال سعودي إذا تم تسليم
+          السجاد ملوثًا بمواد غير مسموح بها، وتتم إضافة رسوم بنسبة 20% إذا تم تسليم
+          السجاد بعد الموعد المحدد.
+      questions:
+        ar:
+        - كم تكلفة خدمة تنظيف السجاد؟
+        - هل هناك رسوم إضافية إذا كان السجاد ملوثًا؟
+        en:
+        - What is the cost of rug cleaning?
+        - Are there additional fees if the rug is contaminated?
+        dialect:
+        - كم تكلفة تنظيف السجاد؟
+      answer:
+        ar: تبدأ خدمة تنظيف السجاد من 150 ريال سعودي، ويتم تحديد السعر بناءً على حجم
+          ونوع السجاد. إذا كان السجاد ملوثًا بمواد غير مسموح بها، يتم إضافة 50 ريال
+          سعودي، وإذا تم تسليم السجاد بعد الموعد المحدد، يتم إضافة رسوم بنسبة 20%.
+        en: Rug cleaning starts at 150 SAR, with the price determined by the size
+          and type of the rug. An additional 50 SAR is added if the rug is contaminated
+          with unauthorized substances, and a 20% fee is added if the rug is delivered
+          after the scheduled date.
+      followup: {}
+- id: t017_t017_rental
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/policies/rental_policy.pdf
+  title:
+    ar: سياسة الإيجار للفعاليات
+    en: Furniture Rental Policy for Events
+  sections:
+  - id: rental_duration
+    group: rental.rule
+    heading:
+      ar: مدة الإيجار
+      en: Rental Duration
+    facts:
+    - id: t017_rental_duration
+      match:
+      - '7'
+      - '3'
+      - '150'
+      statement:
+        mixed: يمكن إيجار الأثاث للفعاليات لمدة تصل إلى 7 أيام، مع دفع 3 أيام مقدمة
+          كمبلغ إيداع، ورسوم إضافية تقدر بـ 150 ريالًا لكل يوم إضافي بعد المدة المسموح
+          بها.
+      questions:
+        ar:
+        - كم يومًا يمكنني إيجار الأثاث؟
+        - هل هناك رسوم إضافية بعد 7 أيام؟
+        en:
+        - How many days can I rent furniture?
+        - Are there extra charges after 7 days?
+        dialect:
+        - أقدر أؤجر الأثاث كم يوم؟
+      answer:
+        ar: يمكن إيجار الأثاث لمدة 7 أيام مع دفع 3 أيام كمبلغ إيداع، ورسوم إضافية
+          150 ريالًا لكل يوم إضافي.
+        en: Furniture can be rented for up to 7 days with a 3-day deposit, and an
+          additional 150 SAR per extra day beyond the allowed period.
+      followup: {}
+  - id: rental_conditions
+    group: rental.rule
+    heading:
+      ar: شروط الإيجار
+      en: Rental Conditions
+    facts:
+    - id: t017_rental_conditions
+      match:
+      - 10%
+      - 25%
+      - '50'
+      statement:
+        mixed: يتم احتساب 10% من قيمة الإيجار كضمان ضد أي أضرار، ويعاد المبلغ بعد
+          تسليم الأثاث بحالة جيدة. في حالة تلف الأثاث، يُخصم 25% من قيمة الإيجار،
+          أو 50 ريالًا كحد أدنى.
+      questions:
+        ar:
+        - كم نسبة الضمان ضد الأضرار؟
+        - ما هي التكاليف في حالة تلف الأثاث؟
+        en:
+        - What is the damage deposit percentage?
+        - What are the costs if the furniture is damaged?
+        dialect:
+        - كم الضمان ضد الأضرار؟
+      answer:
+        ar: يتم احتساب 10% من قيمة الإيجار كضمان ضد الأضرار، ويُخصم 25% من قيمة الإيجار
+          أو 50 ريالًا في حالة التلف.
+        en: A 10% deposit is charged as a damage guarantee. In case of damage, 25%
+          of the rental fee or 50 SAR will be deducted.
+      followup: {}
+- id: t018_t018_gift_registry
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/gift_registry_ar.pdf
+  title:
+    ar: قائمة الهدايا
+    en: Gift Registry
+  sections:
+  - id: registry_creation
+    group: gift.registry.rules
+    heading:
+      ar: إنشاء قائمة الهدايا
+      en: Creating a Gift Registry
+    facts:
+    - id: gift.registry.creation
+      match:
+      - '10'
+      - '5'
+      statement:
+        ar: يمكن للعملاء إنشاء قائمة هدايا لهم عبر الموقع أو التطبيق، وتحتاج إلى إكمال
+          10 خطوات لتقديم طلب مبدئي، ويتم مراجعة الطلب خلال 5 أيام عمل.
+      questions:
+        ar:
+        - كم خطوة مطلوبة لإنشاء قائمة الهدايا؟
+        - كم يومًا يستغرق مراجعة طلب إنشاء قائمة الهدايا؟
+        en:
+        - How many steps are required to create a gift registry?
+        - How many days does it take to review a gift registry request?
+        dialect:
+        - كم خطوة عشان أنشأ قائمة هدايا؟
+      answer:
+        ar: يحتاج إنشاء قائمة الهدايا إلى 10 خطوات، ويتم مراجعة الطلب خلال 5 أيام
+          عمل.
+        en: Creating a gift registry requires 10 steps, and the request is reviewed
+          within 5 business days.
+      followup: {}
+  - id: registry_items
+    group: gift.registry.rules
+    heading:
+      ar: العناصر المسموح بها في قائمة الهدايا
+      en: Allowed Items in Gift Registry
+    facts:
+    - id: gift.registry.items
+      match:
+      - '500'
+      - '1000'
+      statement:
+        ar: يجب أن تكون قيمة كل عنصر في قائمة الهدايا بين 500 ريال و1000 ريال، ويُسمح
+          بوضع 3 عناصر كحد أقصى لكل عميل.
+      questions:
+        ar:
+        - ما الحد الأدنى والحد الأقصى لقيمة عنصر في قائمة الهدايا؟
+        - كم عدد العناصر المسموح بها في قائمة الهدايا؟
+        en:
+        - What is the minimum and maximum value for an item in a gift registry?
+        - How many items are allowed in a gift registry?
+        dialect:
+        - ما أقل وأعلى قيمة لعنصر في قائمة الهدايا؟
+      answer:
+        ar: الحد الأدنى لقيمة عنصر في قائمة الهدايا هو 500 ريال، والحد الأقصى هو 1000
+          ريال، ويُسمح بوضع 3 عناصر كحد أقصى.
+        en: The minimum value for an item in a gift registry is 500 SAR, and the maximum
+          is 1000 SAR. A maximum of 3 items is allowed.
+      followup: {}
+- id: t019_t019_ramadan_eid_campaign
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/campaigns/ramadan_eid_rules.pdf
+  title:
+    ar: سياسة حملة رمضان والأعياد
+    en: Ramadan and Eid Campaign Rules
+  sections:
+  - id: discounts
+    group: campaign.discount
+    heading:
+      ar: الخصومات المتاحة
+      en: Available Discounts
+    facts:
+    - id: campaign.discount1
+      match:
+      - 20%
+      - 10%
+      - 25%
+      statement:
+        mixed: تبدأ خصومات الحملة من 10% على المنتجات العادية، و20% على الأثاث الجاهز،
+          و25% على التصميمات المخصصة خلال شهر رمضان.
+      questions:
+        ar:
+        - كم نسبة الخصم على الأثاث الجاهز؟
+        - هل هناك خصومات على التصميمات المخصصة؟
+        en:
+        - What is the discount on ready-made furniture?
+        - Are there discounts on custom designs?
+        dialect:
+        - أي نسبة خصم على الأثاث الجاهز؟
+      answer:
+        ar: خصم 20% على الأثاث الجاهز و25% على التصميمات المخصصة خلال رمضان.
+        en: 20% discount on ready-made furniture and 25% on custom designs during
+          Ramadan.
+      followup: {}
+  - id: free_delivery
+    group: campaign.delivery
+    heading:
+      ar: التوصيل المجاني
+      en: Free Delivery
+    facts:
+    - id: campaign.delivery1
+      match:
+      - '500'
+      - '1000'
+      - '1500'
+      statement:
+        mixed: يتم توصيل الطلبات بسعر 500 ريال إذا كانت قيمتها أقل من 1000 ريال، ومجاني
+          إذا كانت قيمتها 1500 ريال أو أكثر خلال حملة رمضان.
+      questions:
+        ar:
+        - هل التوصيل مجاني في حملة رمضان؟
+        - كم تكلفة التوصيل إذا كانت القيمة أقل من 1000 ريال؟
+        en:
+        - Is delivery free during Ramadan campaign?
+        - What is delivery cost if order value is less than 1000 SAR?
+        dialect:
+        - أقدر أطلب وتوصل مجانا في رمضان؟
+      answer:
+        ar: التوصيل مجاني إذا كانت قيمة الطلب 1500 ريال أو أكثر، و500 ريال إذا كانت
+          أقل من 1000 ريال.
+        en: Delivery is free for orders over 1500 SAR, and 500 SAR for orders under
+          1000 SAR.
+      followup: {}
+- id: t020_t020_warehouse_sale
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/sales/warehouse_sale_ar.pdf
+  title:
+    ar: شروط مزاد المخزن
+    en: Warehouse Clearance Sale Terms
+  sections:
+  - id: duration
+    group: warehouse.sale.rule
+    heading:
+      ar: مدة المزاد
+      en: Sale Duration
+    facts:
+    - id: t020_warehouse.duration
+      match:
+      - '15'
+      - '30'
+      statement:
+        ar: يستمر مزاد المخزن لمدة 15 يومًا، ويمكن تمديد المدة حتى 30 يومًا في حال
+          وجود طلب من العملاء.
+      questions:
+        ar:
+        - كم يومًا يستمر مزاد المخزن؟
+        - هل يمكن تمديد فترة المزاد؟
+        en:
+        - How long does the warehouse sale last?
+        - Can the sale period be extended?
+        dialect:
+        - كم يوم مدة المزاد؟
+      answer:
+        ar: مدة المزاد 15 يومًا، ويمكن تمديدها حتى 30 يومًا.
+        en: The warehouse sale lasts for 15 days and can be extended up to 30 days.
+      followup: {}
+  - id: discounts
+    group: warehouse.sale.rule
+    heading:
+      ar: الخصومات المتاحة
+      en: Available Discounts
+    facts:
+    - id: t020_warehouse.discounts
+      match:
+      - 40%
+      - 20%
+      - 10%
+      statement:
+        ar: تبدأ الخصومات من 10% على الأقل، وتصل إلى 40% على المنتجات المختارة، بينما
+          تصل الخصومات على العروض الخاصة إلى 20%.
+      questions:
+        ar:
+        - ما هي أعلى خصم ممكن في مزاد المخزن؟
+        - كم خصم على العروض الخاصة؟
+        en:
+        - What is the maximum discount available?
+        - How much discount is offered on special items?
+        dialect:
+        - أي خصم أعلى في المزاد؟
+      answer:
+        ar: تبدأ الخصومات من 10% وتصل إلى 40% على المنتجات المختارة، بينما العروض
+          الخاصة تحصل على 20% خصم.
+        en: Discounts start at 10% and go up to 40% on selected items, while special
+          offers receive 20% off.
+      followup: {}
+- id: t021_t021_corporate_onboarding
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/corporate/onboarding_policy.pdf
+  title:
+    ar: إجراءات فتح الحسابات المؤسسية
+    en: Corporate Account Onboarding Process
+  sections:
+  - id: timeline
+    group: onboarding.process
+    heading:
+      ar: مدة فتح الحساب
+      en: Onboarding Timeline
+    facts:
+    - id: onboarding.timeline
+      match:
+      - '7'
+      - '15'
+      - business days
+      statement:
+        mixed: يتم فتح الحساب المؤسسي خلال 7 أيام عمل من استلام جميع المستندات المطلوبة،
+          وإذا تم تقديم أي مستندات مفقودة، يأخذ الأمر حتى 15 يوم عمل إضافي.
+      questions:
+        ar:
+        - كم يومًا يستغرق فتح الحساب المؤسسي؟
+        - هل هناك مدة أقصى لفتح الحساب؟
+        en:
+        - How long does it take to open a corporate account?
+        - Is there a maximum time to open a corporate account?
+        dialect:
+        - كم يوم عندي عشان أفتح حسابي المؤسسي؟
+      answer:
+        ar: يتم فتح الحساب خلال 7 أيام عمل، وإذا كانت هناك مستندات مفقودة، قد يستغرق
+          حتى 15 يوم عمل إضافي.
+        en: Corporate accounts are opened within 7 business days, and up to 15 additional
+          days if documents are missing.
+      followup: {}
+  - id: requirements
+    group: onboarding.process
+    heading:
+      ar: المستندات المطلوبة
+      en: Required Documents
+    facts:
+    - id: onboarding.documents
+      match:
+      - '5'
+      - commercial registration
+      - ID
+      statement:
+        mixed: يجب تقديم 5 مستندات رئيسية لفتح الحساب المؤسسي، بما في ذلك السجل التجاري،
+          والهوية الوطنية للرئيس، ورخصة العمل، ونموذج طلب فتح الحساب، وخطاب تفويض.
+      questions:
+        ar:
+        - كم مستندًا مطلوبًا لفتح الحساب المؤسسي؟
+        - ما هي المستندات الرئيسية؟
+        en:
+        - How many documents are required for a corporate account?
+        - What are the main documents needed?
+        dialect:
+        - كم وثيقة أحتاج عشان أفتح حسابي؟
+      answer:
+        ar: يجب تقديم 5 مستندات رئيسية، مثل السجل التجاري، الهوية الوطنية، رخصة العمل،
+          نموذج طلب فتح الحساب، وخطاب التفويض.
+        en: Five main documents are required, including the commercial registration,
+          ID of the CEO, business license, account opening form, and a power of attorney.
+      followup: {}
+- id: t022_t022_it_helpdesk
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/it_helpdesk_en.pdf
+  title:
+    en: IT Helpdesk Policy for Store Staff
+  sections:
+  - id: response_time
+    group: it.helpdesk.sla
+    heading:
+      en: Response Time for IT Issues
+    facts:
+    - id: it.response_time
+      match:
+      - 2 hours
+      - 24/7
+      statement:
+        en: IT helpdesk guarantees a first response within 2 hours for all critical
+          issues, and support is available 24/7 for urgent cases.
+      questions:
+        ar:
+        - كم مدة الاستجابة الأولى لمشكلة حاسوبية حرجة؟
+        - هل الدعم متاح على مدار الساعة؟
+        en:
+        - What is the first response time for critical IT issues?
+        - Is IT support available 24/7?
+        dialect:
+        - كم وقت عشان يجيبوا على مشكلة حاسوبية؟
+      answer:
+        ar: الاستجابة الأولى خلال 2 ساعات، والدعم متاح على مدار الساعة.
+        en: First response within 2 hours, with 24/7 support available.
+      followup: {}
+  - id: resolution_time
+    group: it.helpdesk.sla
+    heading:
+      en: Resolution Time for IT Issues
+    facts:
+    - id: it.resolution_time
+      match:
+      - 4 business hours
+      - 24/7
+      statement:
+        en: Non-critical IT issues are resolved within 4 business hours, while critical
+          issues are resolved within 24/7 support with a maximum of 8 hours.
+      questions:
+        ar:
+        - كم مدة حل مشكلة حاسوبية غير حرجة؟
+        - كم مدة حل المشكلات الحرجة؟
+        en:
+        - How long does it take to resolve non-critical IT issues?
+        - What is the resolution time for critical IT issues?
+        dialect:
+        - كم مدة حل المشكلات الحاسوبية؟
+      answer:
+        ar: الحلول غير الحرجة خلال 4 ساعات عمل، والحرجة خلال 8 ساعات مع دعم 24/7.
+        en: Non-critical issues are resolved within 4 business hours, critical issues
+          within 8 hours with 24/7 support.
+      followup: {}
+  - id: service_credits
+    group: it.helpdesk.compensation
+    heading:
+      en: Service Credits for Missed SLAs
+    facts:
+    - id: it.service_credits
+      match:
+      - 10%
+      - 30%
+      statement:
+        en: If an IT issue is not resolved within the guaranteed SLA, store staff
+          are eligible for a service credit of 10% of their monthly IT support fee,
+          up to a maximum of 30%.
+      questions:
+        ar:
+        - ما التعويض إذا لم يتم الالتزام بمستوى الخدمة؟
+        en:
+        - What compensation is available if the SLA is not met?
+        dialect:
+        - وش التعويض لو ما التزموا بالـ SLA؟
+      answer:
+        ar: تعويض بنسبة 10% من رسوم الدعم الشهرية، بحد أقصى 30%.
+        en: A service credit of 10% of the monthly IT support fee, up to 30% maximum.
+      followup: {}
+- id: t023_t023_privacy_policy
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/privacy_policy_ar.pdf
+  title:
+    ar: سياسة الخصوصية
+    en: Privacy Policy
+  sections:
+  - id: data_collected
+    group: privacy.data
+    heading:
+      ar: البيانات التي تُجمع
+      en: Data Collected
+    facts:
+    - id: privacy.data_collected
+      match:
+      - اسم العميل
+      - رقم الهاتف
+      - عنوان التسليم
+      statement:
+        ar: نجمع بيانات مثل اسم العميل، رقم الهاتف، وعنوان التسليم لتقديم خدمة أفضل.
+      questions:
+        ar:
+        - ما هي البيانات التي تجمعها الشركة؟
+        - هل تجمع الشركة معلومات شخصية؟
+        en:
+        - What data does the company collect?
+        - Does the company collect personal information?
+        dialect:
+        - الشركة تجمع أي بيانات؟
+      answer:
+        ar: نجمع بيانات مثل اسم العميل، رقم الهاتف، وعنوان التسليم لتقديم خدمة أفضل.
+        en: We collect data such as the customer's name, phone number, and delivery
+          address to provide better service.
+      followup: {}
+  - id: data_retention
+    group: privacy.data
+    heading:
+      ar: احتفاظ البيانات
+      en: Data Retention
+    facts:
+    - id: privacy.data_retention
+      match:
+      - 3 سنوات
+      - 10 سنوات
+      statement:
+        ar: نحتفظ بالبيانات الشخصية لفترة تصل إلى 3 سنوات، بينما نحتفظ بالسجلات المالية
+          لمدة تصل إلى 10 سنوات.
+      questions:
+        ar:
+        - كم مدة احتفاظ الشركة بالبيانات الشخصية؟
+        - هل تُحْفَظ السجلات المالية لفترة أطول؟
+        en:
+        - How long does the company retain personal data?
+        - Are financial records retained for a longer period?
+        dialect:
+        - السجلات المالية تُحْفَظ كم سنة؟
+      answer:
+        ar: نحتفظ بالبيانات الشخصية لفترة تصل إلى 3 سنوات، بينما نحتفظ بالسجلات المالية
+          لمدة تصل إلى 10 سنوات.
+        en: We retain personal data for up to 3 years, while financial records are
+          retained for up to 10 years.
+      followup: {}
+- id: t024_t024_installation_code
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/installation_code_en.pdf
+  title:
+    en: Installation Technician Code of Conduct
+  sections:
+  - id: professionalism
+    group: install.code.behavior
+    heading:
+      en: Professionalism and Attire
+    facts:
+    - id: install.professionalism
+      match:
+      - 5 minutes
+      - 10 minutes
+      - 15 minutes
+      statement:
+        en: Technicians must arrive at the customer's location within 5 minutes of
+          the scheduled time, and must be fully dressed in company-branded uniforms,
+          including safety gear, within 10 minutes of arrival. They must be ready
+          to start the installation within 15 minutes of arrival.
+      questions:
+        ar:
+        - كم دقيقة يحق للعميل أن ينتظر الفني؟
+        - ما هي مدة الوصول المسموح بها للتقني؟
+        en:
+        - How long can a customer wait for the technician?
+        - What is the allowed arrival time for technicians?
+        dialect:
+        - كم دقيقة أقدر أنتظر الفني؟
+      answer:
+        ar: الفنانين يحق لهم الوصول خلال 5 دقائق من الموعد المحدد، وعليهم أن يكونوا
+          مستعدين للبدء في التركيب خلال 15 دقيقة من الوصول.
+        en: Technicians must arrive within 5 minutes of the scheduled time and be
+          ready to start installation within 15 minutes of arrival.
+      followup: {}
+  - id: damage
+    group: install.code.behavior
+    heading:
+      en: Damage Handling and Responsibility
+    facts:
+    - id: install.damage
+      match:
+      - 24 hours
+      - 3 business days
+      - 100%
+      statement:
+        en: Technicians are responsible for any damage caused during installation.
+          If damage occurs, the technician must report it immediately and replace
+          or repair it within 24 hours. If the damage cannot be resolved within 3
+          business days, the customer is entitled to a 100% refund.
+      questions:
+        ar:
+        - ما هي مدة استبدال الأضرار؟
+        - هل يمكن للعميل استرجاع المبلغ إذا لم يتم إصلاح الأضرار؟
+        en:
+        - What is the replacement time for damages?
+        - Can a customer get a refund if damage is not fixed?
+        dialect:
+        - لو ما عرفوا يبدلون الأضرار، أقدر أرجع فلوسي؟
+      answer:
+        ar: يجب على الفني الإبلاغ فور حدوث أي أضرار وإصلاحها خلال 24 ساعة، وإذا لم
+          تُصلح خلال 3 أيام عمل يحق للعميل استرجاع المبلغ بالكامل.
+        en: Technicians must report any damage immediately and fix it within 24 hours.
+          If unresolved within 3 business days, the customer is entitled to a 100%
+          refund.
+      followup: {}
+- id: t025_t025_ergonomics_guide
+  doc_type: guide
+  language: mixed
+  eastern_digits: false
+  source: kb/guides/ergonomics_guide_mixed.pdf
+  title:
+    ar: دليل صحة الظهر لكراسي المكاتب
+    en: Office Chair Ergonomics Guide
+  sections:
+  - id: adjustments
+    group: ergo.adjustments
+    heading:
+      ar: التعديلات الأساسية
+      en: Basic Adjustments
+    facts:
+    - id: t025_adjustments.height
+      match:
+      - '45'
+      - '55'
+      - height
+      statement:
+        mixed: الرفع الصحيح لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان مرونة الحركة
+          ودعم الظهر بشكل صحيح.
+      questions:
+        ar:
+        - ما هي الارتفاعات الموصى بها لكرسي المكتب؟
+        en:
+        - What are the recommended height ranges for office chairs?
+        dialect:
+        - كم الارتفاع الأعلى لكرسي المكتب؟
+      answer:
+        ar: الارتفاع المثالي لكرسي المكتب يبدأ من 45 سم إلى 55 سم لضمان الراحة.
+        en: The ideal height range for office chairs is 45 to 55 cm for comfort.
+      followup: {}
+    - id: t025_adjustments.backrest
+      match:
+      - '90'
+      - '110'
+      - degrees
+      statement:
+        mixed: زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 درجة إلى 110 درجة لضمان
+          دعم الظهر بشكل مثالي.
+      questions:
+        ar:
+        - ما الزاوية المثالية لظهر كرسي المكتب؟
+        en:
+        - What is the ideal backrest angle for office chairs?
+        dialect:
+        - زاوية الظهر كم تكون في كرسي المكتب؟
+      answer:
+        ar: زاوية الظهر في كرسي المكتب يجب أن تكون بين 90 إلى 110 درجة لدعم الظهر
+          بشكل مثالي.
+        en: The ideal backrest angle for office chairs is between 90 to 110 degrees.
+      followup: {}
+  - id: posture
+    group: ergo.adjustments
+    heading:
+      ar: الوضعية الصحيحة
+      en: Proper Posture
+    facts:
+    - id: t025_posture.sitting
+      match:
+      - '90'
+      - '100'
+      - degrees
+      statement:
+        mixed: الجلوس بزاوية 90 إلى 100 درجة بين الركبة والورك يساعد على تقليل الضغط
+          على العمود الفقري.
+      questions:
+        ar:
+        - ما الزاوية المثالية للجلوس؟
+        en:
+        - What is the ideal sitting angle?
+        dialect:
+        - كم زاوية الجلوس الأفضل؟
+      answer:
+        ar: الجلوس بزاوية 90 إلى 100 درجة بين الركبة والورك يقلل الضغط على العمود
+          الفقري.
+        en: Sitting at an angle of 90 to 100 degrees between the knee and hip reduces
+          spinal pressure.
+      followup: {}
+    - id: t025_posture.elbows
+      match:
+      - '90'
+      - '100'
+      - degrees
+      statement:
+        mixed: المرفقان يجب أن يكونا في زاوية 90 إلى 100 درجة عند استخدام لوحة المفاتيح
+          لتجنب الإجهاد العضلي.
+      questions:
+        ar:
+        - ما الزاوية المثالية للمرفق أثناء العمل؟
+        en:
+        - What is the ideal elbow angle while working?
+        dialect:
+        - كم زاوية المرفق الأفضل أثناء الكتابة؟
+      answer:
+        ar: المرفقان يجب أن يكونا في زاوية 90 إلى 100 درجة أثناء العمل لتجنب الإجهاد.
+        en: Elbows should be at a 90 to 100-degree angle while working to avoid strain.
+      followup: {}
+- id: t026_t026_kitchen_cabinet_ordering
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/kitchen_cabinet_ordering_en.pdf
+  title:
+    en: Kitchen Cabinet Ordering Process
+  sections:
+  - id: measurement
+    group: kitchen.ordering.step
+    heading:
+      en: Measurement and Design Approval
+    facts:
+    - id: t026_measurement
+      match:
+      - 10 business days
+      - site visit
+      statement:
+        en: The kitchen cabinet ordering process begins with a site visit and measurement,
+          which takes up to 10 business days. The customer must approve the design
+          before proceeding.
+      questions:
+        ar:
+        - كم يوم يستغرق القياس والتصميم؟
+        - هل يشمل القياس زيارة ميدانية؟
+        en:
+        - How long does the measurement and design process take?
+        - Does the measurement include a site visit?
+        dialect:
+        - كم يوم يأخذ القياس والتصميم؟
+      answer:
+        ar: يبدأ عملية طلب خزائن المطبخ بزيارة ميدانية وقياس، وتستغرق حتى 10 أيام
+          عمل. يجب على العميل الموافقة على التصميم قبل المتابعة.
+        en: The kitchen cabinet ordering process begins with a site visit and measurement,
+          which takes up to 10 business days. The customer must approve the design
+          before proceeding.
+      followup: {}
+  - id: production
+    group: kitchen.ordering.step
+    heading:
+      en: Production and Delivery Timeline
+    facts:
+    - id: t026_production
+      match:
+      - 45 business days
+      - custom made
+      - 30 business days
+      statement:
+        en: Custom-made kitchen cabinets take up to 45 business days for production,
+          while standard cabinets take up to 30 business days. Delivery is scheduled
+          within 5 business days of completion.
+      questions:
+        ar:
+        - كم يوم يستغرق إنتاج الخزائن المخصصة؟
+        - ما الفرق بين الإنتاج العادي والخزائن المخصصة؟
+        en:
+        - How long does it take to produce custom cabinets?
+        - What is the difference between standard and custom cabinet production times?
+        dialect:
+        - كم يوم يأخذ إنتاج الخزائن المخصصة؟
+      answer:
+        ar: تستغرق الخزائن المخصصة حتى 45 يومًا عمل لإنتاجها، بينما تستغرق الخزائن
+          العادية حتى 30 يومًا عمل. يتم تحديد موعد التسليم خلال 5 أيام عمل من الإتمام.
+        en: Custom-made kitchen cabinets take up to 45 business days for production,
+          while standard cabinets take up to 30 business days. Delivery is scheduled
+          within 5 business days of completion.
+      followup: {}
+- id: t027_t027_custom_curtains
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/services/custom_curtains_ar.pdf
+  title:
+    ar: خدمة قياس الستائر المخصصة
+    en: Custom Curtains Measurement Service
+  sections:
+  - id: measurement
+    group: curtains.measurement
+    heading:
+      ar: كيفية قياس الستائر المخصصة
+      en: How to Measure for Custom Curtains
+    facts:
+    - id: t027_measurement
+      match:
+      - '20'
+      - '10'
+      - '3'
+      statement:
+        ar: تحتاج إلى قياس ارتفاع النافذة بدقة من 20 إلى 30 سم من الحافة العليا، وعرض
+          النافذة بدقة من 10 إلى 15 سم من الحافة الجانبية، بالإضافة إلى قياس عرض الستارة
+          المطلوب، وهو لا يقل عن 3 أمتار.
+      questions:
+        ar:
+        - كيف أقوم بقياس النافذة للحصول على ستارة مخصصة؟
+        - ما هي المعايير المطلوبة لقياس الستائر المخصصة؟
+        en:
+        - How do I measure for a custom curtain?
+        - What are the requirements for measuring custom curtains?
+        dialect:
+        - أيش المعايير المطلوبة عشان أقاس ستارة مخصصة؟
+      answer:
+        ar: يجب قياس ارتفاع النافذة بدقة من 20 إلى 30 سم من الحافة العليا، وعرض النافذة
+          بدقة من 10 إلى 15 سم من الحافة الجانبية، وعرض الستارة المطلوب لا يقل عن
+          3 أمتار.
+        en: Measure the window height precisely from 20 to 30 cm from the top edge,
+          and the window width precisely from 10 to 15 cm from the side edges, with
+          the curtain width required not less than 3 meters.
+      followup: {}
+  - id: delivery
+    group: curtains.measurement
+    heading:
+      ar: وقت تسليم القياسات
+      en: Measurement Delivery Time
+    facts:
+    - id: t027_delivery
+      match:
+      - '5'
+      - '3'
+      - '10'
+      statement:
+        ar: تتم مراجعة القياسات خلال 5 أيام عمل، وإذا كانت القياسات صحيحة، يتم إرسال
+          الستارة المخصصة خلال 3 إلى 10 أيام عمل، حسب نوع الستارة والكمية المطلوبة.
+      questions:
+        ar:
+        - كم يوم يستغرق إرسال الستارة بعد قياسها؟
+        - ما هو وقت تسليم الستائر المخصصة؟
+        en:
+        - How many days does it take to deliver the curtain after measurement?
+        - What is the delivery time for custom curtains?
+        dialect:
+        - كم يوم عندي عشان أتلقى ستاري بعد القياس؟
+      answer:
+        ar: تتم مراجعة القياسات خلال 5 أيام عمل، وإذا كانت صحيحة، تُرسل الستارة خلال
+          3 إلى 10 أيام عمل، حسب نوع الستارة والكمية المطلوبة.
+        en: Measurements are reviewed within 5 business days, and if correct, the
+          custom curtain is delivered within 3 to 10 business days, depending on the
+          type of curtain and quantity requested.
+      followup: {}
+- id: t029_t029_assembly_instructions
+  doc_type: guide
+  language: en
+  eastern_digits: false
+  source: kb/assembly/wardrobe_instructions_en.pdf
+  title:
+    en: Assembly Instructions for Wardrobes (Variant 2)
+  sections:
+  - id: t029_step1
+    group: assembly.step
+    heading:
+      en: 'Step 1: Unpacking and Inspection'
+    facts:
+    - id: t029_step1_unpack
+      match:
+      - 10 minutes
+      - check for damage
+      statement:
+        en: Unpack the wardrobe within 10 minutes of delivery and inspect all parts
+          for damage or missing components. Report any issues immediately to customer
+          support.
+      questions:
+        en:
+        - How long should I take to unpack the wardrobe?
+        - What should I check when unpacking?
+        ar:
+        - كم دقيقة يجب أن أستغرق في فتح العبوة؟
+        - ما الذي يجب أن أتحقق منه عند فتح العبوة؟
+        dialect:
+        - كم دقيقة يقدر أفتح العبوة؟
+      answer:
+        en: Unpack within 10 minutes and check for damage or missing parts.
+        ar: افتح العبوة خلال 10 دقائق وتحقق من الأضرار أو القطع المفقودة.
+      followup: {}
+  - id: t029_step2
+    group: assembly.step
+    heading:
+      en: 'Step 2: Attaching the Base Frame'
+    facts:
+    - id: t029_step2_base
+      match:
+      - 4 screws
+      - base frame
+      - 10 minutes
+      statement:
+        en: Attach the base frame using 4 screws. This step should take no more than
+          10 minutes. Ensure the frame is level on the floor.
+      questions:
+        en:
+        - How many screws are needed for the base frame?
+        - How long does it take to attach the base frame?
+        ar:
+        - كم مسمار مطلوب لتركيب الإطار الأساسي؟
+        - كم دقيقة يستغرق تركيب الإطار الأساسي؟
+        dialect:
+        - كم مسمار لتركيب الإطار الأساسي؟
+      answer:
+        en: Use 4 screws to attach the base frame within 10 minutes.
+        ar: استخدم 4 مسامير لتركيب الإطار الأساسي خلال 10 دقائق.
+      followup: {}
+  - id: t029_step3
+    group: assembly.step
+    heading:
+      en: 'Step 3: Installing the Side Panels'
+    facts:
+    - id: t029_step3_side
+      match:
+      - 6 screws
+      - side panels
+      - 15 minutes
+      statement:
+        en: Install the side panels using 6 screws. This step should take no more
+          than 15 minutes. Ensure the panels are aligned with the base frame.
+      questions:
+        en:
+        - How many screws are needed for the side panels?
+        - How long does it take to install the side panels?
+        ar:
+        - كم مسمار مطلوب لتركيب اللوحات الجانبية؟
+        - كم دقيقة يستغرق تركيب اللوحات الجانبية؟
+        dialect:
+        - كم مسمار للوحات الجانبية؟
+      answer:
+        en: Use 6 screws to install the side panels within 15 minutes.
+        ar: استخدم 6 مسامير لتركيب اللوحات الجانبية خلال 15 دقيقة.
+      followup: {}
+- id: t031_t031_price_match
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/price_match_en.pdf
+  title:
+    en: Price Match Guarantee Policy
+    ar: سياسة ضمان مطابقة الأسعار
+  sections:
+  - id: standard
+    group: price.match.rule
+    heading:
+      en: Standard Price Match Policy
+      ar: سياسة مطابقة الأسعار القياسية
+    facts:
+    - id: price.match.standard
+      match:
+      - 30 days
+      - 5%
+      - 100%
+      statement:
+        en: The Price Match Guarantee applies to purchases made within 30 days of
+          the original purchase date. The customer is eligible for a refund of 5%
+          of the purchase price if a lower price is found within 7 days of purchase,
+          or 100% of the difference if the lower price is found within 30 days.
+      questions:
+        ar:
+        - كم يومًا لدي لمقارنة السعر؟
+        - ما هو نسبة التعويض عند مطابقة الأسعار؟
+        en:
+        - How many days do I have to compare the price?
+        - What is the refund percentage for price matching?
+        dialect:
+        - كم يوم عندي عشان أقارن السعر؟
+      answer:
+        ar: يمكن مقارنة الأسعار خلال 30 يومًا من الشراء، مع تعويض بنسبة 5% من سعر
+          المنتج إذا وُجد سعر أقل خلال 7 أيام، أو 100% من الفرق إذا وُجد خلال 30 يومًا.
+        en: Price matching is available within 30 days of purchase, with a 5% refund
+          of the product price if a lower price is found within 7 days, or 100% of
+          the difference if found within 30 days.
+      followup: {}
+  - id: premium
+    group: price.match.rule
+    heading:
+      en: Premium Price Match Policy
+      ar: سياسة مطابقة الأسعار المميزة
+    facts:
+    - id: price.match.premium
+      match:
+      - 90 days
+      - 10%
+      - 15%
+      statement:
+        en: The Premium Price Match Guarantee extends the period to 90 days and allows
+          for a 10% refund of the purchase price if a lower price is found within
+          14 days of purchase, or 15% of the difference if the lower price is found
+          within 90 days.
+      questions:
+        ar:
+        - ما هي مدة الضمان في سياسة المطابقة المميزة؟
+        - ما نسبة التعويض في سياسة المطابقة المميزة؟
+        en:
+        - What is the guarantee period in the premium price match policy?
+        - What is the refund percentage in the premium price match policy?
+        dialect:
+        - ما المدة في سياسة المطابقة المميزة؟
+      answer:
+        ar: تستمر سياسة المطابقة المميزة لمدة 90 يومًا، مع تعويض بنسبة 10% من سعر
+          المنتج إذا وُجد سعر أقل خلال 14 يومًا، أو 15% من الفرق إذا وُجد خلال 90
+          يومًا.
+        en: The Premium Price Match Guarantee lasts for 90 days, with a 10% refund
+          of the product price if a lower price is found within 14 days, or 15% of
+          the difference if found within 90 days.
+      followup: {}
+- id: t032_t032_damaged
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/damaged_ar.pdf
+  title:
+    ar: سياسة المطالبات على البضائع التالفة
+    en: Damaged Item Claims Policy
+  sections:
+  - id: claim
+    group: damaged.rule
+    heading:
+      ar: إجراءات المطالبة
+      en: Claim Procedures
+    facts:
+    - id: damaged.claim
+      match:
+      - '72'
+      - '24'
+      - '15'
+      statement:
+        ar: يجب على العميل تقديم مطالبة على البضائع التالفة خلال 72 ساعة من الاستلام،
+          مع إرفاق صور توضح التلف. يُعاد المبلغ المدفوع خلال 24 ساعة من تأكيد المطالبة،
+          أو 15 يومًا في حالة الحاجة إلى فحص إضافي.
+      questions:
+        ar:
+        - كم يومًا لدي لتقديم مطالبة على البضائع التالفة؟
+        - متى يُعاد المبلغ المدفوع في حالة البضائع التالفة؟
+        en:
+        - How many days do I have to submit a damaged item claim?
+        - When is the money refunded for damaged items?
+        dialect:
+        - كم يوم عندي عشان أقدّم مطالبة على الشي تالفة؟
+      answer:
+        ar: يجب تقديم المطالبة خلال 72 ساعة من الاستلام، ويُعاد المبلغ خلال 24 ساعة
+          أو 15 يومًا حسب الحاجة للفحص.
+        en: Claims must be submitted within 72 hours of delivery. Refunds are issued
+          within 24 hours or 15 days if an additional inspection is required.
+      followup: {}
+  - id: replacement
+    group: damaged.rule
+    heading:
+      ar: استبدال البضائع التالفة
+      en: Replacement of Damaged Items
+    facts:
+    - id: damaged.replacement
+      match:
+      - '10'
+      - '30'
+      - '15'
+      statement:
+        ar: في حالة تأكيد التلف، يُقدم العميل خيار استبدال المنتج أو استرداد المبلغ.
+          يتم استبدال البضائع التالفة خلال 10 أيام عمل من التأكيد، أو يتم استرجاع
+          المبلغ خلال 30 يومًا، مع خصم 15 ريالًا كرسوم معالجة.
+      questions:
+        ar:
+        - كم يومًا يستغرق استبدال البضائع التالفة؟
+        - هل هناك رسوم معالجة على المطالبات؟
+        en:
+        - How long does it take to replace damaged items?
+        - Are there processing fees for claims?
+        dialect:
+        - كم يوم يأخذو عشان يبدلون الشي تالفة؟
+      answer:
+        ar: يتم استبدال البضائع التالفة خلال 10 أيام عمل أو استرجاع المبلغ خلال 30
+          يومًا مع خصم 15 ريالًا كرسوم معالجة.
+        en: Damaged items are replaced within 10 business days or refunded within
+          30 days with a 15 SAR processing fee.
+      followup: {}
+- id: t033_t033_smartbeds
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/troubleshooting/smartbeds_ar.pdf
+  title:
+    ar: الاستكشاف والحل لمشاكل الأسرّة الذكية
+    en: Smart Beds Troubleshooting
+  sections:
+  - id: connectivity
+    group: smartbeds.issue
+    heading:
+      ar: مشاكل الاتصال
+      en: Connectivity Issues
+    facts:
+    - id: t033_connectivity
+      match:
+      - '10'
+      - '5'
+      - WIFI
+      statement:
+        ar: إذا لم تتمكن من الاتصال بالسرير الذكي عبر الواي فاي، يرجى التأكد من أن
+          شبكة الواي فاي قوية وداخل مسافة 10 أمتار من السرير. إذا استمرت المشكلة،
+          يُنصح بإعادة تشغيل المعدات لمدة 5 دقائق.
+      questions:
+        ar:
+        - كيف أصلح مشاكل الاتصال بالسرير الذكي؟
+        - ما مسافة الواي فاي الموصى بها من السرير الذكي؟
+        en:
+        - How do I fix connectivity issues with the smart bed?
+        - What is the recommended Wi-Fi distance from the smart bed?
+        dialect:
+        - أيهما أعمل علشان أصلح الاتصال بالسرير الذكي؟
+      answer:
+        ar: تأكد من أن الواي فاي قوية وداخل 10 أمتار من السرير، وإعادة تشغيل المعدات
+          لمدة 5 دقائق.
+        en: Ensure Wi-Fi is strong and within 10 meters of the bed, and restart devices
+          for 5 minutes.
+      followup: {}
+  - id: charging
+    group: smartbeds.issue
+    heading:
+      ar: مشاكل الشحن
+      en: Charging Issues
+    facts:
+    - id: t033_charging
+      match:
+      - '24'
+      - '15'
+      - USB
+      statement:
+        ar: السرير الذكي يتطلب شحنًا كهربائيًا عبر منفذ USB لمسافة 24 ساعة. إذا لم
+          يشحن بشكل صحيح، يُنصح بتنظيف منفذ USB وفحص الكابلات، وإذا استمرت المشكلة،
+          يُرجى الاتصال بدعم العملاء خلال 15 يومًا.
+      questions:
+        ar:
+        - كم ساعة يحتاج السرير الذكي للشحن؟
+        - أيضاً، كم يوم للاتصال بدعم العملاء إذا استمرت المشكلة؟
+        en:
+        - How many hours does the smart bed require for charging?
+        - Also, how many days to contact customer support if the issue persists?
+        dialect:
+        - كم ساعة الشحن متاع السرير الذكي؟
+      answer:
+        ar: السرير الذكي يحتاج 24 ساعة للشحن، وإذا استمرت المشكلة، يُرجى الاتصال بدعم
+          العملاء خلال 15 يومًا.
+        en: The smart bed requires 24 hours for charging, and if the issue persists,
+          contact customer support within 15 days.
+      followup: {}
+- id: t035_t035_invoicing_vat
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/invoicing_vat_ar.pdf
+  title:
+    ar: سياسة الفواتير والضريبة المضافة (النسخة 2)
+    en: B2B Invoicing and VAT Policy (Variant 2)
+  sections:
+  - id: vat_rates
+    group: invoicing.vat
+    heading:
+      ar: نسبة الضريبة المضافة
+      en: VAT Rates
+    facts:
+    - id: t035_vat.rate
+      match:
+      - 15%
+      - الضريبة المضافة
+      - المنتجات الخاضعة
+      statement:
+        ar: تُطبق نسبة الضريبة المضافة البالغة 15% على جميع المنتجات الخاضعة للضريبة،
+          باستثناء المنتجات المعفاة حسب قانون الضريبة المضافة.
+      questions:
+        ar:
+        - ما هي نسبة الضريبة المضافة المطبقة؟
+        - هل جميع المنتجات تخضع للضريبة المضافة؟
+        en:
+        - What is the VAT rate applied?
+        - Are all products subject to VAT?
+        dialect:
+        - شو نسبة الضريبة المضافة؟
+      answer:
+        ar: تُطبق نسبة الضريبة المضافة البالغة 15% على جميع المنتجات الخاضعة للضريبة،
+          باستثناء المنتجات المعفاة حسب قانون الضريبة المضافة.
+        en: A 15% VAT rate is applied to all taxable products, except those exempted
+          under the VAT law.
+      followup: {}
+  - id: invoicing_process
+    group: invoicing.vat
+    heading:
+      ar: إجراءات الفواتير
+      en: Invoicing Procedures
+    facts:
+    - id: t035_invoicing.process
+      match:
+      - 10 أيام عمل
+      - إشعار بالفاتورة
+      - الدفع
+      statement:
+        ar: تُرسل الفاتورة إلى العميل خلال 10 أيام عمل من تاريخ التسليم، ويجب دفع
+          المبلغ المحدد في الفاتورة خلال 30 يومًا من تاريخ الإرسال.
+      questions:
+        ar:
+        - كم يومًا يستغرق إرسال الفاتورة؟
+        - كم مدة دفع الفاتورة؟
+        en:
+        - How many days does it take to send the invoice?
+        - What is the payment period for the invoice?
+        dialect:
+        - كم يوم يتأخر إرسال الفاتورة؟
+      answer:
+        ar: تُرسل الفاتورة خلال 10 أيام عمل من تاريخ التسليم، ويجب دفعها خلال 30 يومًا
+          من تاريخ الإرسال.
+        en: The invoice is sent within 10 business days of delivery, and must be paid
+          within 30 days of receipt.
+      followup: {}
+- id: t036_t036_discounts
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/discounts_ar.pdf
+  title:
+    ar: سياسة خصومات الموظفين
+    en: Employee Discount Policy
+  sections:
+  - id: t036_eligibility
+    group: discounts.rule
+    heading:
+      ar: ال elegibility للحصول على الخصومات
+      en: Eligibility for Discounts
+    facts:
+    - id: t036_eligibility
+      match:
+      - 6 أشهر
+      - التوظيف
+      - الاستحقاق
+      statement:
+        ar: يبدأ العامل بالحصول على خصومات الموظفين بعد 6 أشهر من تاريخ التوظيف، ويتطلب
+          التأمين على العمل ودفع الرسوم الإدارية.
+      questions:
+        ar:
+        - كم عدد الأشهر التي يجب أن أعملها قبل الحصول على الخصومات؟
+        - هل يحق لي خصم الموظف بعد التوظيف مباشرة؟
+        en:
+        - How many months must I work before getting employee discounts?
+        - Are employee discounts available immediately after employment?
+        dialect:
+        - كم شهر عشان أحق بخصم الموظف؟
+      answer:
+        ar: يبدأ العامل بالحصول على خصومات الموظفين بعد 6 أشهر من التوظيف.
+        en: Employee discounts become available after 6 months of employment.
+      followup: {}
+  - id: t036_discount_rates
+    group: discounts.rule
+    heading:
+      ar: نسبة الخصومات
+      en: Discount Rates
+    facts:
+    - id: t036_discount_rates
+      match:
+      - 15%
+      - 20%
+      - 30%
+      statement:
+        ar: 'تختلف خصومات الموظفين حسب نوع المنتج: 15% على الأثاث الخفيف، 20% على
+          الأثاث الثقيل، و30% على المنتجات المخصصة.'
+      questions:
+        ar:
+        - كم نسبة الخصم على الأثاث الخفيف؟
+        - هل الخصم مختلف حسب نوع المنتج؟
+        en:
+        - What is the discount rate for light furniture?
+        - Does the discount vary by product type?
+        dialect:
+        - أي نسبة خصم للأثاث الخفيف؟
+      answer:
+        ar: خصومات الموظفين تبدأ من 15% على الأثاث الخفيف، وصل إلى 30% على المنتجات
+          المخصصة.
+        en: Employee discounts range from 15% on light furniture to 30% on custom
+          products.
+      followup: {}
+- id: t039_t039_lighting_faq
+  doc_type: faq
+  language: en
+  eastern_digits: false
+  source: kb/lighting/lighting_faq_en.pdf
+  title:
+    en: Lighting Products FAQ
+  sections:
+  - id: bulb_warranty
+    group: lighting.warranty
+    heading:
+      en: Warranty on Light Bulbs
+    facts:
+    - id: t039_bulb_warranty
+      match:
+      - 1 year
+      - 3 years
+      statement:
+        en: LED light bulbs come with a 1-year warranty, while smart bulbs have a
+          3-year warranty.
+      questions:
+        ar:
+        - كم مدة الضمان لمنتجات المصباح؟
+        - هل المصباح الذكي يملك ضمان أطول؟
+        en:
+        - What is the warranty period for light bulbs?
+        - Do smart bulbs have a longer warranty?
+        dialect:
+        - ضمان المصباح كم سنة؟
+      answer:
+        ar: ضمان مصابيح الـ LED سنة واحدة، بينما مصابيح الذكاء مدة ضمانها 3 سنوات.
+        en: LED light bulbs have a 1-year warranty, while smart bulbs have a 3-year
+          warranty.
+      followup: {}
+  - id: installation_cost
+    group: lighting.installation
+    heading:
+      en: Installation Cost
+    facts:
+    - id: t039_installation_cost
+      match:
+      - 200 SAR
+      - free
+      statement:
+        en: Installation is free for all lighting products in Riyadh, Jeddah, and
+          Dammam, and costs 200 SAR in other cities.
+      questions:
+        ar:
+        - هل تقدمون تركيب مجاني؟
+        - كم تكلفة التركيب خارج الرياض؟
+        en:
+        - Do you offer free installation?
+        - What is the installation cost in other cities?
+        dialect:
+        - تركيب المصباح كم تكلف؟
+      answer:
+        ar: تركيب مجاني في الرياض وجدة والدمام، بينما يكلف 200 ريال في المدن الأخرى.
+        en: Installation is free in Riyadh, Jeddah, and Dammam, and costs 200 SAR
+          in other cities.
+      followup: {}
+- id: t040_t040_children_safety
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/children_safety_en.pdf
+  title:
+    en: Children's Furniture Safety Guidelines
+  sections:
+  - id: safety_standards
+    group: children.safety.rules
+    heading:
+      en: Safety Standards for Children's Furniture
+    facts:
+    - id: children.safety.standards
+      match:
+      - ASTM F1404
+      - 18 months
+      - 24 months
+      statement:
+        en: All children's furniture sold by our company must meet the ASTM F1404
+          safety standard, which ensures the product is safe for children aged 18
+          months to 24 months.
+      questions:
+        ar:
+        - ما المعايير السلامة التي يجب أن تلتزم بها الأثاث للأطفال؟
+        - هل الأثاث للأطفال يلبي معايير السلامة؟
+        en:
+        - What safety standards must children's furniture meet?
+        - Does your children's furniture comply with safety standards?
+        dialect:
+        - الأثاث للأطفال متبع معايير السلامة؟
+      answer:
+        ar: يجب أن يلتزم الأثاث للأطفال بمعايير ASTM F1404 لضمان أمان الأطفال من سن
+          18 شهرًا إلى 24 شهرًا.
+        en: All children's furniture must meet the ASTM F1404 safety standard to ensure
+          safety for children aged 18 to 24 months.
+      followup: {}
+  - id: installation
+    group: children.safety.rules
+    heading:
+      en: Installation and Anchoring Requirements
+    facts:
+    - id: children.safety.installation
+      match:
+      - anchoring
+      - 30 days
+      - free
+      statement:
+        en: All children's furniture that is 50 cm or taller must be anchored to the
+          wall using our free anchoring kit, which is provided within 30 days of purchase.
+      questions:
+        ar:
+        - هل الأثاث المرتفع للأطفال يحتاج إلى تثبيت؟
+        - كم يومًا يُمنح للعملاء لاستلام مجموعات التثبيت المجانية؟
+        en:
+        - Does tall children's furniture require anchoring?
+        - How many days do customers have to receive the free anchoring kits?
+        dialect:
+        - الأثاث المرتفع للأطفال بيحطّ على الجدار؟
+      answer:
+        ar: يجب تثبيت الأثاث المرتفع (50 سم أو أكثر) على الجدار باستخدام مجموعتنا
+          المجانية للتثبيت، والتي تُقدم خلال 30 يومًا من الشراء.
+        en: All tall children's furniture (50 cm or taller) must be anchored to the
+          wall using our free anchoring kits, provided within 30 days of purchase.
+      followup: {}
+- id: t041_t041_rug_cleaning
+  doc_type: service
+  language: mixed
+  eastern_digits: false
+  source: kb/services/rug_cleaning_policy.pdf
+  title:
+    ar: خدمة تنظيف السجاد
+    en: Rug Cleaning Service
+  sections:
+  - id: t041_cleaning_process
+    group: rug.cleaning
+    heading:
+      ar: العملية العامة لتنظيف السجاد
+      en: General Cleaning Process
+    facts:
+    - id: t041_cleaning_process
+      match:
+      - '30'
+      - '24'
+      - '14'
+      statement:
+        mixed: تبدأ عملية تنظيف السجاد بفحص السجادة، ثم يتم شطفها باستخدام معدات مخصصة،
+          وتستغرق العملية من 30 إلى 60 دقيقة، وتُعاد السجادة إلى العميل في غضون 24
+          ساعة من الاستلام، مع ضمان خلوها من الشوائب لمدة 14 يومًا.
+      questions:
+        ar:
+        - كم تدوم عملية تنظيف السجاد؟
+        - كم يومًا يستغرق إعادته بعد التنظيف؟
+        en:
+        - How long does the rug cleaning process take?
+        - How many days does it take to return the rug after cleaning?
+        dialect:
+        - كم وقت يخلّي السجادة تنظّف؟
+      answer:
+        ar: تستغرق عملية التنظيف من 30 إلى 60 دقيقة، وتُعاد السجادة في غضون 24 ساعة
+          مع ضمان خلوها من الشوائب لمدة 14 يومًا.
+        en: The cleaning process takes 30–60 minutes, and the rug is returned within
+          24 hours with a 14-day guarantee of being free from contaminants.
+      followup: {}
+  - id: t041_pricing
+    group: rug.cleaning
+    heading:
+      ar: أسعار خدمة تنظيف السجاد
+      en: Rug Cleaning Pricing
+    facts:
+    - id: t041_pricing
+      match:
+      - '250'
+      - '400'
+      - '300'
+      statement:
+        mixed: تبدأ أسعار خدمة تنظيف السجاد من 250 ريالًا للسجادة الصغيرة، و300 ريالًا
+          للسجادة المتوسطة، و400 ريالًا للسجادة الكبيرة، مع خصومات تصل إلى 10% عند
+          الشراء من 3 سجاد أو أكثر.
+      questions:
+        ar:
+        - ما هي أسعار تنظيف السجاد؟
+        - هل هناك خصومات عند شراء أكثر من سجادة؟
+        en:
+        - What is the price for rug cleaning?
+        - Are there discounts for buying more than one rug?
+        dialect:
+        - أيّه السعر لتنظيف السجادة؟
+      answer:
+        ar: تبدأ الأسعار من 250 ريالًا للسجادة الصغيرة، و300 ريالًا للسجادة المتوسطة،
+          و400 ريالًا للسجادة الكبيرة مع خصومات تصل إلى 10% عند الشراء من 3 سجاد أو
+          أكثر.
+        en: Prices start at 250 SAR for small rugs, 300 SAR for medium rugs, and 400
+          SAR for large rugs, with up to 10% discounts when buying three or more rugs.
+      followup: {}
+- id: t042_t042_rental
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/rental_en.pdf
+  title:
+    en: Furniture Rental for Events Policy
+    ar: سياسة إيجار الأثاث للفعاليات
+  sections:
+  - id: duration
+    group: rental.duration
+    heading:
+      en: Rental Duration
+      ar: مدة الإيجار
+    facts:
+    - id: t042_rental.duration
+      match:
+      - 72 hours
+      - 3 days
+      statement:
+        en: Furniture rental for events is available for a minimum of 72 hours and
+          a maximum of 3 days. Additional days require prior approval and an extra
+          fee.
+      questions:
+        ar:
+        - كم مدة الإيجار المسموح بها للفعاليات؟
+        - هل يمكن إيجار الأثاث لفترة أطول من 3 أيام؟
+        en:
+        - What is the minimum rental duration for events?
+        - Can I rent furniture for more than 3 days?
+        dialect:
+        - أقدر أؤجر الأثاث لفترة أطول من 3 أيام؟
+      answer:
+        ar: مدة الإيجار تبدأ من 72 ساعة وتصل إلى 3 أيام، ولفترات أطول تطلب موافقة
+          مسبقة ورسوم إضافية.
+        en: Furniture rental for events is available for a minimum of 72 hours and
+          a maximum of 3 days. Additional days require prior approval and an extra
+          fee.
+      followup: {}
+  - id: fees
+    group: rental.fees
+    heading:
+      en: Rental Fees and Deposits
+      ar: رسوم الإيجار والضمانات
+    facts:
+    - id: t042_rental.fees
+      match:
+      - 500 SAR
+      - 20%
+      - 10%
+      statement:
+        en: A deposit of 500 SAR is required for all event rentals. A 20% service
+          fee applies to all rentals, and a 10% cleaning fee is charged for items
+          returned in poor condition.
+      questions:
+        ar:
+        - كم قيمة الضمانة المطلوبة لإيجار الأثاث للفعاليات؟
+        - هل هناك رسوم إضافية لإرجاع الأثاث في حالة سيئة؟
+        en:
+        - What is the deposit required for event rentals?
+        - Is there an extra fee for returning furniture in poor condition?
+        dialect:
+        - شو قيمة الضمانة لتأجير الأثاث للفعاليات؟
+      answer:
+        ar: تُطلب ضمانة قدرها 500 ريال، مع رسوم خدمة بنسبة 20%، ورسوم تنظيف بنسبة
+          10% للعناصر المرجعة في حالة سيئة.
+        en: A deposit of 500 SAR is required for all event rentals. A 20% service
+          fee applies to all rentals, and a 10% cleaning fee is charged for items
+          returned in poor condition.
+      followup: {}
+- id: t044_t044_ramadan_eid_campaign
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/campaigns/ramadan_eid_campaign_en.pdf
+  title:
+    en: Ramadan and Eid Campaign Rules
+    ar: قواعد حملة رمضان والأعياد
+  sections:
+  - id: discounts
+    group: campaign.rules
+    heading:
+      en: Discounts and Promotions
+      ar: الخصومات والعروض
+    facts:
+    - id: t044_discounts
+      match:
+      - 25%
+      - 10%
+      - Ramadan
+      statement:
+        en: During Ramadan, all furniture items are eligible for a 25% discount. After
+          Ramadan, a 10% discount is available on select items until the end of Eid.
+      questions:
+        ar:
+        - كم نسبة الخصم في رمضان؟
+        - هل هناك خصومات بعد رمضان؟
+        en:
+        - What is the discount during Ramadan?
+        - Are there discounts after Ramadan?
+        dialect:
+        - ما نسبة الخصم في رمضان؟
+      answer:
+        ar: خصم 25% في رمضان، وخصم 10% على بعض المنتجات بعد رمضان حتى نهاية العيد.
+        en: 25% discount during Ramadan and 10% discount on select items after Ramadan
+          until the end of Eid.
+      followup: {}
+  - id: free_delivery
+    group: campaign.rules
+    heading:
+      en: Free Delivery and Installation
+      ar: الشحن والتركيب المجاني
+    facts:
+    - id: t044_free_delivery
+      match:
+      - 1500 SAR
+      - Free
+      - Installation
+      statement:
+        en: Orders above 1500 SAR qualify for free delivery and installation during
+          the campaign period. This applies to all cities in Saudi Arabia.
+      questions:
+        ar:
+        - كم يجب أن يكون طلبي للحصول على الشحن المجاني؟
+        - هل يشمل الشحن المجاني تركيب الأثاث؟
+        en:
+        - How much should my order be for free delivery?
+        - Does free delivery include installation?
+        dialect:
+        - كم طلبي كي يكون شحنه مجاني؟
+      answer:
+        ar: الشحن والتركيب المجاني متاح لطلبات تزيد على 1500 ريال سعودي.
+        en: Free delivery and installation are available for orders over 1500 SAR.
+      followup: {}
+- id: t045_t045_warehouse_sale
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/sales/warehouse_clearance_ar_en.pdf
+  title:
+    ar: شروط مبيعات المخزن
+    en: Warehouse Clearance Sale Terms
+  sections:
+  - id: t045_warehouse_sale.discount
+    group: warehouse.sale.discount
+    heading:
+      ar: الخصومات المتاحة
+      en: Available Discounts
+    facts:
+    - id: t045_warehouse_sale.discount1
+      match:
+      - 20%
+      - 50%
+      - up to
+      statement:
+        mixed: تبدأ الخصومات من 20% وصل إلى 50% على جميع المنتجات المتاحة في مبيعات
+          المخزن، وفقًا للفئة.
+      questions:
+        ar:
+        - ما هي أعلى نسبة خصم متاحة في مبيعات المخزن؟
+        - هل هناك خصومات تصل إلى 50%؟
+        en:
+        - What is the highest discount available in the warehouse sale?
+        - Are there discounts up to 50%?
+        dialect:
+        - ما أقصى نسبة خصم في مبيعات المخزن؟
+      answer:
+        ar: تبدأ الخصومات من 20% وصل إلى 50% على جميع المنتجات المتاحة في مبيعات المخزن.
+        en: Discounts start at 20% and go up to 50% on all products available in the
+          warehouse sale.
+      followup: {}
+  - id: t045_warehouse_sale.duration
+    group: warehouse.sale.duration
+    heading:
+      ar: فترة المبيعات
+      en: Sale Duration
+    facts:
+    - id: t045_warehouse_sale.duration1
+      match:
+      - '15'
+      - March 1st
+      - April 15th
+      statement:
+        mixed: تبدأ مبيعات المخزن من 15 مارس وستستمر حتى 15 أبريل.
+      questions:
+        ar:
+        - متى تبدأ مبيعات المخزن؟
+        - ما هي مدة مبيعات المخزن؟
+        en:
+        - When does the warehouse sale start?
+        - What is the duration of the warehouse sale?
+        dialect:
+        - متى يبدأ مبيعات المخزن؟
+      answer:
+        ar: تبدأ مبيعات المخزن من 15 مارس وتستمر حتى 15 أبريل.
+        en: The warehouse sale starts on March 15th and ends on April 15th.
+      followup: {}
+- id: t046_t046_corporate_onboarding
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/corporate_onboarding_ar.pdf
+  title:
+    ar: إجراءات فتح حسابات الشركات
+    en: Corporate Account Onboarding Process
+  sections:
+  - id: processing_time
+    group: onboarding.time
+    heading:
+      ar: مدة معالجة طلب الحساب
+      en: Processing Time for Account Requests
+    facts:
+    - id: onboarding.time.standard
+      match:
+      - '5'
+      - business
+      - days
+      statement:
+        ar: تتم معالجة طلبات فتح حسابات الشركات خلال 5 أيام عمل من تاريخ استلام الطلب،
+          شريطة توفر جميع المستندات المطلوبة.
+      questions:
+        ar:
+        - كم يوم يستغرق معالجة طلب الحساب؟
+        - ما مدة معالجة طلبات الشركات؟
+        en:
+        - How many days does it take to process an account request?
+        - What is the processing time for corporate accounts?
+        dialect:
+        - كم يوم لمعالجة طلبي؟
+      answer:
+        ar: تتم معالجة طلبات فتح حسابات الشركات خلال 5 أيام عمل.
+        en: Corporate account requests are processed within 5 business days.
+      followup: {}
+  - id: required_documents
+    group: onboarding.documents
+    heading:
+      ar: المستندات المطلوبة لفتح الحساب
+      en: Required Documents for Account Opening
+    facts:
+    - id: onboarding.documents.standard
+      match:
+      - '6'
+      - documents
+      - list
+      statement:
+        ar: يجب على الشركات تقديم 6 مستندات أساسية لفتح الحساب، بما في ذلك شهادة التسجيل،
+          وخطاب تفويض، ونسخة من الهوية، وبيان مالي، وخطاب التأسيس، وخطاب التوصية.
+      questions:
+        ar:
+        - كم مستندًا مطلوبًا لفتح حساب الشركات؟
+        - ما هي المستندات الأساسية لفتح الحساب؟
+        en:
+        - How many documents are required for corporate account opening?
+        - What are the essential documents for opening a corporate account?
+        dialect:
+        - كم وثيقة محتاجة عشان أفتح حساب؟
+      answer:
+        ar: تطلب فتح حساب الشركات تقديم 6 مستندات أساسية.
+        en: Opening a corporate account requires submitting 6 essential documents.
+      followup: {}
+- id: t047_t047_it_helpdesk
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/it_helpdesk_en.pdf
+  title:
+    en: IT Helpdesk Policy for Store Staff
+  sections:
+  - id: response
+    group: it.helpdesk.sla
+    heading:
+      en: Response Time for IT Issues
+    facts:
+    - id: it.response
+      match:
+      - 2 hours
+      - 4 hours
+      statement:
+        en: Store staff IT issues are prioritized based on severity. Critical issues
+          receive a first response within 2 hours, while standard issues get a first
+          response within 4 hours.
+      questions:
+        ar:
+        - كم مدة الاستجابة الأولى لمشكلة حاسوبية حرجة؟
+        - ما هي مدة الاستجابة لتذاكر الدعم الفني؟
+        en:
+        - What is the first response time for critical IT issues?
+        - What is the response time for IT helpdesk tickets?
+        dialect:
+        - كم دقيقة يستغرق الدعم عشان يجيبني؟
+      answer:
+        ar: 'تذاكر الدعم الفني: استجابة أولى خلال 2 ساعات لمشكلات حرجة و4 ساعات لمشكلات
+          قياسية.'
+        en: 'IT helpdesk tickets: First response within 2 hours for critical issues
+          and 4 hours for standard issues.'
+      followup: {}
+  - id: resolution
+    group: it.helpdesk.sla
+    heading:
+      en: Resolution Time for IT Issues
+    facts:
+    - id: it.resolution
+      match:
+      - 8 hours
+      - 24 hours
+      statement:
+        en: Critical IT issues are resolved within 8 hours, while standard IT issues
+          are resolved within 24 hours of being reported.
+      questions:
+        ar:
+        - كم مدة حل مشكلة حاسوبية حرجة؟
+        - كم مدة حل تذاكر الدعم الفني؟
+        en:
+        - What is the resolution time for critical IT issues?
+        - How long does it take to resolve IT helpdesk tickets?
+      answer:
+        ar: 'حل المشكلات الحاسوبية: 8 ساعات للمشكلات الحرجة و24 ساعة للمشكلات القياسية.'
+        en: 'Resolution time for IT issues: 8 hours for critical issues and 24 hours
+          for standard issues.'
+      followup: {}
+  - id: support
+    group: it.helpdesk.access
+    heading:
+      en: Access to IT Support
+    facts:
+    - id: it.access
+      match:
+      - 24/7
+      - helpdesk@furnitureco.com
+      statement:
+        en: Store staff can access IT support 24/7 via email at helpdesk@furnitureco.com
+          and through the internal ticketing system. Urgent issues can be reported
+          by calling the IT hotline at +966 123 456 789.
+      questions:
+        ar:
+        - هل يمكنني طلب الدعم الفني في أي وقت؟
+        - ما هو البريد الإلكتروني لطلب الدعم الفني؟
+        en:
+        - Can I request IT support at any time?
+        - What is the email address for IT helpdesk?
+        dialect:
+        - هل يمكنني أطلب الدعم عشان شغلت الكومبيوتر؟
+      answer:
+        ar: الدعم الفني متوفر على مدار الساعة عبر البريد الإلكتروني helpdesk@furnitureco.com
+          أو نظام التذاكر الداخلي. يمكن الإبلاغ عن المشكلات الطارئة عبر خط الدعم 966
+          123 456 789.
+        en: IT support is available 24/7 via email at helpdesk@furnitureco.com or
+          the internal ticketing system. Urgent issues can be reported via the IT
+          hotline at +966 123 456 789.
+      followup: {}
+- id: t048_t048_privacy
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/privacy_ar.pdf
+  title:
+    ar: سياسة الخصوصية
+    en: Privacy Policy
+  sections:
+  - id: data_collection
+    group: privacy.collection
+    heading:
+      ar: جمع البيانات الشخصية
+      en: Collection of Personal Data
+    facts:
+    - id: privacy.collection1
+      match:
+      - اسم العميل
+      - رقم الهاتف
+      - عنوان التوصيل
+      statement:
+        ar: نجمع البيانات الشخصية مثل اسم العميل، رقم الهاتف، وعنوان التوصيل لتقديم
+          خدمات أفضل.
+      questions:
+        ar:
+        - ما نوع البيانات الشخصية التي تجمعها الشركة؟
+        en:
+        - What types of personal data does the company collect?
+        dialect:
+        - الشركة تجمع بياناتي منو؟
+      answer:
+        ar: نجمع بيانات مثل اسم العميل، رقم الهاتف، وعنوان التوصيل.
+        en: We collect data such as the customer's name, phone number, and delivery
+          address.
+      followup: {}
+  - id: data_usage
+    group: privacy.collection
+    heading:
+      ar: استخدام البيانات الشخصية
+      en: Use of Personal Data
+    facts:
+    - id: privacy.collection2
+      match:
+      - تحسين الخدمات
+      - الاتصال بالعميل
+      - الاستجابة للطلبات
+      statement:
+        ar: نستخدم البيانات الشخصية لتحسين الخدمات، والاتصال بالعميل، والاستجابة للطلبات.
+      questions:
+        ar:
+        - ما الغرض من استخدام بياناتي الشخصية؟
+        en:
+        - What is the purpose of using my personal data?
+        dialect:
+        - لما تستخدم بياناتي الشخصية؟
+      answer:
+        ar: نستخدم البيانات لتحسين الخدمات، والاتصال بك، والاستجابة للطلبات.
+        en: We use the data to improve services, contact you, and respond to requests.
+      followup: {}
+- id: t049_t049_installation_code
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/policies/installation_code_mixed.pdf
+  title:
+    ar: ' kode of conduct for installation technicians'
+    en: Installation Technician Code of Conduct
+  sections:
+  - id: t049_01
+    group: installation.code
+    heading:
+      ar: السلوك المهني
+      en: Professional Behavior
+    facts:
+    - id: t049_01_01
+      match:
+      - 15 minutes
+      - 20 minutes
+      statement:
+        mixed: Installation technicians must arrive at the customer's location within
+          15 minutes of the scheduled time, and must not delay the installation for
+          more than 20 minutes unless unforeseen circumstances arise.
+      questions:
+        ar:
+        - كم دقيقة يحق للفني التأخير؟
+        - ما هي مدة الوصول المسموح لها؟
+        en:
+        - How many minutes can a technician be late?
+        - What is the allowed arrival time window?
+        dialect:
+        - الفني يقدر يتأخر كم دقيقة؟
+      answer:
+        ar: يحق للفني التأخير لمدة 20 دقيقة في حالة ظروف غير متوقعة.
+        en: A technician can be late up to 20 minutes in case of unforeseen circumstances.
+      followup: {}
+  - id: t049_02
+    group: installation.code
+    heading:
+      ar: التعامل مع العملاء
+      en: Customer Interaction
+    facts:
+    - id: t049_02_01
+      match:
+      - 100%
+      - 20%
+      statement:
+        mixed: Installation technicians must complete 100% of the installation tasks
+          within the scheduled time, and any incomplete tasks must be addressed within
+          20% of the original time frame.
+      questions:
+        ar:
+        - كم نسبة الإنجاز المطلوبة من الفني؟
+        - هل يحق للفني أن يترك جزء من العمل؟
+        en:
+        - What is the required completion percentage for a technician?
+        - Can a technician leave part of the job unfinished?
+        dialect:
+        - الفني يقدر يترك جزء من العمل؟
+      answer:
+        ar: يجب على الفني إكمال 100% من المهام، وإذا لم يكمل فإنه يحق له متابعتها
+          خلال 20% من الوقت الأصلي.
+        en: A technician must complete 100% of the tasks within the scheduled time,
+          and any incomplete tasks must be addressed within 20% of the original time
+          frame.
+      followup: {}
+- id: t050_t050_ergonomics_guide
+  doc_type: guide
+  language: en
+  eastern_digits: false
+  source: kb/guides/ergonomics_guide_en.pdf
+  title:
+    en: Office Chairs Ergonomics Guide
+    ar: دليل الإرشادات العرضية للكراسي المكتبية
+  sections:
+  - id: adjustments
+    group: ergo.adjustment
+    heading:
+      en: Adjustable Features
+      ar: المميزات القابلة للتعديل
+    facts:
+    - id: t050_adjustments
+      match:
+      - height
+      - 100-120 cm
+      - recline
+      statement:
+        en: Adjustable height from 100 to 120 cm, recline angle up to 135 degrees,
+          and 4D armrests for personalized comfort.
+      questions:
+        ar:
+        - كم ارتفاع الكرسي القابل للتعديل؟
+        - ما هي الزوايا القابلة للتعديل للكرسي؟
+        en:
+        - What is the adjustable height range of the chair?
+        - What is the maximum recline angle of the chair?
+        dialect:
+        - كم ارتفاع الكرسي؟
+      answer:
+        ar: الارتفاع القابل للتعديل يتراوح بين 100 إلى 120 سم، مع زاوية انحناء تصل
+          إلى 135 درجة.
+        en: The chair has an adjustable height range from 100 to 120 cm, with a maximum
+          recline angle of 135 degrees.
+      followup: {}
+  - id: support
+    group: ergo.adjustment
+    heading:
+      en: Lumbar and Headrest Support
+      ar: دعم الظهر والرقبة
+    facts:
+    - id: t050_support
+      match:
+      - 15 cm
+      - 5 cm
+      - adjustable
+      statement:
+        en: Lumbar support can be adjusted up to 15 cm from the seat, and the headrest
+          provides 5 cm of vertical adjustment for optimal neck support.
+      questions:
+        ar:
+        - كم ارتفاع دعم الظهر القابل للتعديل؟
+        - ما هو مدى تعديل راحة الرقبة؟
+        en:
+        - How much can the lumbar support be adjusted?
+        - What is the vertical adjustment range of the headrest?
+        dialect:
+        - كم دعم الظهر يمكن تعديله؟
+      answer:
+        ar: دعم الظهر يمكن تعديله حتى 15 سم من المقعد، وراحة الرقبة قابلة للتعديل
+          عمودياً بـ 5 سم.
+        en: Lumbar support can be adjusted up to 15 cm from the seat, and the headrest
+          provides 5 cm of vertical adjustment for optimal neck support.
+      followup: {}
+- id: t051_t051_kitchen_cabinet_ordering
+  doc_type: process
+  language: mixed
+  eastern_digits: false
+  source: kb/processes/kitchen_cabinet_ordering.pdf
+  title:
+    ar: عملية طلب الخزائن المطبخية
+    en: Kitchen Cabinet Ordering Process
+  sections:
+  - id: t051_customization
+    group: t051.ordering_steps
+    heading:
+      ar: التحديدات الخاصة بالخزائن
+      en: Customization Options
+    facts:
+    - id: t051_customization_options
+      match:
+      - '10'
+      - 3 types
+      - 15 days
+      statement:
+        mixed: يستطيع العميل تحديد 10 خيارات مختلفة من الألوان والأنماط، و3 أنواع
+          من الأسطح، ويجب عليه إرسال التصميم النهائي خلال 15 يومًا من بدء العملية.
+      questions:
+        ar:
+        - كم عدد خيارات الألوان والأنماط المتاحة؟
+        - كم نوعًا من الأسطح يمكن اختيارها؟
+        en:
+        - How many color and style options are available?
+        - How many surface types can be chosen?
+        dialect:
+        - كم نوع سطح يمكن أخذه؟
+      answer:
+        ar: يمكن اختيار 10 خيارات من الألوان والأنماط، و3 أنواع من الأسطح.
+        en: Customers can choose from 10 color and style options, and 3 types of surfaces.
+      followup: {}
+  - id: t051_confirmation
+    group: t051.ordering_steps
+    heading:
+      ar: تأكيد الطلب
+      en: Order Confirmation
+    facts:
+    - id: t051_confirmation_process
+      match:
+      - 5 days
+      - 20%
+      - 100%
+      statement:
+        mixed: يتم إرسال تأكيد الطلب عبر البريد الإلكتروني خلال 5 أيام من استلام التصميم
+          النهائي، ويتم دفع 20% من المبلغ كمقدم، ويتم دفع 100% عند التسليم.
+      questions:
+        ar:
+        - كم يومًا يستغرق إرسال تأكيد الطلب؟
+        - كم نسبة المبلغ المدفوع مسبقًا؟
+        en:
+        - How long does it take to send the order confirmation?
+        - What percentage of the amount is paid upfront?
+        dialect:
+        - كم نسبة الدفعة المقدمة؟
+      answer:
+        ar: يتم إرسال تأكيد الطلب خلال 5 أيام، ويتم دفع 20% من المبلغ كمقدم، و100%
+          عند التسليم.
+        en: Order confirmation is sent within 5 days, with 20% paid upfront and 100%
+          upon delivery.
+      followup: {}
+- id: t052_t052_custom_curtains
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/services/custom_curtains_en.pdf
+  title:
+    en: Custom Curtains Measurement Service Policy
+  sections:
+  - id: measurement_process
+    group: curtains.service
+    heading:
+      en: Measurement Process
+    facts:
+    - id: curtains.measurement
+      match:
+      - 3 days
+      - 2 business days
+      - on-site
+      statement:
+        en: Our on-site measurement service takes up to 3 days to complete, with an
+          estimated 2 business days for scheduling and preparation.
+      questions:
+        ar:
+        - كم يومًا يستغرق عملية قياس الستائر المخصصة؟
+        - هل يتم القياس في الموقع؟
+        en:
+        - How long does the custom curtain measurement take?
+        - Is the measurement done on-site?
+        dialect:
+        - كم يوم القياس يكون في الموقع؟
+      answer:
+        ar: تستغرق عملية قياس الستائر المخصصة حتى 3 أيام، مع تقدير 2 يوم عمل لتحديد
+          الموعد والاستعداد.
+        en: The custom curtain measurement takes up to 3 days, with an estimated 2
+          business days for scheduling and preparation.
+      followup: {}
+  - id: fees
+    group: curtains.service
+    heading:
+      en: Measurement Fees
+    facts:
+    - id: curtains.fees
+      match:
+      - 150 SAR
+      - free
+      - Riyadh
+      statement:
+        en: Measurement is free in Riyadh, Jeddah, and Dammam. In other cities, a
+          fee of 150 SAR applies for on-site measurements.
+      questions:
+        ar:
+        - هل قياس الستائر مجاني خارج الرياض؟
+        - كم رسوم القياس في المدن الأخرى؟
+        en:
+        - Is the measurement free outside Riyadh?
+        - How much is the on-site measurement fee in other cities?
+        dialect:
+        - كم تكلفة قياس الستائر خارج الرياض؟
+      answer:
+        ar: القياس مجاني في الرياض وجدة والدمام، وفي المدن الأخرى تُفرض رسوم قياس
+          قدرها 150 ريالًا.
+        en: Measurement is free in Riyadh, Jeddah, and Dammam. In other cities, a
+          150 SAR fee applies for on-site measurements.
+      followup: {}
+- id: t054_t054_assembly_instructions
+  doc_type: guide
+  language: ar
+  eastern_digits: true
+  source: kb/guides/wardrobe_assembly_ar.pdf
+  title:
+    ar: تعليمات تركيب خزائن الملابس
+    en: Wardrobe Assembly Instructions
+  sections:
+  - id: t054_standard
+    group: assembly.variants
+    heading:
+      ar: طرازات معيارية
+      en: Standard Models
+    facts:
+    - id: t054_standard.1
+      match:
+      - '60'
+      - '30'
+      - '15'
+      statement:
+        ar: التركيب المعياري لطرازات خزائن الملابس يتطلب 60 دقيقة للخزينة المكونة
+          من 30 قطعة، مع توجيهات مكتوبة خطوة بخطوة ومدة 15 دقيقة لشرح الأدوات.
+      questions:
+        ar:
+        - كم دقيقة يستغرق تركيب الخزينة المعيارية؟
+        - كم عدد القطع في خزينة معيارية؟
+        en:
+        - How long does it take to assemble a standard wardrobe?
+        - How many pieces are in a standard wardrobe?
+        dialect:
+        - كم دقيقة لتركيب خزينة معيارية؟
+      answer:
+        ar: تركيب الخزينة المعيارية يستغرق 60 دقيقة، ويحتوي على 30 قطعة.
+        en: Standard wardrobe assembly takes 60 minutes and includes 30 pieces.
+      followup: {}
+  - id: t054_premium
+    group: assembly.variants
+    heading:
+      ar: طرازات مميزة
+      en: Premium Models
+    facts:
+    - id: t054_premium.1
+      match:
+      - '90'
+      - '45'
+      - '20'
+      statement:
+        ar: التركيب المميز لطرازات خزائن الملابس يتطلب 90 دقيقة للخزينة المكونة من
+          45 قطعة، مع دليل مصور ومدة 20 دقيقة لشرح الأدوات.
+      questions:
+        ar:
+        - كم دقيقة يستغرق تركيب الخزينة المميزة؟
+        - كم عدد القطع في خزينة مميزة؟
+        en:
+        - How long does it take to assemble a premium wardrobe?
+        - How many pieces are in a premium wardrobe?
+        dialect:
+        - كم دقيقة لتركيب خزينة مميزة؟
+      answer:
+        ar: تركيب الخزينة المميزة يستغرق 90 دقيقة، ويحتوي على 45 قطعة.
+        en: Premium wardrobe assembly takes 90 minutes and includes 45 pieces.
+      followup: {}
+- id: t056_t056_price_match
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/price_match_ar.pdf
+  title:
+    ar: ضمان مطابقة الأسعار
+    en: Price Match Guarantee
+  sections:
+  - id: validity
+    group: price_match.conditions
+    heading:
+      ar: شروط المطابقة
+      en: Price Match Conditions
+    facts:
+    - id: price_match.validity
+      match:
+      - '14'
+      - '30'
+      - '24'
+      statement:
+        ar: يُعتبر العرض قابلاً للمطابقة إذا كان موجودًا على موقع بائع معتمد خلال
+          14 يومًا من تاريخ الشراء، ويشمل فقط المنتجات التي لم تُستخدم بعد وتحت نفس
+          الظروف، ولا يشمل العروض الخاصة أو المحدودة بالكمية.
+      questions:
+        ar:
+        - كم يومًا يُسمح لي بمطابقة السعر؟
+        - هل يمكن مطابقة الأسعار بعد 14 يومًا؟
+        en:
+        - How many days do I have to match the price?
+        - Can I match the price after 14 days?
+        dialect:
+        - كم يوم عندي عشان أقارن الأسعار؟
+      answer:
+        ar: يمكن مطابقة الأسعار خلال 14 يومًا من الشراء، شريطة أن يكون العرض متوفرًا
+          على موقع بائع معتمد.
+        en: Price matching is available within 14 days of purchase, provided the offer
+          is available on an authorized seller's site.
+      followup: {}
+  - id: process
+    group: price_match.conditions
+    heading:
+      ar: إجراءات المطابقة
+      en: Price Match Process
+    facts:
+    - id: price_match.process
+      match:
+      - '72'
+      - '5'
+      - '24'
+      statement:
+        ar: للمطالبة بضمان مطابقة الأسعار، يجب تقديم طلب عبر الموقع الإلكتروني أو
+          التطبيق خلال 72 ساعة من اكتشاف العرض الأقل، وسوف يتم مراجعة الطلب خلال 5
+          أيام عمل، وإذا تمت الموافقة، سيتم استرداد الفرق في السعر خلال 24 ساعة.
+      questions:
+        ar:
+        - كم يومًا يستغرق معالجة طلب مطابقة الأسعار؟
+        - هل يتم رد الفرق في السعر فور الموافقة؟
+        en:
+        - How long does it take to process a price match request?
+        - Is the price difference refunded immediately after approval?
+        dialect:
+        - كم يوم يستغرق رد الفرق في السعر؟
+      answer:
+        ar: يتم مراجعة طلب مطابقة الأسعار خلال 5 أيام عمل، وإذا تمت الموافقة، يتم
+          استرداد الفرق في السعر خلال 24 ساعة.
+        en: Price match requests are reviewed within 5 business days, and if approved,
+          the price difference is refunded within 24 hours.
+      followup: {}
+- id: t057_t057_damaged
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/damaged_ar.pdf
+  title:
+    ar: سياسة المطالبات المتعلقة بالمنتجات التالفة
+    en: Damaged Item Claims Policy
+  sections:
+  - id: claim_window
+    group: damaged.rule
+    heading:
+      ar: مدة تقديم المطالبة
+      en: Claim Window
+    facts:
+    - id: damaged.claim_window
+      match:
+      - '7'
+      - '15'
+      statement:
+        ar: يجب على العميل تقديم مطالبة كتابية عن المنتج التالف خلال 7 أيام من استلامه،
+          وإذا تم التأكيد على التلف أثناء الشحن، يمكن تقديم المطالبة خلال 15 يومًا.
+      questions:
+        ar:
+        - كم يومًا لدي لتقديم مطالبة عن منتج تالف؟
+        - هل يختلف الوقت إذا كان التلف أثناء الشحن؟
+        en:
+        - How many days do I have to submit a claim for a damaged item?
+        - Does the time change if the damage happened during shipping?
+        dialect:
+        - كم يوم عندي عشان أطلب على منتج تالف؟
+      answer:
+        ar: يجب تقديم المطالبة خلال 7 أيام من الاستلام، وإذا كان التلف أثناء الشحن،
+          15 يومًا.
+        en: A claim must be submitted within 7 days of delivery, or 15 days if the
+          damage occurred during shipping.
+      followup: {}
+  - id: reimbursement
+    group: damaged.rule
+    heading:
+      ar: إعادة المبلغ
+      en: Reimbursement
+    facts:
+    - id: damaged.reimbursement
+      match:
+      - '10'
+      - '5'
+      statement:
+        ar: يتم إرجاع المبلغ المدفوع بالكامل في حالة المنتج التالف، مع استبدال المنتج
+          أو استرجاعه، ويتم إعادة المبلغ خلال 5 أيام عمل بعد تأكيد المطالبة، مع استثناءات
+          تصل إلى 10 أيام في بعض الحالات.
+      questions:
+        ar:
+        - كم يومًا يستغرق إرجاع المبلغ؟
+        - هل هناك استثناءات لاسترجاع المبلغ؟
+        en:
+        - How long does the refund take?
+        - Are there exceptions for refund timelines?
+        dialect:
+        - كم يوم يستغرق استرجاع فلوسي؟
+      answer:
+        ar: يتم إرجاع المبلغ خلال 5 أيام عمل، مع استثناءات تصل إلى 10 أيام.
+        en: The refund is processed within 5 business days, with exceptions up to
+          10 days.
+      followup: {}
+- id: t058_t058_smartbeds
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/troubleshooting/smartbeds_en.pdf
+  title:
+    en: Smart Beds Troubleshooting Guide
+  sections:
+  - id: power_issue
+    group: smartbeds.troubleshooting
+    heading:
+      en: Power Issues
+    facts:
+    - id: t058_power_issue
+      match:
+      - unplug
+      - 10 minutes
+      - reset
+      statement:
+        en: If your smart bed is not turning on, unplug it for 10 minutes and then
+          plug it back in to reset the system.
+      questions:
+        ar:
+        - كيف أعيد تشغيل سرير الذكاء الاصطناعي إذا لم يبدأ العمل؟
+        en:
+        - How do I reset my smart bed if it won't power on?
+        dialect:
+        - سريري ما يشتغل، كيف أعيد تشغيله؟
+      answer:
+        ar: افصل الكهرباء عن السرير لمدة 10 دقائق ثم أعد توصيله لإعادة ضبط النظام.
+        en: Unplug the smart bed for 10 minutes and then plug it back in to reset
+          the system.
+      followup: {}
+  - id: wifi_issue
+    group: smartbeds.troubleshooting
+    heading:
+      en: Wi-Fi Connection Issues
+    facts:
+    - id: t058_wifi_issue
+      match:
+      - 24 hours
+      - reboot
+      - router
+      statement:
+        en: If your smart bed is not connecting to Wi-Fi, try rebooting the bed and
+          the router. If it still doesn't connect after 24 hours, contact customer
+          support.
+      questions:
+        ar:
+        - سريري ما يوصل بشبكة الواي فاي، ما الحل؟
+        en:
+        - My smart bed is not connecting to Wi-Fi, what can I do?
+        dialect:
+        - سريري ما يوصل بالواي فاي، ايه الحل؟
+      answer:
+        ar: إعادة تشغيل السرير والراوتر، وإذا ما وصل بعد 24 ساعة تواصل مع الدعم الفني.
+        en: Try rebooting the bed and the router. If it still doesn't connect after
+          24 hours, contact customer support.
+      followup: {}
+- id: t059_t059_outdoor_furniture_care
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/outdoor_care_ar.pdf
+  title:
+    ar: ' cares for outdoor furniture'
+    en: Outdoor Furniture Care Guide
+  sections:
+  - id: cleaning
+    group: care.guidelines
+    heading:
+      ar: تنظيف الأثاث الخارجي
+      en: Cleaning Outdoor Furniture
+    facts:
+    - id: t059_cleaning
+      match:
+      - '3'
+      - '6'
+      - محلول تنظيف
+      statement:
+        ar: يُنصح بتنظيف الأثاث الخارجي كل 3 أشهر باستخدام محلول تنظيف خاص، ويُفضل
+          تنظيفه بعد كل 6 أشهر من التعرض للطقس القاسي.
+      questions:
+        ar:
+        - كم مرة يجب تنظيف الأثاث الخارجي؟
+        - ما هو المحلول المناسب لتنظيف الأثاث الخارجي؟
+        en:
+        - How often should outdoor furniture be cleaned?
+        - What is the recommended cleaning solution for outdoor furniture?
+        dialect:
+        - كم مرة أقدر أرجع المنتج؟
+      answer:
+        ar: يُنصح بتنظيف الأثاث الخارجي كل 3 أشهر، ويُفضل تنظيفه بعد كل 6 أشهر من
+          التعرض للطقس القاسي.
+        en: Outdoor furniture should be cleaned every 3 months, and ideally after
+          every 6 months of exposure to harsh weather.
+      followup: {}
+  - id: weather_protection
+    group: care.guidelines
+    heading:
+      ar: حماية الأثاث من الطقس
+      en: Weather Protection for Outdoor Furniture
+    facts:
+    - id: t059_weather_protection
+      match:
+      - '100'
+      - '50'
+      - رذاذ مائي
+      statement:
+        ar: يُنصح بتطبيق رذاذ مائي مُعد خصيصًا لحماية الأثاث الخارجي من أشعة الشمس
+          والرطوبة، ويُمكن استخدامه كل 100 يوم أو عند تغير الطقس المفاجئ، مع الحد
+          الأدنى من 50 يومًا بين التطبيقات.
+      questions:
+        ar:
+        - كم مرة يُمكن استخدام رذاذ حماية الأثاث الخارجي؟
+        - ما هو الفاصل الزمني بين استخدام رذاذ الحماية؟
+        en:
+        - How often can weather protection spray be used?
+        - What is the interval between applications of weather protection spray?
+        dialect:
+        - كم مرة أقدر أستخدم رذاذ الحماية؟
+      answer:
+        ar: يُمكن استخدام رذاذ الحماية كل 100 يوم أو عند تغير الطقس المفاجئ، مع الحد
+          الأدنى من 50 يومًا بين التطبيقات.
+        en: Weather protection spray can be used every 100 days or during sudden weather
+          changes, with a minimum of 50 days between applications.
+      followup: {}
+- id: t060_t060_invoicing_vat
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/invoicing_vat_ar.pdf
+  title:
+    ar: سياسة الفواتير والضريبة المضافة (VAT) للعملاء المؤسسيين
+    en: B2B Invoicing and VAT Policy
+  sections:
+  - id: invoice_terms
+    group: invoicing.vat
+    heading:
+      ar: شروط إصدار الفواتير
+      en: Invoice Issuance Terms
+    facts:
+    - id: t060_invoice_terms
+      match:
+      - '30'
+      - '5'
+      - '15'
+      statement:
+        ar: يتم إصدار الفاتورة خلال 30 يومًا من تاريخ الإتمام، وتحتاج الشركات إلى
+          تقديم طلب مكتوب مسبقًا للفواتير الخاصة بالطلبات المخصصة، مع دفع 5% من قيمة
+          الطلب كمقدم مسبق، ويتم استرداده بعد 15 يومًا من استلام المنتج.
+      questions:
+        ar:
+        - كم يومًا يستغرق إصدار الفاتورة؟
+        - هل هناك رسوم مقدمة للفواتير الخاصة بالطلبات المخصصة؟
+        en:
+        - How long does it take to issue an invoice?
+        - Is there a deposit for custom order invoices?
+        dialect:
+        - كم يوم للفاتورة؟
+        - أقدر أدفع مقدمة للفاتورة الخاصة بالطلب المخصص؟
+      answer:
+        ar: تُصدر الفاتورة خلال 30 يومًا من الإتمام، وتحتاج الشركات إلى دفع 5% كمقدمة
+          للفواتير الخاصة بالطلبات المخصصة، وتُستردة بعد 15 يومًا من استلام المنتج.
+        en: Invoices are issued within 30 days of completion. For custom orders, a
+          5% deposit is required, which is refunded after 15 days of product delivery.
+      followup: {}
+  - id: vat_applicability
+    group: invoicing.vat
+    heading:
+      ar: الضريبة المضافة (VAT) وتطبيقها
+      en: VAT Applicability
+    facts:
+    - id: t060_vat_applicability
+      match:
+      - 15%
+      - '10000'
+      - '30'
+      statement:
+        ar: يتم تطبيق الضريبة المضافة بنسبة 15% على جميع المبيعات، باستثناء الطلبات
+          التي تقل قيمتها عن 10,000 ريال، أو الطلبات التي تم إرجاعها خلال 30 يومًا
+          من الاستلام.
+      questions:
+        ar:
+        - ما هي نسبة الضريبة المضافة؟
+        - هل يُعفى طلب بقيمة أقل من 10,000 ريال من الضريبة؟
+        en:
+        - What is the VAT rate?
+        - Are orders below 10,000 SAR exempt from VAT?
+        dialect:
+        - نسبة الضريبة كم؟
+        - طلب بـ 5000 ريال مسموح من الضريبة؟
+      answer:
+        ar: تطبق الضريبة المضافة بنسبة 15%، مع استثناء الطلبات أقل من 10,000 ريال
+          أو الطلبات المرجعة خلال 30 يومًا.
+        en: VAT is applied at 15%, except for orders below 10,000 SAR or returns within
+          30 days.
+      followup: {}
+- id: t061_t061_employee_discounts
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/employee_discounts_ar.pdf
+  title:
+    ar: سياسة الخصومات للموظفين
+    en: Employee Discount Policy
+  sections:
+  - id: discounts
+    group: employee.discount.rule
+    heading:
+      ar: مقدار الخصومات
+      en: Discount Amounts
+    facts:
+    - id: employee.discount.amount
+      match:
+      - 10%
+      - 15%
+      - 20%
+      statement:
+        ar: يحصل الموظفون الجدد على خصم 10% على جميع المنتجات، بينما يحصل الموظفون
+          المخضرمون (أكثر من 3 سنوات خبرة) على خصم 15%، أما الموظفون الذين يمتلكون
+          5 سنوات خبرة فأكثر فسيحصلون على خصم 20%.
+      questions:
+        ar:
+        - كم نسبة الخصم للموظفين الجدد؟
+        - ما هو الخصم للموظف المخضرم؟
+        en:
+        - What discount do new employees get?
+        - What discount do experienced employees get?
+        dialect:
+        - كم الخصم للموظف الجديد؟
+      answer:
+        ar: 'الموظفون الجدد: 10%، الموظفون المخضرمون: 15%، الموظفون ذوي الخبرة 5 سنوات
+          فأكثر: 20%.'
+        en: 'New employees: 10%, experienced employees: 15%, employees with 5+ years:
+          20%.'
+      followup: {}
+  - id: validity
+    group: employee.discount.rule
+    heading:
+      ar: صلاحية الخصم
+      en: Discount Validity
+    facts:
+    - id: employee.discount.validity
+      match:
+      - 6 أشهر
+      - 12 شهر
+      statement:
+        ar: تبدأ صلاحية الخصم من تاريخ الترقية أو التعيين، وتستمر لمدة 6 أشهر للموظفين
+          الجدد، و12 شهر للموظفين المخضرمون.
+      questions:
+        ar:
+        - كم مدة صلاحية الخصم للموظف الجديد؟
+        - هل الخصم يشمل المنتجات المخصصة؟
+        en:
+        - How long is the discount valid for new employees?
+        - Does the discount apply to custom products?
+        dialect:
+        - كم مدة الخصم للموظف الجديد؟
+      answer:
+        ar: 6 أشهر للموظفين الجدد، و12 شهر للموظفين المخضرمون.
+        en: 6 months for new employees, 12 months for experienced employees.
+      followup:
+        ar: هل الخصم يشمل المنتجات المخصصة؟
+        en: Does the discount apply to custom products?
+- id: t062_t062_showroom_appointment
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/appointments/showroom_booking_en.pdf
+  title:
+    en: Showroom Appointment Booking Policy
+    ar: سياسة حجز موعد في المعرض
+  sections:
+  - id: booking_window
+    group: showroom.rules
+    heading:
+      en: Appointment Booking Window
+      ar: فترة حجز الموعد
+    facts:
+    - id: showroom.booking.window
+      match:
+      - 7 days
+      - 30 minutes
+      statement:
+        en: Customers can book a showroom appointment up to 7 days in advance. Each
+          appointment lasts 30 minutes, and must be scheduled at least 2 hours before
+          closing time.
+      questions:
+        ar:
+        - كم يومًا يمكنني حجز موعد مسبقًا؟
+        - كم مدة كل موعد؟
+        en:
+        - How many days in advance can I book an appointment?
+        - How long is each appointment?
+        dialect:
+        - كم يوم يمكنني حجز موعد؟
+      answer:
+        ar: يمكن حجز الموعد مسبقًا حتى 7 أيام، وتستمر كل جلسة 30 دقيقة.
+        en: You can book an appointment up to 7 days in advance. Each appointment
+          lasts 30 minutes.
+      followup: {}
+  - id: cancellation_policy
+    group: showroom.rules
+    heading:
+      en: Cancellation Policy
+      ar: سياسة الإلغاء
+    facts:
+    - id: showroom.cancellation.policy
+      match:
+      - 24 hours
+      - 50%
+      statement:
+        en: Appointments must be cancelled at least 24 hours in advance. If cancelled
+          less than 24 hours before the appointment, a 50% fee of the booking deposit
+          will be charged.
+      questions:
+        ar:
+        - كم مدة الإلغاء المسموح بها؟
+        - ما هي رسوم الإلغاء المتأخر؟
+        en:
+        - How much notice is required to cancel an appointment?
+        - What is the cancellation fee?
+        dialect:
+        - لو ألغيت موعد بعد 24 ساعة، كم رسوم؟
+      answer:
+        ar: يجب إلغاء الموعد قبل 24 ساعة، وإلا سيتم فرض رسوم بنسبة 50% من مبلغ الحجز.
+        en: Appointments must be cancelled at least 24 hours in advance, or a 50%
+          fee of the booking deposit will be charged.
+      followup: {}
+- id: t064_t064_lighting_faq
+  doc_type: faq
+  language: en
+  eastern_digits: false
+  source: kb/lighting/faq_lighting_en.pdf
+  title:
+    en: Lighting Products FAQ
+  sections:
+  - id: bulb_warranty
+    group: lighting.warranty
+    heading:
+      en: Warranty Period for Light Bulbs
+    facts:
+    - id: t064_bulb_warranty
+      match:
+      - 2 years
+      - 1 year
+      statement:
+        en: LED bulbs come with a 2-year warranty, while traditional incandescent
+          bulbs have a 1-year warranty.
+      questions:
+        ar:
+        - كم مدة الضمان للبُلبوت؟
+        - ما الفرق بين ضمان البُلبوت اللي إلكترونية واللي عادية؟
+        en:
+        - What is the warranty period for light bulbs?
+        - What is the difference in warranty for LED and traditional bulbs?
+        dialect:
+        - ضمان البُلبوت كم سنة؟
+      answer:
+        ar: البُلبوت اللي إلكترونية تضمن لمدة 2 سنة، واللي عادية تضمن لمدة سنة.
+        en: LED bulbs are guaranteed for 2 years, while traditional bulbs are guaranteed
+          for 1 year.
+      followup: {}
+  - id: fixture_installation
+    group: lighting.installation
+    heading:
+      en: Installation of Lighting Fixtures
+    facts:
+    - id: t064_fixture_installation
+      match:
+      - 24 hours
+      - 48 hours
+      statement:
+        en: Installation of standard lighting fixtures takes up to 24 hours, while
+          custom-designed fixtures may take up to 48 hours.
+      questions:
+        ar:
+        - كم وقت ي 걸ل تركيب مصابيح الإضاءة؟
+        - هل تختلف مدة التركيب حسب التصميم؟
+        en:
+        - How long does it take to install lighting fixtures?
+        - Does installation time vary based on the design?
+        dialect:
+        - كم ساعة تركيب مصباح الإضاءة؟
+      answer:
+        ar: تركيب المصابيح القياسية يستغرق حتى 24 ساعة، بينما المصممة خصيصًا قد تستغرق
+          حتى 48 ساعة.
+        en: Installation of standard lighting fixtures takes up to 24 hours, while
+          custom-designed fixtures may take up to 48 hours.
+      followup: {}
+- id: t065_t065_children_furniture_safety
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/children_furniture_safety_en.pdf
+  title:
+    en: Children Furniture Safety Guidelines
+    ar: إرشادات سلامة الأثاث للأطفال
+  sections:
+  - id: t065_age_restrictions
+    group: children.furniture.age
+    heading:
+      en: Age Restrictions for Furniture
+      ar: قيود العمر للأثاث
+    facts:
+    - id: t065_age_restrictions_1
+      match:
+      - 3 years old
+      - 18 months
+      - 5 years old
+      statement:
+        en: Furniture labeled for children under 3 years old must not be used by children
+          under 18 months. All furniture intended for children under 5 years old must
+          include safety straps and non-toxic materials.
+      questions:
+        ar:
+        - ما هي قيود العمر للأثاث المخصص للأطفال؟
+        - هل يمكن استخدام الأثاث المخصص للأطفال تحت 3 سنوات لأطفال أصغر من 18 شهرًا؟
+        en:
+        - What are the age restrictions for children's furniture?
+        - Can furniture labeled for under 3 years old be used by children under 18
+          months?
+        dialect:
+        - هل أقدر أستخدم الأثاث المخصص للأطفال تحت 3 سنوات لأطفالي اللي مفيش 18 شهر؟
+      answer:
+        ar: الأثاث المخصص للأطفال تحت 3 سنوات ممنوع استخدامه للأطفال أقل من 18 شهرًا،
+          ويجب أن يكون الأثاث للأطفال تحت 5 سنوات مزودًا بحزم أمان ومواد غير سامة.
+        en: Furniture labeled for children under 3 years old must not be used by children
+          under 18 months. All furniture intended for children under 5 years old must
+          include safety straps and non-toxic materials.
+      followup: {}
+  - id: t065_safety_features
+    group: children.furniture.safety
+    heading:
+      en: Mandatory Safety Features
+      ar: الميزات الأمنية المطلوبة
+    facts:
+    - id: t065_safety_features_1
+      match:
+      - rounded edges
+      - non-toxic paint
+      - stability test
+      statement:
+        en: All children's furniture must have rounded edges, use non-toxic paint,
+          and pass a stability test with a weight of 50 kg applied to the top of the
+          furniture.
+      questions:
+        ar:
+        - ما هي الميزات الأمنية المطلوبة للأثاث للأطفال؟
+        - هل يُسمح باستخدام الأثاث الذي لا يحتوي على طلاء غير سام؟
+        en:
+        - What are the mandatory safety features for children's furniture?
+        - Is it allowed to use furniture without non-toxic paint?
+        dialect:
+        - هل الأثاث المخصص للأطفال بيتعمل بطلاء غير سام؟
+      answer:
+        ar: يجب أن يكون الأثاث للأطفال مزودًا بحواف مُدورة وطلاء غير سام، ويجب أن
+          يجتاز اختبار الاستقرار بوزن 50 كجم مطبّق على قمة الأثاث.
+        en: All children's furniture must have rounded edges, use non-toxic paint,
+          and pass a stability test with a weight of 50 kg applied to the top of the
+          furniture.
+      followup: {}
+- id: t066_t066_rug_cleaning
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/services/rug_cleaning_ar.pdf
+  title:
+    ar: خدمة تنظيف السجاد
+    en: Rug Cleaning Service
+  sections:
+  - id: t066_cleaning_process
+    group: rug_cleaning.process
+    heading:
+      ar: عملية تنظيف السجاد
+      en: Cleaning Process
+    facts:
+    - id: t066_cleaning_process_1
+      match:
+      - 3 أيام
+      - 48 ساعة
+      statement:
+        ar: تتم عملية تنظيف السجاد في غضون 3 أيام عمل من استلامه، مع تسليمه في غضون
+          48 ساعة من تاريخ التنظيف.
+      questions:
+        ar:
+        - كم يوم يستغرق تنظيف السجاد؟
+        - ما مدة تسليم السجاد بعد التنظيف؟
+        en:
+        - How long does rug cleaning take?
+        - How long until the rug is delivered after cleaning?
+        dialect:
+        - كم يوم يبقى السجاد في التنظيف؟
+      answer:
+        ar: يتم تنظيف السجاد خلال 3 أيام عمل، ويتم تسليمه في غضون 48 ساعة من تاريخ
+          التنظيف.
+        en: Rug cleaning takes 3 business days, and delivery is within 48 hours after
+          cleaning.
+      followup: {}
+  - id: t066_fees
+    group: rug_cleaning.fees
+    heading:
+      ar: رسوم خدمة تنظيف السجاد
+      en: Rug Cleaning Fees
+    facts:
+    - id: t066_fees_1
+      match:
+      - 150 ريال
+      - 20%
+      statement:
+        ar: تبدأ رسوم تنظيف السجاد من 150 ريال سعودي، مع خصم 20% على السجاد الذي يزيد
+          طوله عن 3 أمتار.
+      questions:
+        ar:
+        - كم رسوم تنظيف السجاد؟
+        - هل هناك خصم على السجاد الطويل؟
+        en:
+        - What is the rug cleaning fee?
+        - Is there a discount for long rugs?
+        dialect:
+        - كم تكلفة تنظيف السجاد؟
+      answer:
+        ar: رسوم تنظيف السجاد تبدأ من 150 ريال سعودي، مع خصم 20% على السجاد الذي يزيد
+          طوله عن 3 أمتار.
+        en: Rug cleaning starts at 150 SAR, with a 20% discount for rugs longer than
+          3 meters.
+      followup: {}
+- id: t067_t067_rental
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/rental_policy_en.pdf
+  title:
+    en: Furniture Rental for Events Policy
+    ar: سياسة إيجار الأثاث للفعاليات
+  sections:
+  - id: terms
+    group: rental.terms
+    heading:
+      en: Rental Terms and Conditions
+      ar: شروط وتفاصيل الإيجار
+    facts:
+    - id: rental.terms
+      match:
+      - 30 days
+      - 50%
+      - 10%
+      statement:
+        en: Rental periods for event furniture must be at least 30 days in advance.
+          A 50% deposit is required at the time of booking, and the remaining 50%
+          is due 10 days before the event.
+      questions:
+        ar:
+        - كم يومًا مطلوبًا للإيجار مسبقًا؟
+        - ما هي مدة الإيجار المطلوبة للفعاليات؟
+        en:
+        - How many days in advance is rental required?
+        - What is the minimum rental period for events?
+        dialect:
+        - كم يوم محتاج أطلب الإيجار مسبقًا؟
+      answer:
+        ar: يجب إجراء الإيجار مسبقًا بـ 30 يومًا، ويدفع العميل 50% كدفعة أولى، ويتم
+          دفع 50% المتبقية قبل 10 أيام من الفعالية.
+        en: Rental must be booked at least 30 days in advance. A 50% deposit is required
+          at booking, with the remaining 50% due 10 days before the event.
+      followup: {}
+  - id: delivery
+    group: rental.terms
+    heading:
+      en: Delivery and Pickup
+      ar: التسليم والاتخاذ
+    facts:
+    - id: rental.delivery
+      match:
+      - 3 business days
+      - 100 SAR
+      - free
+      statement:
+        en: Delivery of rented furniture is free within Riyadh, Jeddah, and Dammam.
+          For other cities, delivery takes up to 3 business days and incurs a fee
+          of 100 SAR.
+      questions:
+        ar:
+        - هل يتم تسليم الأثاث مجانًا خارج الرياض؟
+        - كم تكلفة تسليم الأثاث في المدن الأخرى؟
+        en:
+        - Is furniture delivery free outside Riyadh?
+        - What is the delivery fee for other cities?
+        dialect:
+        - أقدر أطلب الأثاث مجانًا في جدة؟
+      answer:
+        ar: التسليم مجاني في الرياض، جدة، والدمام، وفي المدن الأخرى يستغرق تسليم الأثاث
+          حتى 3 أيام عمل مع رسوم 100 ريال.
+        en: Delivery is free in Riyadh, Jeddah, and Dammam. For other cities, delivery
+          takes up to 3 business days with a 100 SAR fee.
+      followup: {}
+- id: t068_t068_gift_registry
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/policies/gift_registry_en.pdf
+  title:
+    en: Gift Registry Policy
+    ar: سياسة السجل礼品
+  sections:
+  - id: registry_creation
+    group: gift.registry.rules
+    heading:
+      en: Creating a Gift Registry
+      ar: إنشاء سجل الهدايا
+    facts:
+    - id: t068_registry_creation
+      match:
+      - 30 days
+      - 100 items
+      - free
+      statement:
+        en: A gift registry can be created for free, with a maximum of 100 items.
+          The registry must be created at least 30 days before the event date.
+      questions:
+        ar:
+        - كم عدد العناصر القصوى في سجل الهدايا؟
+        - هل إنشاء سجل الهدايا مجاني؟
+        en:
+        - What is the maximum number of items in a gift registry?
+        - Is creating a gift registry free?
+        dialect:
+        - عدد العناصر في السجل كم؟
+      answer:
+        ar: يمكن إنشاء سجل الهدايا مجانًا مع عدد أقصى 100 عنصر.
+        en: A gift registry can be created for free with a maximum of 100 items.
+      followup: {}
+  - id: registry_usage
+    group: gift.registry.rules
+    heading:
+      en: Using a Gift Registry
+      ar: استخدام سجل الهدايا
+    facts:
+    - id: t068_registry_usage
+      match:
+      - 15 days
+      - 50% discount
+      - 20% discount
+      statement:
+        en: Guests can use the gift registry to select items, and if they choose to
+          purchase from the registry, they receive a 15% discount. If they purchase
+          more than $500, they get an additional 5% discount.
+      questions:
+        ar:
+        - كم نسبة الخصم على المشتريات من سجل الهدايا؟
+        - هل هناك خصم إضافي عند الشراء أكثر من 500 دولار؟
+        en:
+        - What discount is available on purchases from the gift registry?
+        - Is there an additional discount for purchases over $500?
+        dialect:
+        - كم نسبة الخصم في السجل؟
+      answer:
+        ar: يحصل الضيوف على خصم 15% عند الشراء من سجل الهدايا، وخصم إضافي 5% عند الشراء
+          أكثر من 500 دولار.
+        en: Guests receive a 15% discount on purchases from the gift registry, and
+          an additional 5% discount for purchases over $500.
+      followup: {}
+- id: t069_t069_ramadan_eid_campaign
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/campaigns/ramadan_eid_campaign_ar.pdf
+  title:
+    ar: سياسة الحملة الخاصة بشهر رمضان والأعياد
+    en: Ramadan and Eid Campaign Rules
+  sections:
+  - id: discounts
+    group: campaign.rules
+    heading:
+      ar: الخصومات المقدمة
+      en: Discounts Offered
+    facts:
+    - id: t069_discounts_1
+      match:
+      - 25%
+      - 20%
+      - 15%
+      statement:
+        ar: في الحملة الخاصة بشهر رمضان، يحصل العملاء على خصم 25% على جميع المنتجات،
+          بينما في عيد الفطر، يحصلون على خصم 20%، ويصل الخصم إلى 15% في عيد الأضحى.
+      questions:
+        ar:
+        - ما هي الخصومات المقدمة في رمضان؟
+        - كم نسبة الخصم في عيد الفطر؟
+        en:
+        - What are the discounts offered during Ramadan?
+        - What is the discount percentage for Eid al-Fitr?
+        dialect:
+        - كم خصم رمضان؟
+      answer:
+        ar: في رمضان خصم 25%، في عيد الفطر خصم 20%، وفي عيد الأضحى خصم 15%.
+        en: 25% off during Ramadan, 20% off for Eid al-Fitr, and 15% off for Eid al-Adha.
+      followup: {}
+  - id: delivery
+    group: campaign.rules
+    heading:
+      ar: الشحن المجاني
+      en: Free Delivery
+    facts:
+    - id: t069_delivery_1
+      match:
+      - '200'
+      - '500'
+      statement:
+        ar: يتم توصيل جميع الطلبات مجانًا في الحملة الخاصة بشهر رمضان للأعمال التي
+          تزيد عن 200 ريال، بينما في عيد الفطر، يبدأ الشحن المجاني من 500 ريال.
+      questions:
+        ar:
+        - كم قيمة الشراء للاستفادة من الشحن المجاني في رمضان؟
+        - هل الشحن المجاني متاح في عيد الفطر؟
+        en:
+        - What is the minimum purchase for free delivery during Ramadan?
+        - Is free delivery available during Eid al-Fitr?
+        dialect:
+        - كم يجب أن أشتري عشان أحصل على شحن مجاني؟
+      answer:
+        ar: في رمضان، الشحن المجاني من 200 ريال، وفي عيد الفطر من 500 ريال.
+        en: Free delivery starts at SAR 200 during Ramadan and SAR 500 during Eid
+          al-Fitr.
+      followup: {}
+- id: t070_t070_warehouse_clearance
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/sales/warehouse_clearance_en.pdf
+  title:
+    en: Warehouse Clearance Sale Terms
+    ar: شروط مبيعات المخزون المفتوحة
+  sections:
+  - id: duration
+    group: clearance.sale
+    heading:
+      en: Sale Duration
+      ar: مدة العرض
+    facts:
+    - id: clearance.duration
+      match:
+      - 14 days
+      - May 15
+      - May 29
+      statement:
+        en: The warehouse clearance sale runs from May 15 to May 29. All items are
+          sold as-is with no returns or exchanges during this period.
+      questions:
+        ar:
+        - كم يومًا يستمر عرض المخزون؟
+        - متى ينتهي عرض المخزون؟
+        en:
+        - How long does the warehouse sale last?
+        - When does the warehouse clearance end?
+        dialect:
+        - عرض المخزون كم يوم؟
+      answer:
+        ar: عرض المخزون من 15 مايو إلى 29 مايو، ولا يمكن استرجاع أو استبدال أي منتجات
+          خلال هذه الفترة.
+        en: The warehouse sale runs from May 15 to May 29. No returns or exchanges
+          are allowed during this time.
+      followup: {}
+  - id: discounts
+    group: clearance.sale
+    heading:
+      en: Discounts and Pricing
+      ar: الخصومات والأسعار
+    facts:
+    - id: clearance.discounts
+      match:
+      - 50%
+      - 70%
+      - 30%
+      statement:
+        en: Discounts range from 30% to 70% off on select items, with the highest
+          discounts of 70% on furniture sets and lighting products.
+      questions:
+        ar:
+        - ما هي نسبة الخصومات المتاحة؟
+        - هل هناك خصومات على الإضاءة؟
+        en:
+        - What discount percentages are available?
+        - Are there discounts on lighting products?
+        dialect:
+        - ما الأعلى خصم؟
+      answer:
+        ar: تتراوح الخصومات بين 30% إلى 70%، مع خصومات تصل إلى 70% على مجموعات الأثاث
+          والإضاءة.
+        en: Discounts range from 30% to 70%, with up to 70% off on furniture sets
+          and lighting products.
+      followup: {}
+- id: t071_t071_corporate_onboarding
+  doc_type: policy
+  language: ar
+  eastern_digits: true
+  source: kb/policies/corporate_onboarding_ar.pdf
+  title:
+    ar: إجراءات فتح الحسابات المؤسسية
+    en: Corporate Account Onboarding Process
+  sections:
+  - id: t071_onboarding_steps
+    group: onboarding.process
+    heading:
+      ar: خطوات فتح الحساب المؤسسي
+      en: Corporate Account Onboarding Steps
+    facts:
+    - id: t071_onboarding_steps
+      match:
+      - '5'
+      - '10'
+      - '3'
+      statement:
+        ar: 'يتكون فتح الحساب المؤسسي من 5 خطوات رئيسية: تقديم طلب عبر الموقع، مراجعة
+          الأوراق المطلوبة، مكالمة متابعة من فريق الدعم، تأكيد التفاصيل، وإرسال معلومات
+          الدفع.'
+      questions:
+        ar:
+        - كم خطوة لفتح الحساب المؤسسي؟
+        - ما هي مراحل فتح الحساب؟
+        en:
+        - How many steps are in the corporate onboarding process?
+        - What are the stages of opening a corporate account?
+        dialect:
+        - كم خطوة لفتح الحساب المؤسسي؟
+      answer:
+        ar: 'يحتوي فتح الحساب المؤسسي على 5 خطوات رئيسية: تقديم طلب عبر الموقع، مراجعة
+          الأوراق المطلوبة، مكالمة متابعة من فريق الدعم، تأكيد التفاصيل، وإرسال معلومات
+          الدفع.'
+        en: 'The corporate onboarding process includes 5 main steps: submitting a
+          request via the website, reviewing required documents, a follow-up call
+          from the support team, confirming details, and sending payment information.'
+      followup: {}
+  - id: t071_processing_time
+    group: onboarding.process
+    heading:
+      ar: وقت معالجة الحساب المؤسسي
+      en: Corporate Account Processing Time
+    facts:
+    - id: t071_processing_time
+      match:
+      - '5'
+      - '3'
+      - '10'
+      statement:
+        ar: يتم معالجة طلبات فتح الحساب المؤسسي خلال 5 أيام عمل بعد استكمال جميع الخطوات،
+          ويجوز تأجيل المعالجة لمدة 3 أيام في حال وجود معلومات غير كاملة، ويُعاد طلب
+          التأكيد في هذه الحالة خلال 10 أيام.
+      questions:
+        ar:
+        - كم يومًا يستغرق معالجة الحساب؟
+        - هل يمكن تأجيل معالجة الحساب؟
+        en:
+        - How many days does it take to process a corporate account?
+        - Can processing be delayed?
+        dialect:
+        - كم يوم معالجة الحساب المؤسسي؟
+      answer:
+        ar: يتم معالجة طلبات فتح الحساب المؤسسي خلال 5 أيام عمل، ويمكن تأجيلها لمدة
+          3 أيام في حال وجود معلومات غير كاملة، ويُعاد طلب التأكيد خلال 10 أيام.
+        en: Corporate account requests are processed within 5 business days, and can
+          be delayed for 3 days if information is incomplete, with a confirmation
+          request sent within 10 days.
+      followup: {}
+- id: t072_t072_it_helpdesk
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/policies/it_helpdesk_mixed.pdf
+  title:
+    ar: سياسة الدعم الفني لموظفي المتجر
+    en: IT Helpdesk Policy for Store Staff
+  sections:
+  - id: response_time
+    group: it.helpdesk.sla
+    heading:
+      ar: وقت الاستجابة
+      en: Response Time
+    facts:
+    - id: it.helpdesk.response_time
+      match:
+      - 2 hours
+      - 24 hours
+      statement:
+        mixed: الدعم الفني للموظفين لديه وقت استجابة أولي لا يتجاوز 2 ساعات عمل، ووقت
+          حل المشكلة لا يتجاوز 24 ساعة عمل، وذلك عبر البريد الإلكتروني والتطبيق فقط.
+      questions:
+        ar:
+        - كم مدة الاستجابة الأولى لتذاكر الدعم الفني؟
+        - كم مدة حل مشكلة الدعم الفني؟
+        en:
+        - What is the first response time for IT helpdesk tickets?
+        - How long does it take to resolve an IT helpdesk ticket?
+        dialect:
+        - كم ساعة عندي عشان أحصل على رد من الدعم؟
+      answer:
+        ar: الاستجابة الأولى خلال 2 ساعات عمل، وحل المشكلة خلال 24 ساعة عمل.
+        en: First response within 2 business hours, resolution within 24 business
+          hours.
+      followup: {}
+  - id: escalation
+    group: it.helpdesk.sla
+    heading:
+      ar: الترقيات
+      en: Escalation
+    facts:
+    - id: it.helpdesk.escalation
+      match:
+      - 4 hours
+      - 24/7
+      statement:
+        mixed: القضايا الحرجة مثل تعطل أنظمة البيع أو فقدان البيانات تُرفع إلى فريق
+          الدعم المخصص على مدار الساعة، وتُعالج خلال 4 ساعات عمل.
+      questions:
+        ar:
+        - هل تتعامل مع القضايا الحرجة على مدار الساعة؟
+        - كم مدة معالجة القضايا الحرجة؟
+        en:
+        - Do you handle critical issues 24/7?
+        - How quickly are critical issues resolved?
+        dialect:
+        - ما هي مدة معالجة المشكلة في حالة تعطل أنظمة البيع؟
+      answer:
+        ar: نعم، القضايا الحرجة تُعالج على مدار الساعة خلال 4 ساعات عمل.
+        en: Yes, critical issues are handled 24/7 and resolved within 4 business hours.
+      followup: {}
+- id: t074_t074_installation_code
+  doc_type: policy
+  language: mixed
+  eastern_digits: false
+  source: kb/policies/installation_code_mixed.pdf
+  title:
+    ar: تعليمات الفنيين المُثبّتين
+    en: Installation Technician Code of Conduct
+  sections:
+  - id: t074_1
+    group: installation.code
+    heading:
+      ar: الالتزام بالوقت
+      en: Time Commitment
+    facts:
+    - id: t074_1_1
+      match:
+      - 30 minutes
+      - 48 hours
+      statement:
+        mixed: الالتزام بوصول الفني إلى موقع العمل خلال 30 دقيقة من موعد الزيارة المُحدد،
+          وإذا تأخر الفني لأكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+      questions:
+        ar:
+        - كم دقيقة يجب أن ي reach الفني إلى موقع العمل؟
+        - هل يُعاقب الفني إذا تأخر أكثر من 48 ساعة؟
+        en:
+        - How many minutes should the technician reach the site?
+        - Is the technician penalized if they are late by more than 48 hours?
+        dialect:
+        - كم دقيقة الفني يوصل للي موقع؟
+      answer:
+        ar: الوصول خلال 30 دقيقة، وإذا تأخر أكثر من 48 ساعة يجب إبلاغ العميل فورًا.
+        en: Technicians must arrive within 30 minutes of the scheduled time. If they
+          are late by more than 48 hours, the customer must be notified immediately.
+      followup: {}
+  - id: t074_2
+    group: installation.code
+    heading:
+      ar: السلوك المهني
+      en: Professional Behavior
+    facts:
+    - id: t074_2_1
+      match:
+      - 50 SAR
+      - 3 days
+      statement:
+        mixed: إذا تصرف الفني بشكل غير محترم أو غير لائق مع العميل، سيتم خصم 50 ريالًا
+          من راتبه، وإذا تكرر الموقف لنفس الفني سيتم إيقافه عن العمل لمدة 3 أيام.
+      questions:
+        ar:
+        - كم مبلغ خصم إذا تصرف الفني بشكل غير محترم؟
+        - هل يتم إيقاف الفني إذا تكرر السلوك؟
+        en:
+        - How much is the penalty if the technician behaves unprofessionally?
+        - Is the technician suspended if the behavior repeats?
+        dialect:
+        - كم خصم إذا تصرف الفني بشكل سيء؟
+      answer:
+        ar: خصم 50 ريالًا، وإذا تكرر السلوك سيتم إيقاف الفني عن العمل لمدة 3 أيام.
+        en: A 50 SAR penalty is applied. If the behavior repeats, the technician is
+          suspended for 3 days.
+      followup: {}
+- id: t075_t075_ergonomics_guide
+  doc_type: guide
+  language: ar
+  eastern_digits: false
+  source: kb/guides/ergonomics_guide_ar.pdf
+  title:
+    ar: دليل الأرائك المكتبية - علم الأرائك
+    en: Office Chairs Ergonomics Guide
+  sections:
+  - id: adjustments
+    group: ergonomics.settings
+    heading:
+      ar: الإعدادات الأساسية للكراسي المكتبية
+      en: Basic Chair Adjustments
+    facts:
+    - id: t075_adjustments.height
+      match:
+      - '105'
+      - '115'
+      statement:
+        ar: يجب أن تكون ارتفاع كرسي المكتب بين 105 و115 سم لضمان امتداد الساقين بشكل
+          طبيعي على الأرض.
+      questions:
+        ar:
+        - ما هو الارتفاع المثالي لكرسي المكتب؟
+        - كم يجب أن يكون ارتفاع الكرسي؟
+        en:
+        - What is the ideal height for an office chair?
+        - How high should an office chair be?
+        dialect:
+        - كم ارتفاع الكرسي المكتبية الأفضل؟
+      answer:
+        ar: يجب أن يكون ارتفاع الكرسي بين 105 و115 سم.
+        en: An office chair should be between 105 and 115 cm in height.
+      followup: {}
+    - id: t075_adjustments.backrest
+      match:
+      - '90'
+      - '110'
+      statement:
+        ar: يجب أن تكون زاوية الظهر بين 90 إلى 110 درجات لدعم العمود الفقري بشكل صحيح.
+      questions:
+        ar:
+        - ما الزاوية المثلى لظهر الكرسي؟
+        - كم يجب أن تكون زاوية الظهر؟
+        en:
+        - What is the ideal backrest angle for an office chair?
+        - How much should the backrest angle be?
+        dialect:
+        - كم زاوية الظهر الأفضل في كرسي المكتب؟
+      answer:
+        ar: يجب أن تكون زاوية الظهر بين 90 إلى 110 درجات.
+        en: The backrest angle should be between 90 to 110 degrees.
+      followup: {}
+  - id: recommendations
+    group: ergonomics.settings
+    heading:
+      ar: نصائح لاستخدام كرسي مكتبي بشكل صحيح
+      en: Tips for Proper Office Chair Use
+    facts:
+    - id: t075_recommendations.weight
+      match:
+      - '150'
+      - '180'
+      statement:
+        ar: تتحمل الكراسي المكتبية عادةً أوزانًا تتراوح بين 150 إلى 180 كجم، حسب نوع
+          المادة.
+      questions:
+        ar:
+        - كم يتحمل كرسي المكتب من الوزن؟
+        - ما هو الحد الأقصى لوزن كرسي المكتب؟
+        en:
+        - How much weight can an office chair hold?
+        - What is the maximum weight capacity of an office chair?
+        dialect:
+        - كرسي المكتب يتحمل كم؟
+      answer:
+        ar: تتحمل الكراسي المكتبية بين 150 إلى 180 كجم حسب نوع المادة.
+        en: Office chairs usually support weights between 150 to 180 kg, depending
+          on material.
+      followup: {}
+    - id: t075_recommendations.time
+      match:
+      - '30'
+      - '60'
+      statement:
+        ar: يُنصح بأخذ استراحة كل 30 إلى 60 دقيقة لتجنب إجهاد الظهر.
+      questions:
+        ar:
+        - كم مرة يجب أخذ استراحة عند الجلوس؟
+        - متى يجب أن أستريح من الجلوس؟
+        en:
+        - How often should you take a break when sitting?
+        - When should you take a break from sitting?
+        dialect:
+        - كم مرة أحتاج أستريح من الجلوس؟
+      answer:
+        ar: يُنصح باستراحة كل 30 إلى 60 دقيقة.
+        en: It is recommended to take a break every 30 to 60 minutes.
+      followup: {}
+- id: t076_t076_kitchen_cabinets
+  doc_type: policy
+  language: ar
+  eastern_digits: false
+  source: kb/policies/kitchen_cabinets_ar.pdf
+  title:
+    ar: إجراءات طلب الخزائن المطبخية
+    en: Kitchen Cabinet Ordering Process
+  sections:
+  - id: customization
+    group: cabinet.order
+    heading:
+      ar: التخصيص والقياس
+      en: Customization and Measurements
+    facts:
+    - id: cabinet.customization
+      match:
+      - '15'
+      - '30'
+      - '5'
+      statement:
+        ar: يُمكن للعميل طلب تخصيص الخزائن وفقًا لمقاسات المطبخ الخاصة به، مع تقديم
+          مقاسات دقيقة تتضمن الأبعاد (الطول، العرض، الارتفاع) لجميع الزوايا. يتم إرسال
+          فريق قياس متخصص في غضون 15 يومًا عمل، ويتطلب الأمر 30 يومًا عمل لتسليم الخزائن
+          بعد التأكيد، مع خصم 5% من قيمة الطلب إذا تم الطلب في موسم الذروة.
+      questions:
+        ar:
+        - كم يومًا يستغرق فريق القياس في القدوم؟
+        - هل هناك خصم في موسم الذروة؟
+        en:
+        - How long does the measurement team take to arrive?
+        - Is there a discount during peak season?
+        dialect:
+        - كم يوم يجي فريق القياس؟
+      answer:
+        ar: فريق القياس يأتي في غضون 15 يومًا عمل، ويتم تسليم الخزائن بعد 30 يومًا
+          عمل، مع خصم 5% في موسم الذروة.
+        en: The measurement team arrives within 15 business days, and cabinets are
+          delivered within 30 business days after confirmation. A 5% discount is applied
+          during peak season.
+      followup: {}
+  - id: delivery
+    group: cabinet.order
+    heading:
+      ar: التوصيل والتركيب
+      en: Delivery and Installation
+    facts:
+    - id: cabinet.delivery
+      match:
+      - '100'
+      - '3'
+      statement:
+        ar: يتم توصيل الخزائن مجانًا داخل الرياض وجدة والدمام. في باقي المدن، تُحتسب
+          رسوم التوصيل بقيمة 100 ريال، ويتم التركيب من قبل فريق مختص في غضون 3 أيام
+          عمل من تاريخ التسليم.
+      questions:
+        ar:
+        - هل التوصيل مجاني خارج الرياض؟
+        - كم يومًا يستغرق التركيب؟
+        en:
+        - Is delivery free outside Riyadh?
+        - How long does installation take?
+      answer:
+        ar: التوصيل مجاني داخل الرياض وجدة والدمام، وفي باقي المدن تُحتسب رسوم 100
+          ريال. التركيب يتم في غضون 3 أيام عمل.
+        en: Delivery is free in Riyadh, Jeddah, and Dammam. In other cities, a 100
+          SAR delivery fee applies. Installation is completed within 3 business days
+          after delivery.
+      followup: {}
+- id: t077_t077_custom_curtains
+  doc_type: policy
+  language: en
+  eastern_digits: false
+  source: kb/services/custom_curtains_en.pdf
+  title:
+    en: Custom Curtains Measurement Service Policy
+    ar: سياسة خدمة قياس الستائر المخصصة
+  sections:
+  - id: measurement_process
+    group: curtains.measure
+    heading:
+      en: Measurement Process
+      ar: عملية القياس
+    facts:
+    - id: t077.measurement_process
+      match:
+      - 48 hours
+      - 10 days
+      statement:
+        en: The measurement service is available for free within 48 hours of placing
+          an order. If a customer requests a measurement after 48 hours but within
+          10 days, a fee of 150 SAR applies.
+      questions:
+        ar:
+        - كم يومًا يمكنني طلب قياس الستائر فيه مجانًا؟
+        - هل هناك رسوم على القياس بعد 48 ساعة؟
+        en:
+        - How many days can I request a free curtain measurement?
+        - Is there a fee for measuring after 48 hours?
+        dialect:
+        - كم يوم يمكنني أطلب قياس الستائر مجانًا؟
+      answer:
+        ar: القياس مجانًا خلال 48 ساعة من طلبك، ورسوم 150 ريالًا إذا طلبته بعد 48
+          ساعة حتى 10 أيام.
+        en: Free measurement within 48 hours of ordering. A 150 SAR fee applies if
+          requested after 48 hours but within 10 days.
+      followup: {}
+  - id: measurement_fee
+    group: curtains.measure
+    heading:
+      en: Measurement Fees
+      ar: رسوم القياس
+    facts:
+    - id: t077.measurement_fee
+      match:
+      - 150 SAR
+      - 10 days
+      statement:
+        en: A one-time fee of 150 SAR applies for measurements requested after 48
+          hours but within 10 days of the order date.
+      questions:
+        ar:
+        - كم رسوم القياس إذا طلبت بعد 48 ساعة؟
+        - هل الرسوم تختلف حسب الوقت؟
+        en:
+        - What is the measurement fee if requested after 48 hours?
+        - Does the fee vary depending on the time?
+        dialect:
+        - كم الرسوم إذا طلبت قياس بعد 48 ساعة؟
+      answer:
+        ar: رسوم قياس تبلغ 150 ريالًا إذا طلبته بعد 48 ساعة حتى 10 أيام.
+        en: A one-time 150 SAR fee applies for measurements requested after 48 hours
+          but within 10 days.
+      followup: {}
+- id: t079_t079_assembly_instructions
+  doc_type: guide
+  language: en
+  eastern_digits: false
+  source: kb/guides/assembly_instructions_en.pdf
+  title:
+    en: Assembly Instructions for Wardrobes (Variant 4)
+    ar: تعليمات تركيب الخزائن (النسخة 4)
+  sections:
+  - id: t079_step1
+    group: assembly.steps
+    heading:
+      en: 'Step 1: Unpack and Prepare'
+      ar: 'الخطوة 1: فك التعبئة وإعداد الأجزاء'
+    facts:
+    - id: t079_step1_unpack
+      match:
+      - 30 minutes
+      - 45 minutes
+      statement:
+        en: Unpack all components and lay them out on a flat surface. This step usually
+          takes 30 to 45 minutes depending on the size of the wardrobe.
+      questions:
+        ar:
+        - كم دقيقة يستغرق فك التعبئة؟
+        - ما المدة المقدرة لفك محتويات الخزينة؟
+        en:
+        - How long does unpacking take?
+        - What is the estimated time for unpacking the wardrobe?
+        dialect:
+        - كم دقيقة لفك الـ كومبونينت؟
+      answer:
+        ar: يستغرق فك التعبئة بين 30 إلى 45 دقيقة حسب حجم الخزينة.
+        en: Unpacking typically takes 30 to 45 minutes depending on the wardrobe size.
+      followup: {}
+  - id: t079_step2
+    group: assembly.steps
+    heading:
+      en: 'Step 2: Attach the Base'
+      ar: 'الخطوة 2: تثبيت القاعدة'
+    facts:
+    - id: t079_step2_base
+      match:
+      - 10 minutes
+      - 15 minutes
+      statement:
+        en: Attach the base to the floor using the provided screws and wall anchors.
+          This step takes about 10 to 15 minutes.
+      questions:
+        ar:
+        - كم دقيقة يستغرق تثبيت القاعدة؟
+        - ما الوقت المقدر لتركيب القاعدة؟
+        en:
+        - How long does it take to attach the base?
+        - What is the estimated time for base installation?
+        dialect:
+        - كم دقيقة لتركيب القاعدة؟
+      answer:
+        ar: يستغرق تثبيت القاعدة بين 10 إلى 15 دقيقة.
+        en: Attaching the base takes approximately 10 to 15 minutes.
+      followup: {}
+unanswerable:
+  ar:
+  - كم مدة الضمان على الستائر؟
+  - هل يوجد توصيل إلى أبها في نفس اليوم؟
+  - ما هي مزايا باقة الدعم الذهبية؟
+  - كم سعر صيانة المكيفات؟
+  - ما حالة الطقس في الرياض اليوم؟
+  en:
+  - What is the warranty on curtains?
+  - What are the benefits of the Gold support tier?
+  - Do you offer same-day delivery to Abha?
+  - How much is air-conditioner maintenance?
+  - Who won the football match yesterday?
