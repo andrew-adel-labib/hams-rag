@@ -388,9 +388,10 @@ def merge_lora(r: Runner) -> None:
         r.py("scripts/merge_lora.py", "--adapter", f"models/{name}/final", "--out", f"models/{name}/merged")
 
 
-def _up(r: Runner, env_file: str | None, profile: str, env: dict[str, str] | None = None) -> None:
+def _up(r: Runner, env_file: str | None, profile: str, env: dict[str, str] | None = None,
+        services: tuple[str, ...] = ()) -> None:
     r.compose("--profile", profile, "up", "-d", "--build", "--wait", "--wait-timeout", str(r.o.timeout),
-              env_file=env_file, env=env)
+              *services, env_file=env_file, env=env)
 
 
 def _native_up(r: Runner, profile: str) -> None:
@@ -579,7 +580,7 @@ def judge_up(r: Runner) -> None:
     if r.o.native:
         r.stack("judge-up")
         return
-    _up(r, ".env.finetuned", "judge")
+    _up(r, ".env.finetuned", "judge", services=("judge",))
 
 
 @task("Judge", "score the saved outputs of every serving profile with the running judge (resumable)")

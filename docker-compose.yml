@@ -13,11 +13,10 @@ services:
   api:
     build: .
     image: hams-rag-api:${API_TAG:-local}
-    profiles: ["cpu", "full"]
     ports: ["8000:8000"]
     environment:
       HAMS_PROFILE: ${HAMS_PROFILE:-finetuned}
-      HAMS__AI_MODES_ENABLED: ${AI_MODES_ENABLED:-true}
+      HAMS__AI_MODES_ENABLED: ${AI_MODES_ENABLED:-false}
       HAMS__VECTOR_STORE__URL: http://qdrant:6333
       HAMS__SESSIONS__URL: redis://valkey:6379/0
       HAMS__EMBEDDER__URL: http://tei-embed:80
@@ -35,7 +34,6 @@ services:
 
   qdrant:
     image: qdrant/qdrant:${QDRANT_TAG:-v1.19.0}
-    profiles: ["cpu", "full"]
     ports: ["6333:6333"]
     volumes: ["qdrant_data:/qdrant/storage"]
     healthcheck:
@@ -46,7 +44,6 @@ services:
 
   valkey:
     image: valkey/valkey:${VALKEY_TAG:-8.0-alpine}
-    profiles: ["cpu", "full"]
     ports: ["6379:6379"]
     command: ["valkey-server", "--save", "60", "1", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
     volumes: ["valkey_data:/data"]
@@ -62,7 +59,7 @@ services:
     profiles: ["full"]
     ports: ["8081:80"]
     environment: *hf
-    command: ["--model-id", "${EMBED_MODEL}", "--dtype", "float16", "--max-batch-tokens", "16384",
+    command: ["--model-id", "${EMBED_MODEL:-BAAI/bge-m3}", "--dtype", "float16", "--max-batch-tokens", "16384",
               "--max-client-batch-size", "64", "--pooling", "cls"]
     volumes: ["./models:/models:ro", "hf_cache:/data"]
     healthcheck:
@@ -77,7 +74,7 @@ services:
     profiles: ["full"]
     ports: ["8082:80"]
     environment: *hf
-    command: ["--model-id", "${RERANK_MODEL}", "--dtype", "float16", "--max-batch-tokens", "16384"]
+    command: ["--model-id", "${RERANK_MODEL:-BAAI/bge-reranker-v2-m3}", "--dtype", "float16", "--max-batch-tokens", "16384"]
     volumes: ["./models:/models:ro", "hf_cache:/data"]
     healthcheck:
       test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/80' || exit 1"]
@@ -93,10 +90,10 @@ services:
     environment: *hf
     ipc: host
     command: >
-      --model ${GEN_MODEL} ${GEN_QUANT_FLAGS}
+      --model ${GEN_MODEL:-Qwen/Qwen3-4B-AWQ} ${GEN_QUANT_FLAGS:-}
       --max-model-len 6144 --gpu-memory-utilization ${GEN_GPU_UTIL:-0.45} --max-num-seqs 16
       --enable-prefix-caching --enable-chunked-prefill
-      ${GEN_EXTRA_FLAGS}
+      ${GEN_EXTRA_FLAGS:-}
     volumes: ["./models:/models:ro", "hf_cache:/root/.cache/huggingface"]
     healthcheck:
       test: ["CMD-SHELL", "python3 -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health')\""]
@@ -112,8 +109,8 @@ services:
     environment: *hf
     ipc: host
     command: >
-      --model ${REWRITE_MODEL} --max-model-len 2048 --gpu-memory-utilization ${REWRITE_GPU_UTIL:-0.22} --max-num-seqs 16
-      --enable-prefix-caching ${REWRITE_EXTRA_FLAGS}
+      --model ${REWRITE_MODEL:-Qwen/Qwen3-1.7B} --max-model-len 2048 --gpu-memory-utilization ${REWRITE_GPU_UTIL:-0.22} --max-num-seqs 16
+      --enable-prefix-caching ${REWRITE_EXTRA_FLAGS:-}
     volumes: ["./models:/models:ro", "hf_cache:/root/.cache/huggingface"]
     depends_on:
       vllm-gen: {condition: service_healthy}

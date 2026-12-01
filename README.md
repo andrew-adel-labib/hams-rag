@@ -124,8 +124,10 @@ Riyadh vs Jeddah delivery, bedroom vs sofa warranty…). Full documentation is i
 - **QA pairs:** question → reference answer with about 15% unanswerable questions (`NOT_FOUND`).
 - **Multi-turn traces:** follow-ups (ellipsis, pronouns, "what about…"), gold rewrites, ≥30% with a language switch.
 - **Splits:** by **document**, 70/10/20, stratified by language, frozen with SHA-256 hashes in `data/splits/manifest.json`.
-- **Generation modes:** `--llm none` (deterministic template data, used by CI) or `--llm openai` (open teacher
-  model expands the bible, writes prose, generates and judges queries, back-translates).
+- **Generation modes:** `--llm none` (deterministic template data, used by CI) or `--llm openai` (an open
+  teacher model, served locally by vLLM, expands the bible, writes prose, and generates and judges queries).
+  `openai` here and in `--judge openai` names the OpenAI-compatible HTTP protocol of the local vLLM server; no
+  OpenAI or other cloud API is used anywhere in the project.
 - **Public data:** MIRACL Arabic (Apache-2.0) as a training regularizer and an out-of-domain check, read from the
   official raw files (`scripts/download_public_data.py`; `--langs ar en` adds English, whose corpus is ~33M passages).
 - **License:** synthetic data and code under the project license (see `LICENSES.md`); MIRACL under Apache-2.0.
@@ -171,9 +173,12 @@ abstention threshold τ is chosen to maximize not-found F1 with at most 5% wrong
   calibration (`scripts/quantize_awq.py`).
 
 ### 6.4 Text normalization and augmentation
-Normalization is described in §3 (code: `hams_rag/text/normalize.py`). Augmentation (training split only,
-≤30%): numeral-script swaps, orthographic noise (hamza/alef/ya variants, diacritics), typos, and teacher
-back-translation Arabic↔English.
+Normalization is described in §3 (code: `hams_rag/text/normalize.py`). Augmentation is applied to the training
+split only (≤30%). In the published dataset it added 258 rows: 160 typos, 87 orthographic variants (hamza, alef
+and ya forms, diacritics) and 11 numeral-script swaps (Western ↔ Eastern Arabic digits); see `DATASHEET.md`.
+Teacher back-translation Arabic↔English is implemented (`hams_rag/data/builders.py`) but contributed no accepted
+rows in this run; cross-lingual coverage comes instead from the dedicated `xl_ar2en` / `xl_en2ar` query buckets,
+which the teacher writes directly.
 
 ### 6.5 Latency work after fine-tuning
 Matryoshka truncation, INT8 vectors, FP16 TEI with dynamic batching, AWQ/FP8 generator, prefix caching,
@@ -208,6 +213,10 @@ uv run tasks.py report                             # error analysis + before/aft
 
 The expected commands from the assessment work as written, for example
 `uv run python scripts/infer.py --mode interactive --session new --query "كم رسوم التركيب؟"`.
+`docker compose up -d` starts the CPU-only part (API, Qdrant, Valkey: Quick Search, as the brief requires);
+the full GPU stack in the recommended configuration is
+`docker compose --env-file .env.ft_retrieval --profile full up -d` (or `uv run tasks.py serve --profile
+ft_retrieval`).
 Plain `python ...` works the same after activating the environment
 (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux).
 
@@ -230,10 +239,10 @@ then stops the stack, starts the judge container alone, scores the saved answers
   data; only the model paths differ (`.env.base` vs `.env.finetuned`). Quality metrics (Recall, MRR, nDCG,
   faithfulness, citations, not-found F1, …) do not depend on the GPU.
 - **Absolute latency and throughput are T4 numbers.** The T4 (Turing) has no BF16 and no Marlin kernels, and
-  vLLM runs its V0 engine on it, so the generator uses plain AWQ kernels with FP16 activations. An L4 is a newer
+  vLLM runs its V0 engine on it, so the benchmarked generator runs in FP16 (table below). An L4 is a newer
   architecture and is expected to be faster; the L4 targets in §13 are therefore checked against T4 numbers, which
-  is the conservative direction. The L4 path (`docker compose`, RUNBOOK Phases 5–8) is unchanged and
-  reproduces the same benchmarks on an L4.
+  is the conservative direction. The L4 path (`docker compose`, RUNBOOK Phases 5–8) runs the same benchmark
+  scripts, but it was not executed for the published results: no L4 was available.
 - **Serving topology.** One L4 holds everything; on 2× T4 the generator has GPU 0 and the rewriter, the API and the
   embedder/reranker share GPU 1. The judge (§7, two-pass) uses both GPUs with tensor parallelism while the stack
   is stopped.
