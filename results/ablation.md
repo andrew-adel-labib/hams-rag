@@ -94,11 +94,13 @@ faithfulness advantage (0.908 vs 0.858) is not significant (p = 0.55).
 **Unanswerable questions.** Both profiles with fine-tuned retrieval answered 1 of the 10 unanswerable test
 questions (base: 0 of 10). With 10 questions this is a single item, not a measured rate.
 
-**Latency.** `ft_retrieval` runs the base generator, so its generation time is set by that model (latency
-table above, measured identically for all three profiles). The base generator has a lower median but a longer
-tail than the fine-tuned one (Smart AI total p50 1.55 vs 2.35 s, p95 5.27 vs 3.91 s, base vs finetuned), so on
-the T4 the recommended configuration is expected to sit above the 4 s p95 target that the fine-tuned generator
-just meets; the answer-token cap (optimization O17) is the direct lever.
+**Latency: the price of the recommended configuration.** `ft_retrieval` runs the base generator, which writes
+longer answers than the fine-tuned one. In the answer timings above (measured the same way for all three
+profiles), Smart AI total p95 is 6.61 s for `ft_retrieval`, 5.27 s for `base` and 3.91 s for `finetuned`;
+Interactive p95 is 6.73, 4.96 and 3.89 s. Only the fine-tuned generator stays under the 4 s target on the T4.
+`ft_retrieval` was measured in a different Kaggle session than `base`, and two sessions of the identical base
+stack once differed by 43% in p95, so its gap to `base` is not established; its gap to `finetuned` comes from
+the generator and is consistent across both modes. The answer-token cap (optimization O17) is the direct lever.
 
 **Recommendation.** Serve `ft_retrieval`: fine-tuned embedder, reranker and rewriter with the base Qwen3-4B
 (`--profile ft_retrieval`). Keep the generator LoRA out until it has been retrained on multi-fact,

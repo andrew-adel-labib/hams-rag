@@ -23,7 +23,8 @@ All four models and the dataset are public. Results: [`results/before_after.md`]
 
 **Recommended configuration: profile `ft_retrieval`**: the fine-tuned embedder, reranker and rewriter with the
 base Qwen3-4B generator. An ablation (§12) showed that the fine-tuned retrieval carries the gains and the
-generator LoRA, in its current form, costs answer relevance, citations and abstention.
+generator LoRA, in its current form, costs answer relevance, citations and abstention. The trade-off is latency:
+the base generator's longer answers put Smart AI p95 above the 4 s target on the T4 (§14).
 
 ---
 
@@ -396,14 +397,17 @@ puts the base Qwen3-4B back as generator; its retrieval is identical to `finetun
 | Not-found F1 | 0.571 | 0.419 | **0.667** |
 | Hallucination rate (answered, answerable) | 0.184 | **0.152** | 0.167 |
 | chrF vs reference | 36.7 | **47.6** | 35.6 |
+| Smart AI total p95, answer timings (T4) | 5.27 s | **3.91 s** | 6.61 s |
 
 Removing the generator LoRA raises relevance by 0.117 (95% CI [0.074, 0.162], p = 0.0005), citation precision
 and recall by about 0.10 (p ≤ 0.003) and cuts false abstentions from 9.5% to 3.2% (p = 0.0005), with the same
 faithfulness (p = 0.72). Against base, fine-tuned retrieval cuts false abstentions from 5.9% to 3.2% (p = 0.033).
 The LoRA's only significant gain is closeness to the reference style (chrF +12.9). Interactive shows the same
 pattern (relevance 0.836 vs 0.755, p = 0.048; false abstentions 7.6% vs 22.7%, p = 0.0035). Hence the
-recommended configuration `ft_retrieval`. Its latency is set by the base generator (lower median, longer tail
-than the fine-tuned one; measured rows in `results/ablation.md`).
+recommended configuration `ft_retrieval`, for answer quality. Its price is latency: the base generator writes
+longer answers, so its Smart AI p95 (6.61 s on the T4) is above the 4 s target that the fine-tuned generator
+meets (3.91 s). The choice is therefore quality first; where the 4 s target is binding, the answer-token cap
+(O17) or the fine-tuned generator are the options (`results/ablation.md`).
 
 **Blind rating.** 30 test questions × 2 systems = 60 answers, shuffled and unlabelled (`human_eval/make_sheet.py`;
 the key stays hidden until `human_eval/score.py`), scored on five criteria from 1 to 5. Scores were pre-filled by
@@ -464,10 +468,10 @@ not established. Answer length and the token cap (O17), speculative decoding (O3
   0.875 → 0.766, false abstentions 5.9% → 9.5%; `results/error_analysis.md` R1–R2). Its SFT targets were short,
   single-citation answers, and the model copied that style. The ablation confirms the cause, so the
   recommended configuration (`ft_retrieval`) does not use the adapter.
-- **The recommended configuration is expected to be slower in the tail on T4.** It uses the base generator,
-  whose Smart AI p95 was 5.27 s against 3.91 s for the fine-tuned one in the same answer timings; the measured
-  `ft_retrieval` row is in `results/ablation.md`. That is above the 4 s target; the answer-token cap (O17) is
-  the lever.
+- **The recommended configuration is slower in the tail on T4.** With the base generator, Smart AI p95 is
+  6.61 s (Interactive 6.73 s) against 3.91 s for the fully fine-tuned system, in the answer timings of
+  `results/ablation.md`; it misses the 4 s target. Measured in a separate Kaggle session, so the exact gap is
+  uncertain (sessions varied by up to 43%); the answer-token cap (O17) is the lever.
 - **The query rewriter lowers retrieval** compared with the raw follow-up (Interactive nDCG@10 0.676 vs 0.834,
   fine-tuned; R3): it sometimes switches to English or picks the wrong antecedent.
 - **Embedder fine-tuning had no measurable effect** (dense nDCG@10 0.820 → 0.823); the retrieval gain comes from
