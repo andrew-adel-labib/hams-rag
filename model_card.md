@@ -1,7 +1,8 @@
 # Model cards
 
 One section per fine-tuned model, filled from the training logs in `results/train_logs/` and the benchmark
-results in `results/`. All four were trained on a free Kaggle T4 (preset `t4` in
+results in `results/`. `scripts/publish_model_cards.py` publishes each section as the card of its Hugging Face
+repo, with license, base-model and task metadata. All four were trained on a free Kaggle T4 (preset `t4` in
 `configs/training_config.yaml`, FP16, no BF16 on Turing) and evaluated on the held-out test split of the
 Hams KB-RAG dataset ([`DATASHEET.md`](DATASHEET.md)), which no model saw during training.
 

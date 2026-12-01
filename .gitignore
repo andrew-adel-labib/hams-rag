@@ -20,3 +20,4 @@ data/.cache/
 # service logs copied into results/ by the Kaggle runs (11+ MB each; kept on the Hub results repo)
 results/native_logs_*/
 results/error_analysis.generated.md
+/build/
