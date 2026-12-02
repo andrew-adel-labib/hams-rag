@@ -8,7 +8,7 @@ A fully self-hosted, open-source retrieval-augmented generation system over a bi
 | Mode | What it does | Models involved |
 |---|---|---|
 | **Quick Search** | BM25 keyword search with Arabic/English analysis; ranked snippets with page and score | none (CPU only) |
-| **Smart AI Search** | Grounded answer with citations; "not found" instead of guessing | fine-tuned BGE-M3 + fine-tuned reranker + Qwen3-4B (base in the recommended configuration; LoRA optional, §12) |
+| **Smart AI Search** | Grounded answer with citations; "not found" instead of guessing | fine-tuned BGE-M3 + fine-tuned reranker + Qwen3-4B (base in the recommended configuration; LoRA optional, section 12) |
 | **Interactive AI Search** | Multi-turn chat with session memory, query rewriting, follow-ups, language switching | same + fine-tuned Qwen3-1.7B rewriter |
 
 | Deliverable | Link |
@@ -21,12 +21,12 @@ A fully self-hosted, open-source retrieval-augmented generation system over a bi
 | Demo video | <DEMO_VIDEO_URL> |
 
 All four models and the dataset are public. Results: [`results/before_after.md`](results/before_after.md)
-(the before/after table and conclusion), [`results/ablation.md`](results/ablation.md) and §12–§13 below.
+(the before/after table and conclusion), [`results/ablation.md`](results/ablation.md) and sections 12–13 below.
 
 **Recommended configuration: profile `ft_retrieval`**: the fine-tuned embedder, reranker and rewriter with the
-base Qwen3-4B generator. An ablation (§12) showed that the fine-tuned retrieval carries the gains and the
+base Qwen3-4B generator. An ablation (section 12) showed that the fine-tuned retrieval carries the gains and the
 generator LoRA, in its current form, costs answer relevance, citations and abstention. The trade-off is latency:
-the base generator's longer answers put Smart AI p95 above the 4 s target on the T4 (§14).
+the base generator's longer answers put Smart AI p95 above the 4 s target on the T4 (section 14).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/results-dark.svg">
@@ -35,13 +35,13 @@ the base generator's longer answers put Smart AI p95 above the 4 s target on the
 
 **Reviewing in five minutes.**
 1. Results: [`results/before_after.md`](results/before_after.md) (table, confidence intervals, conclusion), then
-   [`results/ablation.md`](results/ablation.md) (why the recommended configuration), then §13 for latency.
+   [`results/ablation.md`](results/ablation.md) (why the recommended configuration), then section 13 for latency.
 2. Code health: the CI badge above (lint + 214 tests on Linux and Windows), or locally
    `uv sync --frozen && uv run tasks.py check` (CPU only, about a minute).
 3. Try it without a GPU: `uv run tasks.py demo-cpu`, then open http://localhost:8000. Quick Search is the real
    BM25 engine; the AI modes use deterministic stand-in models.
 4. The full system: `docker compose --env-file .env.ft_retrieval --profile full up -d` on one L4, or the Kaggle
-   notebook on 2× T4 (§7.1). The demo video shows it running.
+   notebook on 2× T4 (section 7.1). The demo video shows it running.
 
 ---
 
@@ -77,7 +77,7 @@ The dataset, fine-tuning, demo and every benchmark table use exactly these label
 </picture>
 
 The generator is the base Qwen3-4B in the recommended configuration and the fine-tuned LoRA in the `finetuned`
-profile (§12). A changed file replaces its old chunks in all three stores (§8).
+profile (section 12). A changed file replaces its old chunks in all three stores (section 8).
 
 | Container | Role | Device |
 |---|---|---|
@@ -89,8 +89,8 @@ profile (§12). A changed file replaces its old chunks in all three stores (§8)
 | `vllm-rewrite` | rewriter (1.7B + LoRA) | GPU (0.22 of 24 GB; `REWRITE_GPU_UTIL`) |
 
 Planned GPU budget on one L4: about 20 GB of 24 GB (0.45 + 0.22 of the GPU reserved by the two vLLM servers,
-plus the two TEI servers). The benchmarks ran on 2× T4 instead (§7.1); memory there is in §13.
-Without Docker (Kaggle 2× T4) the same services run as processes; see [§7.1](#71-benchmark-hardware-kaggle-2-t4-without-docker).
+plus the two TEI servers). The benchmarks ran on 2× T4 instead (section 7.1); memory there is in section 13.
+Without Docker (Kaggle 2× T4) the same services run as processes; see [section 7.1](#71-benchmark-hardware-kaggle-2-t4-without-docker).
 
 ## 3. Why this architecture for Arabic + English
 
@@ -110,17 +110,17 @@ Without Docker (Kaggle 2× T4) the same services run as processes; see [§7.1](#
 ## 4. Models, licenses and commercial use
 
 Licenses as stated on each model card. Disk sizes follow from the parameter count (2 bytes per parameter in
-FP16). VRAM is what the benchmarked deployment (2× T4, §7.1) reserves: vLLM pre-allocates a fixed share of the
+FP16). VRAM is what the benchmarked deployment (2× T4, section 7.1) reserves: vLLM pre-allocates a fixed share of the
 GPU (`--gpu-memory-utilization`), most of it KV cache, so reserved memory is larger than the weights.
 
 | Component | Hugging Face | License | Commercial | Disk | VRAM (benchmarked) | CPU | GPU | Quantization | Known limitations |
 |---|---|---|---|---|---|---|---|---|---|
 | Embedder (fine-tuned) | [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | MIT | yes | 568M params: 1.1 GB FP16 | ≈1.1 GB weights, inside the API process | yes (slow) | yes | FP16 weights; INT8 vectors in Qdrant | dense head only used |
 | Reranker (fine-tuned) | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Apache-2.0 | yes | 568M params: 1.1 GB FP16 | ≈1.1 GB weights + activations for 20 pairs | yes (slow) | yes | FP16 | 512-token window |
-| Generator + LoRA | [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) | Apache-2.0 | yes | 4.0B params: 8 GB FP16 (merged); adapter 33M params | 12.8 GB reserved on GPU 0 (0.85 × 15 GB: 8 GB weights + KV cache) | possible (GGUF), not benchmarked | yes | FP16 on T4 (benchmarked); AWQ INT4 on the L4 path | weaker in dialect than MSA; short answers (§14) |
+| Generator + LoRA | [Qwen/Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B) | Apache-2.0 | yes | 4.0B params: 8 GB FP16 (merged); adapter 33M params | 12.8 GB reserved on GPU 0 (0.85 × 15 GB: 8 GB weights + KV cache) | possible (GGUF), not benchmarked | yes | FP16 on T4 (benchmarked); AWQ INT4 on the L4 path | weaker in dialect than MSA; short answers (section 14) |
 | Rewriter + LoRA | [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) | Apache-2.0 | yes | 1.7B params: ≈3.4 GB FP16 (merged); adapter 17M params | 6 GB reserved on GPU 1 (0.40 × 15 GB) | yes (slow) | yes | FP16 | short outputs only |
 | Teacher (data only) | Qwen3-32B-AWQ / 14B-AWQ | Apache-2.0 | yes | — | — | — | yes | AWQ | not part of serving |
-| Judge (eval only) | Mistral-Small-24B-Instruct-2501 AWQ (T4, used for the results); Mistral-Small-3.1-24B W4A16 (L4 path) | Apache-2.0 | yes | ≈14 GB AWQ | both T4s, serving stack stopped | — | yes | AWQ / W4A16 | not validated against independent human raters (§14) |
+| Judge (eval only) | Mistral-Small-24B-Instruct-2501 AWQ (T4, used for the results); Mistral-Small-3.1-24B W4A16 (L4 path) | Apache-2.0 | yes | ≈14 GB AWQ | both T4s, serving stack stopped | — | yes | AWQ / W4A16 | not validated against independent human raters (section 14) |
 | Qdrant, Tantivy, vLLM, TEI, Valkey, FastAPI | — | Apache-2.0 / MIT / BSD-3 | yes | — | — | — | — | — | see `LICENSES.md` |
 
 ## 5. Dataset
@@ -186,7 +186,7 @@ abstention threshold τ is chosen to maximize not-found F1 with at most 5% wrong
   calibration (`scripts/quantize_awq.py`).
 
 ### 6.4 Text normalization and augmentation
-Normalization is described in §3 (code: `hams_rag/text/normalize.py`). Augmentation is applied to the training
+Normalization is described in section 3 (code: `hams_rag/text/normalize.py`). Augmentation is applied to the training
 split only (≤30%). In the published dataset it added 258 rows: 160 typos, 87 orthographic variants (hamza, alef
 and ya forms, diacritics) and 11 numeral-script swaps (Western ↔ Eastern Arabic digits); see `DATASHEET.md`.
 Teacher back-translation Arabic↔English is implemented (`hams_rag/data/builders.py`) but contributed no accepted
@@ -200,7 +200,7 @@ the rewrite gate, and precomputed follow-ups. Every attempt, including failures,
 ### 6.6 Free GPUs
 `notebooks/free_gpu_finetune.ipynb` runs the whole training side on a free Kaggle/Colab T4. The `t4` preset
 uses FP16 with smaller batches; every run pushes checkpoints to the Hub and resumes automatically.
-`notebooks/kaggle_benchmark.ipynb` runs the before/after benchmarks on the same free hardware (§7.1).
+`notebooks/kaggle_benchmark.ipynb` runs the before/after benchmarks on the same free hardware (section 7.1).
 
 ## 7. Reproduce end to end
 
@@ -253,11 +253,11 @@ then stops the stack, starts the judge container alone, scores the saved answers
   faithfulness, citations, not-found F1, …) do not depend on the GPU.
 - **Absolute latency and throughput are T4 numbers.** The T4 (Turing) has no BF16 and no Marlin kernels, and
   vLLM runs its V0 engine on it, so the benchmarked generator runs in FP16 (table below). An L4 is a newer
-  architecture and is expected to be faster; the L4 targets in §13 are therefore checked against T4 numbers, which
+  architecture and is expected to be faster; the L4 targets in section 13 are therefore checked against T4 numbers, which
   is the conservative direction. The L4 path (`docker compose`, RUNBOOK Phases 5–8) runs the same benchmark
   scripts, but it was not executed for the published results: no L4 was available.
 - **Serving topology.** One L4 holds everything; on 2× T4 the generator has GPU 0 and the rewriter, the API and the
-  embedder/reranker share GPU 1. The judge (§7, two-pass) uses both GPUs with tensor parallelism while the stack
+  embedder/reranker share GPU 1. The judge (section 7, two-pass) uses both GPUs with tensor parallelism while the stack
   is stopped.
 
 **How it is served without Docker.** Kaggle has no Docker, so `scripts/native_stack.py` starts the same services
@@ -362,7 +362,7 @@ questions, a multi-turn session, citations, latency, before vs after), with the 
 | `combine_reports.py` | before and after side by side, under the file names the brief lists | `results/{retrieval,generation,latency,concurrency}_report.md` |
 | `error_analysis.py` | candidates in all 9 required categories, both profiles | `results/error_analysis.md` |
 | `compare_before_after.py` | the before/after table with paired bootstrap Δ, CI, p | `results/before_after.md` |
-| `make_architecture.py` | the architecture diagram in §2 | `docs/figures/architecture-{light,dark}.svg` |
+| `make_architecture.py` | the architecture diagram in section 2 | `docs/figures/architecture-{light,dark}.svg` |
 | `make_figures.py` | the results chart at the top of this README, from the files in `results/` | `docs/figures/results-{light,dark}.svg` |
 | `ablation_report.py` | base vs fine-tuned vs fine-tuned retrieval + base generator, paired bootstrap per question, answer latency | `results/ablation.md` |
 | `human_eval/make_sheet.py`, `score.py` | 30 items (10 AR, 10 EN, 10 mixed/cross-lingual) × 2 systems, 5 criteria, inter-rater κ when there are two raters | `results/human_eval.json`, `results/eval_rater.csv` |
@@ -374,7 +374,7 @@ level also reports its cache-hit rate (0 with `no_cache`; `--use-cache` measures
 
 ## 12. Results
 
-Measured on Kaggle 2× T4 (§7.1); every number below is copied from the generated file named next to it, and the
+Measured on Kaggle 2× T4 (section 7.1); every number below is copied from the generated file named next to it, and the
 hardware and commit of each run are in `results/environment_<run>.json`. Before and after ran on the same
 hardware, code and settings. Base results come from three runs on code that is identical for each part:
 retrieval and generation at `e007d21`, in-process latency at `64b757f`, HTTP latency and concurrency at
@@ -447,7 +447,7 @@ of the regressions, are in `results/error_analysis.md` (R1–R7), and the attemp
 ## 13. Latency and concurrency
 
 Targets (p95, one L4): Quick Search < 100 ms; Smart AI TTFT < 1.5 s and total < 4 s; rewrite < 200 ms. Measured on
-2× T4 in FP16, without prefix caching (§7.1), with the answer and rewrite caches **bypassed** (`no_cache`, §11).
+2× T4 in FP16, without prefix caching (section 7.1), with the answer and rewrite caches **bypassed** (`no_cache`, section 11).
 Sources: `results/latency_{base,finetuned}.md` and `results/concurrency_{base,finetuned}.md`.
 
 | p95 | Base | Fine-tuned | Target |
@@ -467,7 +467,7 @@ p95 < 4 s is none for base and 2 users for fine-tuned. Host RAM used peaks at 21
 vLLM processes). GPU memory peaks at 26.5 GB across both T4s; that is a reservation, not a requirement: vLLM
 pre-allocates 0.85 of GPU 0 and 0.40 of GPU 1, mostly for KV cache, while the weights of all four models total
 about 13.6 GB in FP16. On one L4 the Docker path reserves 0.45 + 0.22 of 24 GB for the AWQ generator and the rewriter plus the
-TEI servers, about 20 GB in total (§2). Full tables: `results/latency_report.md`, `results/concurrency_report.md`.
+TEI servers, about 20 GB in total (section 2). Full tables: `results/latency_report.md`, `results/concurrency_report.md`.
 The longest test query is 184 characters; the prompt holds up to 2,500 context tokens.
 
 Smart AI total time is dominated by generating up to 160 tokens in FP16 on a T4, at about 2–4 s. Two runs of the
@@ -477,7 +477,7 @@ not established. Answer length and the token cap (O17), speculative decoding (O3
 
 ## 14. Known limitations
 
-- **Benchmark hardware.** Measured on 2× T4 16 GB instead of the L4 24 GB the brief names (§7.1). Before/after
+- **Benchmark hardware.** Measured on 2× T4 16 GB instead of the L4 24 GB the brief names (section 7.1). Before/after
   deltas are unaffected; absolute latency and throughput are T4 figures.
 - **Synthetic data.** The knowledge bank is fictional and generated from one bible; the teacher shares a model
   family with the generator. Mitigations: automatic quality filters (`DATASHEET.md`), an overlap cap between
@@ -486,7 +486,7 @@ not established. Answer length and the token cap (O17), speculative decoding (O3
   scanned PDFs (no text layer) are rejected because OCR is not included.
 - **Light stemming** misses broken plurals (كتاب/كتب) in Quick Search. The dense retriever covers them in AI modes.
 - **LLM judge metrics** depend on the judge, which was not calibrated against independent human raters; the
-  rater evaluation (§12) is only a partial check.
+  rater evaluation (section 12) is only a partial check.
 - **Single API process**, because Tantivy allows one writer. Reads scale on the thread pool and the event loop.
 - **Speculative decoding together with LoRA** depends on the vLLM version; the merged-model path is provided.
 - **Fine-tuned generator trade-off.** It is more grounded but less complete and abstains more (answer relevance

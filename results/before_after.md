@@ -59,7 +59,7 @@ abstain.**
   unanswerable questions was answered.
 - Cause (`error_analysis.md`, R1–R2): the generator LoRA learned the short, single-citation style of its SFT
   targets and an over-eager NOT_FOUND. The generation metrics have no bootstrap interval in this table.
-- Rater evaluation (60 answers, 30 per system; method in README §12): the fine-tuned answers
+- Rater evaluation (60 answers, 30 per system; method in README section 12): the fine-tuned answers
   score higher on faithfulness (4.07 → 4.67) and citation quality (3.90 → 4.47), and about the same on meaning
   (3.70 → 3.87) and completeness (3.57 → 3.67). Arabic fluency rose (4.25 → 4.45) and English fluency fell
   (4.90 → 4.60). The ratings therefore confirm the gain in grounding. They do not confirm a clear loss of

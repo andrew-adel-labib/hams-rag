@@ -1,6 +1,6 @@
 # Optimization log
 
-One entry per technique (README §6.5). Measurements come from the Kaggle 2× T4 runs (`environment_*.json`),
+One entry per technique (README section 6.5). Measurements come from the Kaggle 2× T4 runs (`environment_*.json`),
 **single runs**: the "median of 3" rule from the plan did not fit the GPU budget. Run-to-run variance of the
 identical base stack reached 43% in Smart AI p95 (5.15 s vs 7.36 s in process), so latency differences below
 that are not called improvements here. Techniques that were not run are listed as such.

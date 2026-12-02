@@ -55,7 +55,7 @@ gate is cheaper to fix where it occurs than three phases later.
 1. Every number in the final report comes from a script and is saved under `results/`. No hand-typed metrics.
 2. Test data never touches training. The split is by document and is frozen in `data/splits/manifest.json`.
 3. Final benchmarks run on one NVIDIA L4 (24 GB) when one is available. Without L4 access, Path K runs the same
-   benchmarks on Kaggle's free 2× T4, and the README states the deviation (§7.1). Before and after always run on
+   benchmarks on Kaggle's free 2× T4, and the README states the deviation (section 7.1). Before and after always run on
    the same hardware. Larger GPUs may be used only for offline data generation, and the README says so.
 4. Every model, dataset and container image has its license recorded in `LICENSES.md` before it is used.
 5. Secrets (the Hugging Face token) live in environment variables, never in committed files.
@@ -248,7 +248,7 @@ suggested queries are in `demo/sample_queries.txt`).
 ## Path K — Phases 5–8 on Kaggle 2× T4, without Docker
 
 **Objective.** The complete before/after measurement and judge scoring on free hardware: the same tasks and
-scripts as Phases 6–8, served by `scripts/native_stack.py` instead of Docker (README §7.1 lists the differences).
+scripts as Phases 6–8, served by `scripts/native_stack.py` instead of Docker (README section 7.1 lists the differences).
 
 **Prerequisites.** Gate 4 passed; the latest commit pushed to GitHub (the notebook clones it and records the
 commit hash); about 9–11 h of Kaggle GPU quota left this week (Kaggle shows the remaining hours under *Settings*).
@@ -481,7 +481,7 @@ the report header names the judge checkpoint.
 
 **Procedure.**
 
-1. Fill README §12 by **pasting** tables from the generated files in `results/`; never retype numbers.
+1. Fill README section 12 by **pasting** tables from the generated files in `results/`; never retype numbers.
    `uv run tasks.py report` also writes the combined `results/{retrieval,generation,latency,concurrency}_report.md`
    and the dataset counts in `DATASHEET.md` (`scripts/dataset_card.py`).
 2. Check that `model_card.md`, `LICENSES.md` and the README header carry the measured values and the four

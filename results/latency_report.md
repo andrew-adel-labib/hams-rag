@@ -1,6 +1,6 @@
 # Latency report
 
-Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README §7.1, §12). Full pipeline per request: preprocessing, retrieval, rerank, prompt construction, generation, citation extraction and serialization; HTTP rows also include the network round trip and SSE streaming. Answer and rewrite caches bypassed.
+Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README sections 7.1 and 12). Full pipeline per request: preprocessing, retrieval, rerank, prompt construction, generation, citation extraction and serialization; HTTP rows also include the network round trip and SSE streaming. Answer and rewrite caches bypassed.
 
 ## p95 summary (ms)
 
@@ -15,7 +15,7 @@ Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware,
 | Interactive TTFT, HTTP client | 710.2 | 863.9 | < 1500 |
 | Interactive total, HTTP client | 5652.4 | 3954 | < 4000 |
 
-Hardware: 2× NVIDIA T4 16 GB on Kaggle (README §7.1), not the L4 the targets refer to.
+Hardware: 2× NVIDIA T4 16 GB on Kaggle (README section 7.1), not the L4 the targets refer to.
 
 ## Full report: before (base)
 

@@ -1,6 +1,6 @@
 # Generation report
 
-Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README §7.1, §12). Judge: openai:hams-judge (stelterlab/Mistral-Small-24B-Instruct-2501-AWQ) (the same for both profiles). Answers are generated on the held-out QA test split.
+Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README sections 7.1 and 12). Judge: openai:hams-judge (stelterlab/Mistral-Small-24B-Instruct-2501-AWQ) (the same for both profiles). Answers are generated on the held-out QA test split.
 
 ## smart_ai_search
 

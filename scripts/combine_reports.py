@@ -48,7 +48,7 @@ def embed(md_name: str, title: str) -> list[str]:
 
 def header(title: str, before: str, after: str, extra: str) -> list[str]:
     return [f"# {title}", "", f"Before fine-tuning = profile `{before}`; after = profile `{after}`. Same hardware, "
-            "code, settings and test split (README §7.1, §12). " + extra, ""]
+            "code, settings and test split (README sections 7.1 and 12). " + extra, ""]
 
 
 def retrieval(before: str, after: str) -> str:
@@ -158,7 +158,7 @@ def latency(before: str, after: str) -> str:
         else:
             vb, va = p95(b, sec, st), p95(a, sec, st)
         out.append(f"| {label} | {fmt(vb, 1)} | {fmt(va, 1)} | {tgt} |")
-    out += ["", "Hardware: 2× NVIDIA T4 16 GB on Kaggle (README §7.1), not the L4 the targets refer to.", ""]
+    out += ["", "Hardware: 2× NVIDIA T4 16 GB on Kaggle (README section 7.1), not the L4 the targets refer to.", ""]
     out += embed(f"latency_{before}.md", f"Full report: before ({before})")
     out += embed(f"latency_{after}.md", f"Full report: after ({after})")
     return "\n".join(out)
@@ -189,7 +189,7 @@ def concurrency(before: str, after: str) -> tuple[str, dict]:
     out += ["", f"Knee (highest users with Smart AI p95 < {a.get('slo_ms', 4000)} ms): before {b.get('knee')}, "
             f"after {a.get('knee')}.", "",
             "GPU memory is what the processes reserve on both T4s together, not what they need: vLLM pre-allocates "
-            "a fixed share of each GPU for its KV cache (README §13). Host RAM is the whole VM, including the vLLM "
+            "a fixed share of each GPU for its KV cache (README section 13). Host RAM is the whole VM, including the vLLM "
             "processes.", ""]
     out += embed(f"concurrency_{before}.md", f"Full report: before ({before})")
     out += embed(f"concurrency_{after}.md", f"Full report: after ({after})")

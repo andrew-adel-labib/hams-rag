@@ -87,7 +87,7 @@ Suggested follow-up questions: 1240 (`chunk_questions.jsonl`).
   `data/dataset_stats.json`.
 - Positives are derived from fact ids, not chosen by hand: every chunk that holds the fact counts, so a correct
   answer from another chunk is not marked wrong.
-- Downstream checks: the rater evaluation of 60 generated answers (README §12) and the error analysis
+- Downstream checks: the rater evaluation of 60 generated answers (README section 12) and the error analysis
   (`results/error_analysis.md`) read test items and their contexts; R7 there lists inconsistencies between
   language versions of the knowledge bank that remain in this version.
 

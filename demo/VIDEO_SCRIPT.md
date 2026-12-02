@@ -1,7 +1,7 @@
 # Demo video: recording script (5–8 minutes)
 
 Every item the brief requires for the video, in recording order, with the exact queries. The video shows the
-real stack in its recommended configuration (`ft_retrieval`, README §12), not slides.
+real stack in its recommended configuration (`ft_retrieval`, README section 12), not slides.
 
 ## Before recording (not filmed)
 
@@ -52,5 +52,5 @@ Totals: Arabic 6 (3, 5, 9, 12, 13, 14), English 5 (4, 6, 10, 11, 15), mixed 2 (7
 long question; numbers, prices and dates in 5, 6, 11 and 14; citations visible on every Smart AI and
 Interactive answer.
 
-Say once, on screen or aloud, that the recording runs on Kaggle 2× T4 (README §7.1), so latencies are T4
+Say once, on screen or aloud, that the recording runs on Kaggle 2× T4 (README section 7.1), so latencies are T4
 numbers.

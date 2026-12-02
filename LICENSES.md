@@ -1,7 +1,7 @@
 # Licenses
 
 Licenses as stated on each model's or project's official page. Disk sizes follow from the parameter count
-(2 bytes per parameter in FP16); VRAM is what the benchmarked 2× T4 deployment reserves (README §4, §13).
+(2 bytes per parameter in FP16); VRAM is what the benchmarked 2× T4 deployment reserves (README sections 4 and 13).
 
 ## Models
 | Model | Role | License | Commercial use | Disk | VRAM (serving) |
@@ -40,7 +40,7 @@ Licenses as stated on each model's or project's official page. Disk sizes follow
 
 ## Benchmark hardware
 The brief names one NVIDIA L4 (24 GB). The published results were measured on a free Kaggle notebook with
-2× NVIDIA T4 (16 GB) without Docker (README §7.1); `results/environment_<run>.json` records each run's hardware.
+2× NVIDIA T4 (16 GB) without Docker (README section 7.1); `results/environment_<run>.json` records each run's hardware.
 Kaggle's terms of use apply to that compute.
 
 ## This project

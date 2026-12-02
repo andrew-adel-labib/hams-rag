@@ -1,6 +1,6 @@
 # Concurrency report
 
-Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README §7.1, §12). 60.0 s per level and mode, closed-loop users, answer cache bypassed (`no_cache`).
+Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README sections 7.1 and 12). 60.0 s per level and mode, closed-loop users, answer cache bypassed (`no_cache`).
 
 ## Summary per mode and level
 
@@ -29,7 +29,7 @@ Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware,
 
 Knee (highest users with Smart AI p95 < 4000 ms): before None, after 2.
 
-GPU memory is what the processes reserve on both T4s together, not what they need: vLLM pre-allocates a fixed share of each GPU for its KV cache (README §13). Host RAM is the whole VM, including the vLLM processes.
+GPU memory is what the processes reserve on both T4s together, not what they need: vLLM pre-allocates a fixed share of each GPU for its KV cache (README section 13). Host RAM is the whole VM, including the vLLM processes.
 
 ## Full report: before (base)
 

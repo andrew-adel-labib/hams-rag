@@ -1,6 +1,6 @@
 # Retrieval report
 
-Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README §7.1, §12). Held-out test split: 254 queries, never used in training.
+Before fine-tuning = profile `base`; after = profile `finetuned`. Same hardware, code, settings and test split (README sections 7.1 and 12). Held-out test split: 254 queries, never used in training.
 
 Search mode ↔ retrieval configuration: Quick Search = `bm25`; Smart AI and Interactive = `hybrid_rerank` (Interactive on the rewritten follow-up, see below). `dense` and `hybrid` are the ablations the brief asks for.
 

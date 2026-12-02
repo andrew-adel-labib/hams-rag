@@ -104,4 +104,4 @@ the generator and is consistent across both modes. The answer-token cap (optimiz
 
 **Recommendation.** Serve `ft_retrieval`: fine-tuned embedder, reranker and rewriter with the base Qwen3-4B
 (`--profile ft_retrieval`). Keep the generator LoRA out until it has been retrained on multi-fact,
-multi-citation and partially answerable targets (README §15), then repeat this ablation.
+multi-citation and partially answerable targets (README section 15), then repeat this ablation.
