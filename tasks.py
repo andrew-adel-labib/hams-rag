@@ -634,6 +634,7 @@ def report(r: Runner) -> None:
     r.py("scripts/dataset_card.py")
     if (RESULTS / "generation_ft_retrieval.json").exists():
         r.py("scripts/ablation_report.py")
+        r.py("scripts/make_figures.py")
 
 
 @task("Local", "CPU end-to-end check of every stage with deterministic stand-in models (minutes)")

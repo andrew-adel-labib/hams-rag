@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 512" width="1000" height="512" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Hams RAG: base vs fine-tuned vs recommended configuration</title>
+<desc id="desc">Eight bar charts comparing three configurations on retrieval and answer quality metrics and on latency. All values come from the results folder of the repository.</desc>
+<rect width="1000" height="512" rx="12" fill="#191919" stroke="rgba(255,255,255,0.10)"/>
+<text x="24" y="40" font-size="20" font-weight="600" fill="#efefef">Before vs after fine-tuning, and the ablation</text>
+<text x="24" y="62" font-size="13" fill="#9c9c9c">Smart AI Search on 264 held-out test questions; retrieval on 254 queries (hybrid + rerank). Same hardware, judge and settings.</text>
+<rect x="24" y="80" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="42" y="91" font-size="13" fill="#efefef">Base</text>
+<rect x="97.6" y="80" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="115.6" y="91" font-size="13" fill="#efefef">Fine-tuned (all four models)</text>
+<rect x="336.8" y="80" width="12" height="12" rx="3" fill="#00a888"/>
+<text x="354.8" y="91" font-size="13" fill="#efefef">Fine-tuned retrieval + base generator (recommended)</text>
+<text x="24.0" y="122" font-size="14" font-weight="600" fill="#efefef">Retrieval nDCG@10</text>
+<line x1="24.0" x2="241.0" y1="216.0" y2="216.0" stroke="#303030" stroke-width="1"/>
+<line x1="24.0" x2="241.0" y1="164.0" y2="164.0" stroke="#303030" stroke-width="1"/>
+<line x1="24.0" x2="241.0" y1="268" y2="268" stroke="#474747" stroke-width="1"/>
+<path d="M56.2,268.0 V186.8 Q56.2,182.8 60.2,182.8 H76.2 Q80.2,182.8 80.2,186.8 V268.0 Z" fill="#338ced"/>
+<text x="68.2" y="176.8" font-size="12" text-anchor="middle" fill="#efefef">0.819</text>
+<path d="M120.5,268.0 V181.2 Q120.5,177.2 124.5,177.2 H140.5 Q144.5,177.2 144.5,181.2 V268.0 Z" fill="#e76624"/>
+<text x="132.5" y="171.2" font-size="12" text-anchor="middle" fill="#efefef">0.873</text>
+<path d="M184.8,268.0 V181.2 Q184.8,177.2 188.8,177.2 H204.8 Q208.8,177.2 208.8,181.2 V268.0 Z" fill="#00a888"/>
+<text x="196.8" y="171.2" font-size="12" text-anchor="middle" fill="#efefef">0.873</text>
+<text x="269.0" y="122" font-size="14" font-weight="600" fill="#efefef">Faithfulness</text>
+<line x1="269.0" x2="486.0" y1="216.0" y2="216.0" stroke="#303030" stroke-width="1"/>
+<line x1="269.0" x2="486.0" y1="164.0" y2="164.0" stroke="#303030" stroke-width="1"/>
+<line x1="269.0" x2="486.0" y1="268" y2="268" stroke="#474747" stroke-width="1"/>
+<path d="M301.2,268.0 V177.2 Q301.2,173.2 305.2,173.2 H321.2 Q325.2,173.2 325.2,177.2 V268.0 Z" fill="#338ced"/>
+<text x="313.2" y="167.2" font-size="12" text-anchor="middle" fill="#efefef">0.912</text>
+<path d="M365.5,268.0 V176.9 Q365.5,172.9 369.5,172.9 H385.5 Q389.5,172.9 389.5,176.9 V268.0 Z" fill="#e76624"/>
+<text x="377.5" y="166.9" font-size="12" text-anchor="middle" fill="#efefef">0.915</text>
+<path d="M429.8,268.0 V176.7 Q429.8,172.7 433.8,172.7 H449.8 Q453.8,172.7 453.8,176.7 V268.0 Z" fill="#00a888"/>
+<text x="441.8" y="166.7" font-size="12" text-anchor="middle" fill="#efefef">0.916</text>
+<text x="514.0" y="122" font-size="14" font-weight="600" fill="#efefef">Answer relevance</text>
+<line x1="514.0" x2="731.0" y1="216.0" y2="216.0" stroke="#303030" stroke-width="1"/>
+<line x1="514.0" x2="731.0" y1="164.0" y2="164.0" stroke="#303030" stroke-width="1"/>
+<line x1="514.0" x2="731.0" y1="268" y2="268" stroke="#474747" stroke-width="1"/>
+<path d="M546.2,268.0 V181.1 Q546.2,177.1 550.2,177.1 H566.2 Q570.2,177.1 570.2,181.1 V268.0 Z" fill="#338ced"/>
+<text x="558.2" y="171.1" font-size="12" text-anchor="middle" fill="#efefef">0.875</text>
+<path d="M610.5,268.0 V192.3 Q610.5,188.3 614.5,188.3 H630.5 Q634.5,188.3 634.5,192.3 V268.0 Z" fill="#e76624"/>
+<text x="622.5" y="182.3" font-size="12" text-anchor="middle" fill="#efefef">0.766</text>
+<path d="M674.8,268.0 V179.8 Q674.8,175.8 678.8,175.8 H694.8 Q698.8,175.8 698.8,179.8 V268.0 Z" fill="#00a888"/>
+<text x="686.8" y="169.8" font-size="12" text-anchor="middle" fill="#efefef">0.887</text>
+<text x="759.0" y="122" font-size="14" font-weight="600" fill="#efefef">Citation precision</text>
+<line x1="759.0" x2="976.0" y1="216.0" y2="216.0" stroke="#303030" stroke-width="1"/>
+<line x1="759.0" x2="976.0" y1="164.0" y2="164.0" stroke="#303030" stroke-width="1"/>
+<line x1="759.0" x2="976.0" y1="268" y2="268" stroke="#474747" stroke-width="1"/>
+<path d="M791.2,268.0 V182.9 Q791.2,178.9 795.2,178.9 H811.2 Q815.2,178.9 815.2,182.9 V268.0 Z" fill="#338ced"/>
+<text x="803.2" y="172.9" font-size="12" text-anchor="middle" fill="#efefef">0.857</text>
+<path d="M855.5,268.0 V195.0 Q855.5,191.0 859.5,191.0 H875.5 Q879.5,191.0 879.5,195.0 V268.0 Z" fill="#e76624"/>
+<text x="867.5" y="185.0" font-size="12" text-anchor="middle" fill="#efefef">0.740</text>
+<path d="M919.8,268.0 V185.1 Q919.8,181.1 923.8,181.1 H939.8 Q943.8,181.1 943.8,185.1 V268.0 Z" fill="#00a888"/>
+<text x="931.8" y="175.1" font-size="12" text-anchor="middle" fill="#efefef">0.835</text>
+<text x="24.0" y="318" font-size="14" font-weight="600" fill="#efefef">Citation recall</text>
+<line x1="24.0" x2="241.0" y1="412.0" y2="412.0" stroke="#303030" stroke-width="1"/>
+<line x1="24.0" x2="241.0" y1="360.0" y2="360.0" stroke="#303030" stroke-width="1"/>
+<line x1="24.0" x2="241.0" y1="464" y2="464" stroke="#474747" stroke-width="1"/>
+<path d="M56.2,464.0 V381.3 Q56.2,377.3 60.2,377.3 H76.2 Q80.2,377.3 80.2,381.3 V464.0 Z" fill="#338ced"/>
+<text x="68.2" y="371.3" font-size="12" text-anchor="middle" fill="#efefef">0.834</text>
+<path d="M120.5,464.0 V391.5 Q120.5,387.5 124.5,387.5 H140.5 Q144.5,387.5 144.5,391.5 V464.0 Z" fill="#e76624"/>
+<text x="132.5" y="381.5" font-size="12" text-anchor="middle" fill="#efefef">0.736</text>
+<path d="M184.8,464.0 V382.0 Q184.8,378.0 188.8,378.0 H204.8 Q208.8,378.0 208.8,382.0 V464.0 Z" fill="#00a888"/>
+<text x="196.8" y="372.0" font-size="12" text-anchor="middle" fill="#efefef">0.827</text>
+<text x="269.0" y="318" font-size="14" font-weight="600" fill="#efefef">Not-found F1</text>
+<line x1="269.0" x2="486.0" y1="412.0" y2="412.0" stroke="#303030" stroke-width="1"/>
+<line x1="269.0" x2="486.0" y1="360.0" y2="360.0" stroke="#303030" stroke-width="1"/>
+<line x1="269.0" x2="486.0" y1="464" y2="464" stroke="#474747" stroke-width="1"/>
+<path d="M301.2,464.0 V408.6 Q301.2,404.6 305.2,404.6 H321.2 Q325.2,404.6 325.2,408.6 V464.0 Z" fill="#338ced"/>
+<text x="313.2" y="398.6" font-size="12" text-anchor="middle" fill="#efefef">0.571</text>
+<path d="M365.5,464.0 V424.5 Q365.5,420.5 369.5,420.5 H385.5 Q389.5,420.5 389.5,424.5 V464.0 Z" fill="#e76624"/>
+<text x="377.5" y="414.5" font-size="12" text-anchor="middle" fill="#efefef">0.419</text>
+<path d="M429.8,464.0 V398.7 Q429.8,394.7 433.8,394.7 H449.8 Q453.8,394.7 453.8,398.7 V464.0 Z" fill="#00a888"/>
+<text x="441.8" y="388.7" font-size="12" text-anchor="middle" fill="#efefef">0.667</text>
+<text x="514.0" y="318" font-size="14" font-weight="600" fill="#efefef">False abstentions</text>
+<text x="514.0" y="335" font-size="11.5" fill="#9c9c9c">lower is better</text>
+<line x1="514.0" x2="731.0" y1="412.0" y2="412.0" stroke="#303030" stroke-width="1"/>
+<line x1="514.0" x2="731.0" y1="360.0" y2="360.0" stroke="#303030" stroke-width="1"/>
+<line x1="514.0" x2="731.0" y1="464" y2="464" stroke="#474747" stroke-width="1"/>
+<path d="M546.2,464.0 V416.8 Q546.2,412.8 550.2,412.8 H566.2 Q570.2,412.8 570.2,416.8 V464.0 Z" fill="#338ced"/>
+<text x="558.2" y="406.8" font-size="12" text-anchor="middle" fill="#efefef">5.9%</text>
+<path d="M610.5,464.0 V386.1 Q610.5,382.1 614.5,382.1 H630.5 Q634.5,382.1 634.5,386.1 V464.0 Z" fill="#e76624"/>
+<text x="622.5" y="376.1" font-size="12" text-anchor="middle" fill="#efefef">9.5%</text>
+<path d="M674.8,464.0 V440.7 Q674.8,436.7 678.8,436.7 H694.8 Q698.8,436.7 698.8,440.7 V464.0 Z" fill="#00a888"/>
+<text x="686.8" y="430.7" font-size="12" text-anchor="middle" fill="#efefef">3.2%</text>
+<text x="759.0" y="318" font-size="14" font-weight="600" fill="#efefef">Smart AI p95 latency</text>
+<text x="759.0" y="335" font-size="11.5" fill="#9c9c9c">lower is better; T4</text>
+<line x1="759.0" x2="976.0" y1="412.0" y2="412.0" stroke="#303030" stroke-width="1"/>
+<line x1="759.0" x2="976.0" y1="360.0" y2="360.0" stroke="#303030" stroke-width="1"/>
+<line x1="759.0" x2="976.0" y1="464" y2="464" stroke="#474747" stroke-width="1"/>
+<path d="M791.2,464.0 V399.5 Q791.2,395.5 795.2,395.5 H811.2 Q815.2,395.5 815.2,399.5 V464.0 Z" fill="#338ced"/>
+<text x="803.2" y="389.5" font-size="12" text-anchor="middle" fill="#efefef">5.27 s</text>
+<path d="M855.5,464.0 V417.1 Q855.5,413.1 859.5,413.1 H875.5 Q879.5,413.1 879.5,417.1 V464.0 Z" fill="#e76624"/>
+<text x="867.5" y="407.1" font-size="12" text-anchor="middle" fill="#efefef">3.91 s</text>
+<path d="M919.8,464.0 V382.0 Q919.8,378.0 923.8,378.0 H939.8 Q943.8,378.0 943.8,382.0 V464.0 Z" fill="#00a888"/>
+<text x="931.8" y="372.0" font-size="12" text-anchor="middle" fill="#efefef">6.61 s</text>
+<text x="24" y="494" font-size="11.5" fill="#9c9c9c">Source: results/ (generation_*.json, retrieval_*.json, ablation_metrics.json); drawn by scripts/make_figures.py. Latency: answer timings on Kaggle 2× T4.</text>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 80 1400 708" width="1400" height="708" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Hams RAG system architecture</title>
+<desc id="desc">Clients call one FastAPI endpoint with three modes. Quick Search uses BM25 only. Interactive adds session memory and a query rewriter. Interactive and Smart AI Search share a retrieval-augmented generation core: dense and sparse retrieval, reciprocal rank fusion, a reranker, a calibrated relevance gate, the generator and grounding checks. An ingestion pipeline builds the chunk store and both indexes.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d828a"/></marker></defs>
+<rect x="0.5" y="80.5" width="1399.0" height="707.0" rx="14" fill="#191919" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+<rect x="382.0" y="104.0" width="300.0" height="40.0" rx="20" fill="#2e3034"/>
+<text x="532.0" y="129.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Web UI  ·  CLI  ·  HTTP clients</text>
+<path d="M532.0,144.0 L532.0,170.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="32.0" y="172.0" width="1000.0" height="100.0" rx="12" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="52.0" y="202.0" font-size="15" font-weight="650" fill="#efefef" text-anchor="start">FastAPI gateway</text>
+<text x="182.0" y="202.0" font-size="13" font-weight="500" fill="#a3a7ad" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">POST /v1/search</text>
+<text x="322.0" y="202.0" font-size="12.5" font-weight="400" fill="#a3a7ad" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">{ mode, query, session_id, stream }</text>
+<rect x="52.0" y="224.0" width="203.0" height="24.0" rx="12" fill="#2e3034"/>
+<text x="153.5" y="240.0" font-size="11.5" font-weight="500" fill="#a3a7ad" text-anchor="middle">Arabic + English normalization</text>
+<rect x="265.0" y="224.0" width="234.5" height="24.0" rx="12" fill="#2e3034"/>
+<text x="382.2" y="240.0" font-size="11.5" font-weight="500" fill="#a3a7ad" text-anchor="middle">Language detection: AR · EN · mixed</text>
+<rect x="509.5" y="224.0" width="165.2" height="24.0" rx="12" fill="#2e3034"/>
+<text x="592.1" y="240.0" font-size="11.5" font-weight="500" fill="#a3a7ad" text-anchor="middle">Eastern ↔ Western digits</text>
+<rect x="684.7" y="224.0" width="95.9" height="24.0" rx="12" fill="#2e3034"/>
+<text x="732.7" y="240.0" font-size="11.5" font-weight="500" fill="#a3a7ad" text-anchor="middle">SSE streaming</text>
+<rect x="790.6" y="224.0" width="121.1" height="24.0" rx="12" fill="#2e3034"/>
+<text x="851.1" y="240.0" font-size="11.5" font-weight="500" fill="#a3a7ad" text-anchor="middle">Per-stage timings</text>
+<path d="M192.0,272.0 L192.0,310.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="32.0" y="312.0" width="320.0" height="132.0" rx="12" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<rect x="32.0" y="312" width="5" height="132" rx="2.5" fill="#338ced"/>
+<text x="54.0" y="342.0" font-size="15" font-weight="650" fill="#efefef" text-anchor="start">Quick Search</text>
+<text x="334.0" y="342.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">quick_search</text>
+<circle cx="58.0" cy="369" r="2.5" fill="#338ced"/>
+<text x="68.0" y="373.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Tantivy BM25, no model calls</text>
+<circle cx="58.0" cy="391" r="2.5" fill="#338ced"/>
+<text x="68.0" y="395.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Arabic light + English stemming</text>
+<circle cx="58.0" cy="413" r="2.5" fill="#338ced"/>
+<text x="68.0" y="417.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Ranked snippets · document · page</text>
+<path d="M532.0,272.0 L532.0,310.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="372.0" y="312.0" width="320.0" height="132.0" rx="12" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<rect x="372.0" y="312" width="5" height="132" rx="2.5" fill="#e76624"/>
+<text x="394.0" y="342.0" font-size="15" font-weight="650" fill="#efefef" text-anchor="start">Interactive</text>
+<text x="674.0" y="342.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">interactive</text>
+<circle cx="398.0" cy="369" r="2.5" fill="#e76624"/>
+<text x="408.0" y="373.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Session memory · Valkey</text>
+<circle cx="398.0" cy="391" r="2.5" fill="#e76624"/>
+<text x="408.0" y="395.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Rewriter · Qwen3-1.7B + LoRA</text>
+<circle cx="398.0" cy="413" r="2.5" fill="#e76624"/>
+<text x="408.0" y="417.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Follow-ups become standalone queries</text>
+<rect x="608.0" y="382.0" width="70.0" height="18.0" rx="9" fill="#2d2742"/>
+<text x="643.0" y="394.5" font-size="10.5" font-weight="600" fill="#a58cf0" text-anchor="middle">fine-tuned</text>
+<path d="M872.0,272.0 L872.0,310.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="712.0" y="312.0" width="320.0" height="132.0" rx="12" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<rect x="712.0" y="312" width="5" height="132" rx="2.5" fill="#00a888"/>
+<text x="734.0" y="342.0" font-size="15" font-weight="650" fill="#efefef" text-anchor="start">Smart AI Search</text>
+<text x="1014.0" y="342.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">smart_ai_search</text>
+<circle cx="738.0" cy="369" r="2.5" fill="#00a888"/>
+<text x="748.0" y="373.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Query goes straight to the RAG core</text>
+<circle cx="738.0" cy="391" r="2.5" fill="#00a888"/>
+<text x="748.0" y="395.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Grounded answer with citations</text>
+<circle cx="738.0" cy="413" r="2.5" fill="#00a888"/>
+<text x="748.0" y="417.0" font-size="12.5" font-weight="400" fill="#efefef" text-anchor="start">Follow-up suggestions</text>
+<rect x="32.0" y="488.0" width="1000.0" height="276.0" rx="14" fill="#202124" stroke="#3a3c41" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="52.0" y="516.0" font-size="14" font-weight="650" fill="#efefef" text-anchor="start">Retrieval-augmented generation core</text>
+<text x="322.0" y="516.0" font-size="12.5" font-weight="400" fill="#a3a7ad" text-anchor="start">shared by Interactive and Smart AI Search</text>
+<path d="M532.0,444.0 L532.0,486.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M872.0,444.0 L872.0,486.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="52.0" y="542.0" width="150.0" height="58.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="127.0" y="567.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Dense · BGE-M3</text>
+<text x="127.0" y="584.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">Qdrant HNSW · INT8</text>
+<rect x="124.0" y="532.0" width="70.0" height="18.0" rx="9" fill="#2d2742"/>
+<text x="159.0" y="544.5" font-size="10.5" font-weight="600" fill="#a58cf0" text-anchor="middle">fine-tuned</text>
+<rect x="52.0" y="616.0" width="150.0" height="58.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="127.0" y="641.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Sparse · BM25</text>
+<text x="127.0" y="658.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">Tantivy</text>
+<path d="M202.0,571.0 L218.0,571.0 L218.0,600.0 L230.0,600.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M202.0,645.0 L218.0,645.0 L218.0,616.0 L230.0,616.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="232.0" y="576.0" width="100.0" height="64.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="282.0" y="604.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">RRF fusion</text>
+<text x="282.0" y="621.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">dense + sparse</text>
+<path d="M332.0,608.0 L354.0,608.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="356.0" y="567.0" width="150.0" height="82.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="431.0" y="595.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Reranker</text>
+<text x="431.0" y="612.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">bge-reranker-v2-m3</text>
+<rect x="396.0" y="620.0" width="70.0" height="18.0" rx="9" fill="#2d2742"/>
+<text x="431.0" y="632.5" font-size="10.5" font-weight="600" fill="#a58cf0" text-anchor="middle">fine-tuned</text>
+<path d="M506.0,608.0 L528.0,608.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M590.0,562.0 L650.0,608 L590.0,654.0 L530.0,608 Z" fill="#26272b" stroke="#3a3c41" stroke-linejoin="round"/>
+<text x="590.0" y="606.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Relevance gate</text>
+<text x="590.0" y="622.0" font-size="11" font-weight="400" fill="#a3a7ad" text-anchor="middle">calibrated</text>
+<path d="M650.0,608.0 L694.0,608.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="673.0" y="600.0" font-size="11" font-weight="500" fill="#a3a7ad" text-anchor="middle">evidence</text>
+<rect x="696.0" y="567.0" width="150.0" height="82.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="771.0" y="595.5" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Generator</text>
+<text x="771.0" y="612.5" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">Qwen3-4B · vLLM</text>
+<text x="771.0" y="629.5" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">streamed over SSE</text>
+<path d="M846.0,608.0 L868.0,608.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="870.0" y="567.0" width="142.0" height="82.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="941.0" y="595.5" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Grounding checks</text>
+<text x="941.0" y="612.5" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">citations · numbers</text>
+<text x="941.0" y="629.5" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">language · valid sources</text>
+<path d="M590.0,654.0 L590.0,684.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="632.0" y="684.0" font-size="11" font-weight="500" fill="#a3a7ad" text-anchor="middle">no evidence</text>
+<rect x="494.0" y="686.0" width="192.0" height="52.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="590.0" y="708.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Not found in knowledge bank</text>
+<text x="590.0" y="725.0" font-size="11" font-weight="400" fill="#a3a7ad" text-anchor="middle">abstains instead of guessing</text>
+<path d="M941.0,649.0 L941.0,684.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="706.0" y="686.0" width="306.0" height="52.0" rx="10" fill="#26272b" stroke="#00a888" stroke-width="1.5"/>
+<text x="859.0" y="708.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Answer + citations + follow-ups</text>
+<text x="859.0" y="725.0" font-size="11" font-weight="400" fill="#a3a7ad" text-anchor="middle">in the language of the question</text>
+<text x="52.0" y="708.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="start">Generator: base model in the recommended</text>
+<text x="52.0" y="725.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="start">configuration; LoRA in the finetuned profile</text>
+<rect x="1064.0" y="172.0" width="304.0" height="592.0" rx="14" fill="#202124" stroke="#3a3c41" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="1084.0" y="202.0" font-size="15" font-weight="650" fill="#efefef" text-anchor="start">Ingestion</text>
+<text x="1350.0" y="202.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">upload · CLI</text>
+<rect x="1084.0" y="224.0" width="264.0" height="54.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="1216.0" y="247.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Documents</text>
+<text x="1216.0" y="264.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">PDF · DOCX · HTML · MD · TXT</text>
+<path d="M1216.0,278.0 L1216.0,300.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="1084.0" y="302.0" width="264.0" height="54.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="1216.0" y="325.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Loaders</text>
+<text x="1216.0" y="342.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">structure + page numbers</text>
+<path d="M1216.0,356.0 L1216.0,378.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="1084.0" y="380.0" width="264.0" height="54.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="1216.0" y="403.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Section-aware chunker</text>
+<text x="1216.0" y="420.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">headings kept with text</text>
+<path d="M1216.0,434.0 L1216.0,456.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="1084.0" y="458.0" width="264.0" height="72.0" rx="10" fill="#26272b" stroke="#3a3c41" stroke-width="1"/>
+<text x="1216.0" y="481.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="middle">Embedder · BGE-M3</text>
+<text x="1216.0" y="498.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">dense vectors</text>
+<rect x="1181.0" y="506.0" width="70.0" height="18.0" rx="9" fill="#2d2742"/>
+<text x="1216.0" y="518.5" font-size="10.5" font-weight="600" fill="#a58cf0" text-anchor="middle">fine-tuned</text>
+<path d="M1216.0,530.0 L1216.0,554.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M1084,563 A132.0,7 0 0 0 1348,563 V615 A132.0,7 0 0 1 1084,615 Z" fill="#26272b" stroke="#3a3c41"/>
+<ellipse cx="1216.0" cy="563" rx="132.0" ry="7" fill="#2e3034" stroke="#3a3c41"/>
+<text x="1216.0" y="593.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">SQLite chunk store</text>
+<text x="1216.0" y="609.0" font-size="11" font-weight="400" fill="#a3a7ad" text-anchor="middle">source of truth</text>
+<path d="M1166.0,622.0 L1146.0,648.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M1266.0,622.0 L1286.0,648.0" fill="none" stroke="#7d828a" stroke-width="1.6" marker-end="url(#head)"/>
+<path d="M1084,657 A62.5,7 0 0 0 1209.0,657 V709 A62.5,7 0 0 1 1084,709 Z" fill="#26272b" stroke="#3a3c41"/>
+<ellipse cx="1146.5" cy="657" rx="62.5" ry="7" fill="#2e3034" stroke="#3a3c41"/>
+<text x="1146.5" y="687.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Tantivy</text>
+<text x="1146.5" y="703.0" font-size="11" font-weight="400" fill="#a3a7ad" text-anchor="middle">BM25 index</text>
+<path d="M1223.0,657 A62.5,7 0 0 0 1348.0,657 V709 A62.5,7 0 0 1 1223.0,709 Z" fill="#26272b" stroke="#3a3c41"/>
+<ellipse cx="1285.5" cy="657" rx="62.5" ry="7" fill="#2e3034" stroke="#3a3c41"/>
+<text x="1285.5" y="687.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="middle">Qdrant</text>
+<text x="1285.5" y="703.0" font-size="11" font-weight="400" fill="#a3a7ad" text-anchor="middle">HNSW · INT8</text>
+<text x="1216.0" y="740.0" font-size="11.5" font-weight="400" fill="#a3a7ad" text-anchor="middle">changed files re-indexed in all stores</text>
+</svg>

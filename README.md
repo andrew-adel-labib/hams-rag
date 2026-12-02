@@ -28,6 +28,11 @@ base Qwen3-4B generator. An ablation (§12) showed that the fine-tuned retrieval
 generator LoRA, in its current form, costs answer relevance, citations and abstention. The trade-off is latency:
 the base generator's longer answers put Smart AI p95 above the 4 s target on the T4 (§14).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/results-dark.svg">
+  <img alt="Bar charts comparing base, fully fine-tuned and recommended configurations on retrieval nDCG@10, faithfulness, answer relevance, citation precision and recall, not-found F1, false abstentions and Smart AI p95 latency" src="docs/figures/results-light.svg">
+</picture>
+
 **Reviewing in five minutes.**
 1. Results: [`results/before_after.md`](results/before_after.md) (table, confidence intervals, conclusion), then
    [`results/ablation.md`](results/ablation.md) (why the recommended configuration), then §13 for latency.
@@ -66,18 +71,13 @@ The dataset, fine-tuning, demo and every benchmark table use exactly these label
 
 ## 2. Architecture
 
-```
-                         ┌──────────── FastAPI  POST /v1/search {mode, query, session_id, stream} ────────────┐
-query ─► normalize ─► detect language ─┬─► quick_search : Tantivy BM25 ─► snippets ───────────────────────────► JSON
-         (2 strengths)                 │
-                                       ├─► smart_ai     : BM25 ∥ dense (Qdrant) ─► RRF ─► reranker ─► gate τ
-                                       │                   └─► vLLM Qwen3 + LoRA (SSE) ─► citations + grounding checks
-                                       └─► interactive  : Valkey session ─► rewrite gate ─► rewriter (vLLM 1.7B)
-                                                           └─► smart_ai backbone ─► follow-ups (precomputed)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/architecture-dark.svg">
+  <img alt="Hams RAG architecture: clients call one FastAPI endpoint with three modes. Quick Search uses BM25 only; Interactive adds session memory and a query rewriter; Interactive and Smart AI Search share a core of dense and sparse retrieval, RRF fusion, a reranker, a calibrated relevance gate, the generator and grounding checks. An ingestion pipeline builds the SQLite chunk store, the Tantivy BM25 index and the Qdrant vector index." src="docs/figures/architecture-light.svg">
+</picture>
 
-ingestion: PDF/DOCX/HTML/MD/TXT ─► loaders (structure, pages) ─► section-aware chunker
-           ─► SQLite chunk store (source of truth) ─► Tantivy (BM25) + Qdrant (dense)
-```
+The generator is the base Qwen3-4B in the recommended configuration and the fine-tuned LoRA in the `finetuned`
+profile (§12). A changed file replaces its old chunks in all three stores (§8).
 
 | Container | Role | Device |
 |---|---|---|
@@ -362,6 +362,8 @@ questions, a multi-turn session, citations, latency, before vs after), with the 
 | `combine_reports.py` | before and after side by side, under the file names the brief lists | `results/{retrieval,generation,latency,concurrency}_report.md` |
 | `error_analysis.py` | candidates in all 9 required categories, both profiles | `results/error_analysis.md` |
 | `compare_before_after.py` | the before/after table with paired bootstrap Δ, CI, p | `results/before_after.md` |
+| `make_architecture.py` | the architecture diagram in §2 | `docs/figures/architecture-{light,dark}.svg` |
+| `make_figures.py` | the results chart at the top of this README, from the files in `results/` | `docs/figures/results-{light,dark}.svg` |
 | `ablation_report.py` | base vs fine-tuned vs fine-tuned retrieval + base generator, paired bootstrap per question, answer latency | `results/ablation.md` |
 | `human_eval/make_sheet.py`, `score.py` | 30 items (10 AR, 10 EN, 10 mixed/cross-lingual) × 2 systems, 5 criteria, inter-rater κ when there are two raters | `results/human_eval.json`, `results/eval_rater.csv` |
 
@@ -534,12 +536,14 @@ distilled generator for CPU-only deployment.
 hams_rag/        package: text, ingest, index, search, models, generation, interactive, data, training, eval, api
 scripts/         prepare_data, build_index, ingest, infer, train_*, calibrate_reranker, build_sft_data,
                  benchmark_*, judge_outputs, error_analysis, compare_before_after, combine_reports, download_public_data,
-                 quantize_awq, merge_lora, hub (pull/push models, dataset, results), native_stack (serving without Docker)
+                 quantize_awq, merge_lora, hub (pull/push models, dataset, results), native_stack (serving without Docker),
+                 make_architecture, make_figures (README figures)
 tasks.py         cross-platform task runner (replaces the Makefile): uv run tasks.py
-configs/         serving_config.yaml, training_config.yaml, profiles/{base,finetuned,mock}.yaml
+configs/         serving_config.yaml, training_config.yaml, profiles/{base,finetuned,ft_retrieval,mock}.yaml
 data/            bible, corpus, train/validation/test, qa_*, conversations_*, splits/manifest.json
 demo/            app.py, web/index.html, sample_docs/      notebooks/  free-GPU training + benchmark notebooks
 human_eval/      rating sheet builder + scorer            results/  generated reports only
+docs/figures/    README figures (SVG, light + dark), generated by scripts/make_*.py
 tests/           214 tests (CPU, no network, no Docker; a few skip when an optional tool is missing)
 .github/         CI: lint + tests on Linux and Windows, dataset hash check
 pyproject.toml + uv.lock   dependencies (uv); requirements*.txt are exported mirrors
