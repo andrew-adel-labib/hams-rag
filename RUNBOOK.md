@@ -487,9 +487,10 @@ the report header names the judge checkpoint.
 2. Check that `model_card.md`, `LICENSES.md` and the README header carry the measured values and the four
    Hugging Face links, and that the dataset in `data/` is the version the results were measured on
    (`python scripts/dataset_card.py --check`).
-3. Record the demo (5–8 minutes) with the fine-tuned stack running, following
-   [`demo/VIDEO_SCRIPT.md`](demo/VIDEO_SCRIPT.md) (on an L4: `uv run tasks.py serve --profile ft_retrieval`, web UI at
-   <http://localhost:8000>; on Kaggle: the native stack, as described there). Put the link in the README header.
+3. Record the demo (5–8 minutes) with the fine-tuned stack running (on an L4: `uv run tasks.py serve --profile
+   ft_retrieval`, web UI at <http://localhost:8000>; on Kaggle: the native stack, `scripts/native_stack.py`). Show
+   the three modes, Arabic, English and mixed queries, a multi-turn session, citations and latency. Put the link in
+   the README header.
 4. Commit and push.
 
 > **Acceptance gate 11.** Every README table traces to a file in `results/`; the video link works for an

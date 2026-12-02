@@ -347,9 +347,9 @@ web UI. The UI lets you pick a mode, ask in Arabic or English
 (right-to-left text is handled automatically), and see streamed answers with clickable citations, the rewritten
 query, follow-up suggestions, a per-stage latency timeline, and document upload. With no GPU at all,
 `uv run tasks.py demo-cpu` runs it on stand-in models. `GET /v1/debug/retrieval?query=…` shows BM25, dense, hybrid and
-reranked results side by side. The demo video follows [`demo/VIDEO_SCRIPT.md`](demo/VIDEO_SCRIPT.md): every
-requirement of the brief (three modes, 4 Arabic + 4 English + 2 mixed queries, cross-lingual, long and numeric
-questions, a multi-turn session, citations, latency, before vs after), with the exact queries.
+reranked results side by side. The demo video covers every requirement of the brief: the three modes, Arabic,
+English and mixed queries, cross-lingual, long and numeric questions, a multi-turn session, citations, latency,
+and before vs after.
 
 ## 11. Benchmarking
 
