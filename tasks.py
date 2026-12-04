@@ -185,7 +185,7 @@ def doctor(r: Runner) -> None:
          f"{platform.python_version()} at {sys.executable}" + ("" if (3, 11) <= v[:2] <= (3, 12)
                                                               else "  (project uses 3.11-3.12: run via `uv run`)"))
     uv = version(["uv", "--version"])
-    line("OK" if uv else "FAIL", "uv", uv or "missing: see RUNBOOK.md, section 1.2")
+    line("OK" if uv else "FAIL", "uv", uv or "missing: install uv from https://docs.astral.sh/uv/")
     git = version(["git", "--version"])
     line("OK" if git else "WARN", "git", git or "missing (needed to version the repository)")
     venv = ROOT / ".venv"
