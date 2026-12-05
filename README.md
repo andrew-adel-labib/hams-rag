@@ -18,7 +18,7 @@ A fully self-hosted, open-source retrieval-augmented generation system over a bi
 | Generator LoRA adapter (Qwen3-4B) | [AndrOidBB7/hams-qwen3-rag-lora](https://huggingface.co/AndrOidBB7/hams-qwen3-rag-lora) |
 | Query-rewriter LoRA adapter (Qwen3-1.7B) | [AndrOidBB7/hams-rewriter-lora](https://huggingface.co/AndrOidBB7/hams-rewriter-lora) |
 | Dataset (also in `data/`) | [AndrOidBB7/hams-kb-rag](https://huggingface.co/datasets/AndrOidBB7/hams-kb-rag) |
-| Demo video |  |
+| Demo video | [hams-rag-demo.mp4 on Google Drive](https://drive.google.com/file/d/1YyClzVcovmOHmWJU0St_4PD20Dofrogq/view?usp=sharing) |
 
 All four models and the dataset are public. Results: [`results/before_after.md`](results/before_after.md)
 (the before/after table and conclusion), [`results/ablation.md`](results/ablation.md) and sections 12–13 below.
